@@ -1,0 +1,308 @@
+/* =========================================================================
+   PracticalGuide.css - Pragmatic Guide & Manifesto (WhoIsGuilty style)
+   ========================================================================= */
+
+.practical-guide-container {
+  width: 100%;
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 1rem 0 3rem 0;
+}
+
+/* HERO BANNER */
+.guide-hero-banner {
+  text-align: center;
+  margin-bottom: 2.5rem;
+}
+
+.guide-pill-badge {
+  display: inline-flex;
+  align-items: center;
+  background: rgba(224, 165, 43, 0.12);
+  border: 1px solid rgba(224, 165, 43, 0.3);
+  padding: 4px 14px;
+  border-radius: 30px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--color-brand-gold-dark, #b88219);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  margin-bottom: 1rem;
+}
+
+.guide-main-title {
+  font-size: clamp(2rem, 4vw, 3rem);
+  font-weight: 900;
+  letter-spacing: -0.03em;
+  line-height: 1.2;
+  color: #18181b;
+  margin-bottom: 1rem;
+}
+
+.gold-gradient-text {
+  background: linear-gradient(135deg, #18181b 30%, #e0a52b 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.guide-subtitle {
+  max-width: 680px;
+  margin: 0 auto 2rem auto;
+  font-size: 1.1rem;
+  color: #71717a;
+  line-height: 1.6;
+}
+
+/* TAB NAVIGATION */
+.guide-tab-nav {
+  display: inline-flex;
+  align-items: center;
+  background: #f4f4f5;
+  padding: 6px;
+  border-radius: 30px;
+  gap: 6px;
+  border: 1px solid rgba(0, 0, 0, 0.06);
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.guide-tab-btn {
+  padding: 10px 20px;
+  border-radius: 24px;
+  border: none;
+  background: transparent;
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: #52525b;
+  cursor: pointer;
+  transition: all 0.25s ease;
+}
+
+.guide-tab-btn:hover {
+  color: #18181b;
+}
+
+.guide-tab-btn.active {
+  background: #ffffff;
+  color: #18181b;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
+}
+
+/* SECTION INTRO */
+.guide-section-intro {
+  margin-bottom: 2rem;
+  text-align: center;
+}
+
+.guide-section-intro h3 {
+  font-size: 1.5rem;
+  font-weight: 800;
+  color: #18181b;
+  margin-bottom: 0.4rem;
+}
+
+.guide-section-intro p {
+  font-size: 1rem;
+  color: #71717a;
+}
+
+/* CARDS GRID */
+.guide-cards-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 1.5rem;
+  margin-bottom: 3rem;
+}
+
+.guide-card {
+  background: #ffffff;
+  border: 1px solid rgba(0, 0, 0, 0.08);
+  border-radius: 18px;
+  padding: 1.75rem;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.03);
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.guide-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 24px -6px rgba(0, 0, 0, 0.08);
+}
+
+.card-badge {
+  display: inline-block;
+  align-self: flex-start;
+  font-size: 0.7rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  padding: 3px 10px;
+  border-radius: 14px;
+  margin-bottom: 1rem;
+}
+
+.card-badge.red {
+  background: #fee2e2;
+  color: #b91c1c;
+}
+
+.card-badge.green {
+  background: #dcfce7;
+  color: #15803d;
+}
+
+.card-badge.yellow {
+  background: #fef3c7;
+  color: #b45309;
+}
+
+.card-badge.blue {
+  background: #e0f2fe;
+  color: #0369a1;
+}
+
+.guide-card h4 {
+  font-size: 1.15rem;
+  font-weight: 800;
+  color: #18181b;
+  margin-bottom: 0.75rem;
+  line-height: 1.35;
+}
+
+.guide-card p {
+  font-size: 0.92rem;
+  line-height: 1.6;
+  color: #52525b;
+  margin-bottom: 1.25rem;
+  flex: 1;
+}
+
+.card-takeaway {
+  background: #fafaf9;
+  border-left: 3px solid #e0a52b;
+  padding: 8px 12px;
+  border-radius: 8px;
+  font-size: 0.85rem;
+  color: #27272a;
+  line-height: 1.5;
+}
+
+.guide-bullet-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  font-size: 0.88rem;
+  color: #3f3f46;
+}
+
+.guide-bullet-list li {
+  line-height: 1.5;
+}
+
+/* MANIFESTO LIST */
+.manifesto-principles-list {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  max-width: 900px;
+  margin: 0 auto 3rem auto;
+}
+
+.manifesto-item {
+  display: flex;
+  gap: 1.75rem;
+  align-items: flex-start;
+  background: #ffffff;
+  border: 1px solid rgba(0, 0, 0, 0.08);
+  border-radius: 20px;
+  padding: 1.75rem 2rem;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.02);
+  transition: transform 0.25s ease;
+}
+
+.manifesto-item:hover {
+  transform: translateX(6px);
+  border-color: #e0a52b;
+}
+
+.manifesto-num {
+  font-size: 1.8rem;
+  font-weight: 900;
+  color: #e0a52b;
+  line-height: 1;
+  font-family: serif;
+}
+
+.manifesto-body h4 {
+  font-size: 1.25rem;
+  font-weight: 800;
+  color: #18181b;
+  margin-bottom: 0.5rem;
+}
+
+.manifesto-body p {
+  font-size: 0.95rem;
+  line-height: 1.65;
+  color: #52525b;
+}
+
+/* CTA STRIP */
+.guide-cta-strip {
+  background: #18181b;
+  color: #ffffff;
+  border-radius: 20px;
+  padding: 2.25rem 2.75rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 2rem;
+  flex-wrap: wrap;
+}
+
+.cta-left h3 {
+  font-size: 1.5rem;
+  font-weight: 800;
+  margin-bottom: 0.35rem;
+}
+
+.cta-left p {
+  font-size: 0.95rem;
+  color: #a1a1aa;
+}
+
+.btn-guide-start {
+  padding: 14px 28px;
+  background: #e0a52b;
+  color: #18181b;
+  border: none;
+  border-radius: 30px;
+  font-size: 1rem;
+  font-weight: 800;
+  cursor: pointer;
+  transition: all 0.25s ease;
+  white-space: nowrap;
+}
+
+.btn-guide-start:hover {
+  background: #f4c45e;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 18px rgba(224, 165, 43, 0.4);
+}
+
+@media (max-width: 768px) {
+  .manifesto-item {
+    flex-direction: column;
+    gap: 0.75rem;
+    padding: 1.25rem;
+  }
+  .guide-cta-strip {
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 1.5rem;
+  }
+}
+

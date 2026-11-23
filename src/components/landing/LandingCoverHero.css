@@ -1,0 +1,422 @@
+/* =========================================================================
+   LandingCoverHero.css
+   Minimalist, High-Impact Opening Screen (WhoIsGuilty Aesthetic)
+   Strictly fits 100% within single viewport across all screen sizes (no scrollbars)
+   ========================================================================= */
+
+.who-is-guilty-landing-cover {
+  width: 100vw;
+  height: 100vh;
+  height: 100dvh;
+  max-height: 100vh;
+  max-height: 100dvh;
+  background-color: #ffffff;
+  color: #111111;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  padding: clamp(0.75rem, 2vh, 1.75rem) clamp(1rem, 3vw, 2.5rem);
+  box-sizing: border-box;
+  overflow: hidden;
+  user-select: none;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.who-is-guilty-landing-cover::-webkit-scrollbar {
+  display: none;
+  width: 0px;
+  height: 0px;
+}
+
+/* Top Brand Logo - Prominent & High Resolution */
+.landing-top-brand {
+  position: absolute;
+  top: clamp(0.85rem, 2.5vh, 2.2rem);
+  left: clamp(1.2rem, 3.5vw, 3.2rem);
+  display: flex;
+  align-items: center;
+  user-select: none;
+  z-index: 10;
+  transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.landing-top-brand:hover {
+  transform: translateY(-2px) scale(1.02);
+}
+
+.landing-brand-logo-img {
+  height: clamp(72px, 11vh, 120px);
+  width: auto;
+  max-width: clamp(280px, 36vw, 460px);
+  object-fit: contain;
+  display: block;
+  filter: drop-shadow(0 3px 12px rgba(0, 0, 0, 0.04));
+}
+
+/* Center Container - Perfect Vertical Centering with Generous Width */
+.landing-cover-container {
+  width: 100%;
+  max-width: 760px;
+  height: 100%;
+  max-height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  margin: auto;
+  gap: clamp(8px, 1.8vh, 18px);
+  box-sizing: border-box;
+}
+
+/* Circle Vignette Illustration (Scaled Bigger with Living Cursor Micro-Interactions) */
+.landing-illustration-wrap {
+  width: auto;
+  height: clamp(170px, 33vh, 310px);
+  max-height: 36vh;
+  max-width: min(92vw, 470px);
+  aspect-ratio: 720 / 475;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 1;
+  margin: 0;
+  animation: gentleVignetteFloat 5s infinite ease-in-out;
+  transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.landing-illustration-wrap:hover {
+  transform: scale(1.02);
+}
+
+.landing-duo-svg {
+  width: 100%;
+  height: 100%;
+  max-height: 100%;
+  max-width: 100%;
+  display: block;
+  object-fit: contain;
+  user-select: none;
+  filter: url(#pencil-rough);
+}
+
+/* =========================================================================
+   ANIMATED LIVING DOODLE CHARACTERS (The Student & The Counsellor)
+   ========================================================================= */
+
+/* Interactive Clickable Group Wrappers */
+.char-student-interactive-wrapper,
+.char-counsellor-interactive-wrapper {
+  cursor: pointer;
+  outline: none;
+  transition: opacity 0.2s ease;
+}
+
+.char-student-interactive-wrapper:hover,
+.char-counsellor-interactive-wrapper:hover {
+  filter: drop-shadow(0 4px 18px rgba(0, 0, 0, 0.06));
+}
+
+/* The Student Breathing Float */
+.char-student-torso {
+  animation: studentBreath 4.2s infinite ease-in-out;
+}
+
+@keyframes studentBreath {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-2.5px);
+  }
+}
+
+/* The Counsellor Breathing Float */
+.char-counsellor-torso {
+  animation: counsellorBreath 4.6s infinite ease-in-out 0.4s;
+}
+
+@keyframes counsellorBreath {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-2.5px);
+  }
+}
+
+/* Radiating Sparks Pulse */
+.char-sparkles {
+  transform-origin: center;
+  animation: sparkPulse 2.5s infinite ease-in-out;
+}
+
+@keyframes sparkPulse {
+  0%, 100% {
+    opacity: 0.85;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.12);
+  }
+}
+
+/* Living Natural Eyelid Blinking */
+.student-eye-group {
+  transform-origin: 214px 214px;
+  animation: naturalBlinkStudent 4.4s infinite ease-in-out;
+}
+
+@keyframes naturalBlinkStudent {
+  0%, 94%, 98%, 100% {
+    transform: scaleY(1);
+  }
+  96% {
+    transform: scaleY(0.08);
+  }
+}
+
+.counsellor-eye-group {
+  transform-origin: 505px 242px;
+  animation: naturalBlinkCounsellor 5.2s infinite ease-in-out 1.4s;
+}
+
+@keyframes naturalBlinkCounsellor {
+  0%, 95%, 98.5%, 100% {
+    transform: scaleY(1);
+  }
+  97% {
+    transform: scaleY(0.08);
+  }
+}
+
+/* Hand-Drawn Thought & Speech Bubbles */
+.char-dialogue-bubble {
+  transform-origin: bottom center;
+  animation: bubblePop 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  pointer-events: none;
+}
+
+.bubble-bg-rect {
+  filter: drop-shadow(0 4px 14px rgba(0, 0, 0, 0.08));
+  transition: all 0.2s ease;
+}
+
+@keyframes bubblePop {
+  0% {
+    opacity: 0;
+    transform: translateY(6px) scale(0.92);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* Subtle Vignette Ambient Float */
+@keyframes gentleVignetteFloat {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-4px);
+  }
+}
+
+/* =========================================================================
+   TEXT CONTENT STACK (Larger, Commanding Headline & Subtitle)
+   ========================================================================= */
+.landing-copy-block {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  width: 100%;
+  max-width: 740px;
+  gap: clamp(8px, 1.4vh, 14px);
+  flex-shrink: 0;
+}
+
+/* Story Identity Kicker Badge */
+.landing-story-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: #ffffff;
+  color: #27272a;
+  border: 1.5px solid #18181b;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  font-size: clamp(0.66rem, 1.15vh, 0.76rem);
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  padding: 4px 14px;
+  border-radius: 999px;
+  text-transform: uppercase;
+  user-select: none;
+  transition: transform 0.2s ease;
+}
+
+.landing-story-badge:hover {
+  transform: scale(1.04);
+}
+
+.landing-main-headline {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  font-size: clamp(2.1rem, 4.8vh, 3.6rem);
+  font-weight: 900;
+  letter-spacing: -0.035em;
+  color: #111111;
+  line-height: 1.08;
+  margin: 0;
+}
+
+.headline-break {
+  display: inline;
+}
+
+@media (max-width: 580px) {
+  .headline-break {
+    display: none;
+  }
+}
+
+.landing-subtitle {
+  font-size: clamp(0.9rem, 1.7vh, 1.12rem);
+  font-weight: 500;
+  color: #27272a;
+  line-height: 1.5;
+  max-width: min(92vw, 620px);
+  margin: 0;
+}
+
+/* Black Pill Button (EXPLORE / LET'S START) */
+.landing-btn-row {
+  margin: 0;
+}
+
+.btn-lets-start {
+  background-color: #111111;
+  color: #ffffff;
+  border: none;
+  border-radius: 999px;
+  padding: clamp(11px, 1.6vh, 16px) clamp(34px, 5vw, 54px);
+  font-size: clamp(0.85rem, 1.45vh, 1.05rem);
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  cursor: pointer;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.18);
+  transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.btn-lets-start:hover {
+  background-color: #000000;
+  transform: translateY(-2px) scale(1.04);
+  box-shadow: 0 8px 28px rgba(0, 0, 0, 0.28);
+}
+
+.btn-lets-start:active {
+  transform: translateY(0) scale(0.98);
+}
+
+/* Monospace Technical Footnote (Exact Match to Screenshot) */
+.landing-sound-footnote {
+  font-family: 'Courier New', Courier, monospace;
+  font-size: clamp(0.62rem, 1.1vh, 0.76rem);
+  letter-spacing: 0.15em;
+  color: #828894;
+  text-transform: uppercase;
+  cursor: pointer;
+  user-select: none;
+  transition: color 0.2s ease;
+  padding: 3px 6px;
+  margin: 0;
+  max-width: 90vw;
+  text-align: center;
+}
+
+.landing-sound-footnote:hover {
+  color: #111111;
+}
+
+/* =========================================================================
+   SPECIALIZED ADAPTATIONS FOR SHORT / MOBILE SCREENS
+   ========================================================================= */
+@media (max-height: 640px) {
+  .landing-top-brand {
+    top: 8px;
+    left: 14px;
+  }
+  .landing-brand-logo-img {
+    height: clamp(52px, 8.5vh, 68px);
+    max-width: 260px;
+  }
+  .landing-cover-container {
+    gap: 6px;
+  }
+  .landing-illustration-wrap {
+    height: 25vh;
+    max-height: 150px;
+  }
+  .landing-story-badge {
+    font-size: 0.62rem;
+    padding: 2px 8px;
+  }
+  .landing-main-headline {
+    font-size: 1.65rem;
+  }
+  .landing-subtitle {
+    font-size: 0.82rem;
+    line-height: 1.32;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+  .btn-lets-start {
+    padding: 8px 28px;
+    font-size: 0.8rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .landing-top-brand {
+    top: 10px;
+    left: 14px;
+  }
+  .landing-brand-logo-img {
+    height: clamp(54px, 8.5vh, 72px);
+    max-width: 270px;
+  }
+  .landing-illustration-wrap {
+    height: clamp(150px, 30vh, 220px);
+    max-width: 330px;
+    aspect-ratio: 720 / 475;
+  }
+  .landing-story-badge {
+    font-size: 0.64rem;
+    padding: 3px 10px;
+    letter-spacing: 0.1em;
+  }
+  .landing-main-headline {
+    font-size: clamp(1.75rem, 4.4vh, 2.3rem);
+  }
+  .landing-subtitle {
+    font-size: 0.86rem;
+    line-height: 1.4;
+  }
+  .btn-lets-start {
+    padding: 10px 34px;
+    font-size: 0.85rem;
+  }
+  .landing-sound-footnote {
+    font-size: 0.58rem;
+    letter-spacing: 0.08em;
+  }
+}

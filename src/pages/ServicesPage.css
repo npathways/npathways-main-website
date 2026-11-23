@@ -1,0 +1,133 @@
+/* =========================================================================
+   SERVICES STANDALONE PAGE STYLING
+   ========================================================================= */
+
+.services-standalone-page {
+  width: 100%;
+  min-height: 100vh;
+  background: #ffffff;
+  color: #18181b;
+  display: flex;
+  flex-direction: column;
+}
+
+.services-standalone-header {
+  position: sticky;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 72px;
+  background: rgba(255, 255, 255, 0.94);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1.5px solid #18181b;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 clamp(1rem, 3.5vw, 2.5rem);
+  z-index: 100;
+}
+
+.services-brand-zone {
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+}
+
+.services-brand-logo-img {
+  height: clamp(34px, 4.5vh, 44px);
+  width: auto;
+  object-fit: contain;
+}
+
+.services-header-nav {
+  display: inline-flex;
+  align-items: center;
+  gap: clamp(10px, 1.8vw, 24px);
+  background: rgba(255, 255, 255, 0.88);
+  border: 1.5px solid #18181b;
+  border-radius: 999px;
+  padding: 6px 20px;
+  box-shadow: 2px 2px 0px #18181b;
+}
+
+.services-nav-link {
+  background: transparent;
+  border: none;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: #52525b;
+  cursor: pointer;
+  padding: 6px 10px;
+  border-radius: 999px;
+  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+  white-space: nowrap;
+}
+
+.services-nav-link:hover {
+  color: #18181b;
+  background: rgba(24, 24, 27, 0.06);
+}
+
+.services-nav-link.active {
+  color: #111111;
+  font-weight: 900;
+}
+
+.services-header-right {
+  display: flex;
+  align-items: center;
+}
+
+.services-nav-login-btn {
+  background: #18181b;
+  color: #ffffff;
+  border: 1.5px solid #18181b;
+  border-radius: 999px;
+  padding: 8px 22px;
+  font-family: 'Inter', sans-serif;
+  font-size: 0.85rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.services-nav-login-btn:hover {
+  background: #000000;
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(24, 24, 27, 0.16);
+}
+
+
+.services-nav-consult-btn:hover {
+  background: #27272a;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(24, 24, 27, 0.16);
+}
+
+.services-standalone-main {
+  width: 100%;
+  flex-grow: 1;
+}
+
+@media (max-width: 640px) {
+  .services-standalone-header {
+    height: 64px;
+  }
+
+  .services-nav-back-btn span:last-child {
+    display: none;
+  }
+
+  .services-nav-back-btn {
+    padding: 6px 12px;
+  }
+
+  .services-nav-consult-btn {
+    padding: 6px 14px;
+    font-size: 0.78rem;
+  }
+}
