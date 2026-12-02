@@ -16,8 +16,7 @@ const TABS = [
   { id: 'study-abroad', label: 'Study Abroad Plans' },
   { id: 'destinations', label: 'Destination Packages' },
   { id: 'standalone-visa', label: 'Standalone & Visa' },
-  { id: 'test-prep', label: 'Test Prep & Languages' },
-  { id: 'bootcamps-adg', label: 'Boot Camps & Finance' }
+  { id: 'test-prep', label: 'Test Prep & Languages' }
 ];
 
 const NPathwaysServiceHub = ({ onOpenDiscoveryModal }) => {
@@ -26,10 +25,11 @@ const NPathwaysServiceHub = ({ onOpenDiscoveryModal }) => {
 
   const handleAction = (serviceName, price) => {
     sfx.playSparkle();
+    const formattedService = price ? `${serviceName} (${price})` : serviceName;
     if (onOpenDiscoveryModal) {
-      onOpenDiscoveryModal(serviceName);
+      onOpenDiscoveryModal(formattedService);
     } else {
-      toast.success(`Selected ${serviceName} (${price}). Our counsellor will contact you.`);
+      toast.success(`Selected ${formattedService}. A counsellor will contact you within 24 hours.`);
     }
   };
 
@@ -159,29 +159,6 @@ const NPathwaysServiceHub = ({ onOpenDiscoveryModal }) => {
                 </button>
                 <div className="card-note">Includes accreditation &amp; placement reporting.</div>
               </div>
-            </div>
-
-            {/* Mini-Assessment Banner */}
-            <div className="mini-assessment-callout">
-              <div className="callout-content">
-                <div className="callout-icon">
-                  <DoodleIdeaBulb size={36} />
-                </div>
-                <div>
-                  <div className="callout-title">Not sure yet? Start with the Free 10-Question Mini-Assessment</div>
-                  <div className="callout-desc">See 3 of your 7 career matches instantly, then consult a counsellor for your full blueprint.</div>
-                </div>
-              </div>
-              <button
-                className="btn-callout-action"
-                onClick={() => {
-                  sfx.playSparkle();
-                  if (onOpenDiscoveryModal) onOpenDiscoveryModal('Free Mini-Assessment');
-                  else toast.success('Launching 10-Question Mini-Assessment...');
-                }}
-              >
-                Take Free Mini-Assessment →
-              </button>
             </div>
           </div>
         )}
@@ -1088,102 +1065,6 @@ const NPathwaysServiceHub = ({ onOpenDiscoveryModal }) => {
                       </button>
                     </div>
                   </div>
-                </div>
-              </div>
-            </div>
-          </div>
-        )}
-
-        {/* Tab 6: Boot Camps & ADG Finance */}
-        {activeTab === 'bootcamps-adg' && (
-          <div className="hub-tab-pane animate-fade-in">
-            <div className="hub-pane-intro">
-              <h3>Boot Camps, Practical Skills &amp; Global Finance Credentials</h3>
-              <p>
-                Degrees open doors; practical skills keep them open. From live masterclasses to US/global finance qualifications, build credentials that employers and global institutions value.
-              </p>
-            </div>
-
-            <div className="two-column-service-grid">
-              {/* Boot Camps & Masterclasses */}
-              <div className="service-column-card">
-                <h4 className="col-card-title">Live Boot Camps &amp; Webinars</h4>
-                <div className="bootcamp-items-list">
-                  <div className="bootcamp-item">
-                    <div className="bc-badge free">EVERY WEEK</div>
-                    <h5>Free Weekly Webinars for Students &amp; Parents</h5>
-                    <p>Country spotlights, scholarship walkthroughs, and "Is study abroad right for my child?" Q&amp;A sessions.</p>
-                    <div className="bc-price">Free (Includes mini-assessment)</div>
-                  </div>
-
-                  <div className="bootcamp-item">
-                    <div className="bc-badge">ONLINE LIVE</div>
-                    <h5>Live Paid Masterclasses</h5>
-                    <p>Focused 60-min skill workshops: <em>"SOPs That Get Admits"</em>, <em>"German A1 Kickstart"</em>, <em>"LinkedIn for Freshers"</em>.</p>
-                    <div className="bc-price">₹299 <small>+ GST per masterclass</small></div>
-                  </div>
-
-                  <div className="bootcamp-item">
-                    <div className="bc-badge">INTENSIVE</div>
-                    <h5>Open Student Boot Camps</h5>
-                    <p>2-Day Interview &amp; Resume Boot Camp or 5-Day Life Skills for ages 16–23 with individual mock feedback.</p>
-                    <div className="bc-price">₹3,999–4,999 <small>+ GST per learner</small></div>
-                  </div>
-
-                  <div className="bootcamp-item">
-                    <div className="bc-badge inst">INSTITUTIONAL</div>
-                    <h5>Campus Boot Camps for Colleges</h5>
-                    <p>2-day on-campus programme for up to 60 students. Includes trainer, certifications, and NAAC/IQAC report.</p>
-                    <div className="bc-price">₹60,000 <small>+ GST per batch</small></div>
-                  </div>
-                </div>
-              </div>
-
-              {/* ADG Fundamentals */}
-              <div className="service-column-card">
-                <h4 className="col-card-title">ADG Fundamentals — Global Finance Credentials</h4>
-                <p className="adg-intro-text">
-                  The global finance certifications vertical of nPathways Global (formerly NexFin Academy). Prepares B.Com, BBA, and CA aspirants for globally recognized professional qualifications.
-                </p>
-
-                <div className="adg-grid-2x2">
-                  <div className="adg-qual-card">
-                    <div className="adg-badge">USA</div>
-                    <h6>US CMA</h6>
-                    <div className="adg-body">Awarded by IMA (USA)</div>
-                    <div className="adg-role">Management accounting, costing &amp; financial planning roles</div>
-                  </div>
-
-                  <div className="adg-qual-card">
-                    <div className="adg-badge">USA</div>
-                    <h6>US CPA</h6>
-                    <div className="adg-body">Awarded by AICPA / State Boards</div>
-                    <div className="adg-role">Audit, assurance, US GAAP and global taxation roles</div>
-                  </div>
-
-                  <div className="adg-qual-card">
-                    <div className="adg-badge">USA</div>
-                    <h6>US IRS Enrolled Agent (EA)</h6>
-                    <div className="adg-body">Awarded by US IRS</div>
-                    <div className="adg-role">US federal taxation and client representation</div>
-                  </div>
-
-                  <div className="adg-qual-card">
-                    <div className="adg-badge">UK</div>
-                    <h6>ACCA</h6>
-                    <div className="adg-body">Awarded by ACCA (UK)</div>
-                    <div className="adg-role">Global accounting, audit and international finance roles</div>
-                  </div>
-                </div>
-
-                <div className="adg-action-box">
-                  <div className="adg-action-desc">Before enrolment, our mentors evaluate your educational background and recommend the optimal credential.</div>
-                  <button
-                    className="hub-cta-btn secondary full-w"
-                    onClick={() => handleAction('ADG Finance Credential Eligibility Check', 'Free Evaluation')}
-                  >
-                    Book Free Finance Eligibility Check →
-                  </button>
                 </div>
               </div>
             </div>

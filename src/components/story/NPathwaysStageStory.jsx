@@ -18,25 +18,11 @@ import {
 import MainSiteFooter from '../common/MainSiteFooter';
 import './NPathwaysStageStory.css';
 
-const NAV_ITEMS = [
-  { id: 'beginning', label: 'The Beginning', targetId: 'section-beginning' },
-  { id: 'question', label: 'The Question', targetId: 'section-question' },
-  { id: 'mentor', label: 'The Guide', targetId: 'section-mentor' },
-  { id: 'compass', label: 'Clarity Compass', targetId: 'section-compass' },
-  { id: 'launch', label: 'New Beginnings', targetId: 'section-launch' },
-  { id: 'chase', label: 'Chase Your Dream', targetId: 'section-chase' }
-];
-
 const NPathwaysStageStory = ({ onBackToCover, onLogin, onOpenDiscoveryModal }) => {
   const navigate = useNavigate();
-  const [activeNav, setActiveNav] = useState('beginning');
-  const [isNavOnDark, setIsNavOnDark] = useState(false);
-  const [isFooterVisible, setIsFooterVisible] = useState(false);
   const [compassStage, setCompassStage] = useState('idle');
-  const [soundActive, setSoundActive] = useState(true);
-  const [mouse, setMouse] = useState({ x: 0, y: 0 });
-  const [deskAngle, setDeskAngle] = useState(0);
-  const [clarityAngle, setClarityAngle] = useState(0);
+  const [soundActive, setSoundActive] = useState(() => !sfx.isMuted());
+  const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
 
   // Chase Your Dream Creative Dispatch State (Name, Mail, Phone, Optional Msg)
   const [chaseForm, setChaseForm] = useState({
@@ -68,11 +54,27 @@ const NPathwaysStageStory = ({ onBackToCover, onLogin, onOpenDiscoveryModal }) =
     }, 600);
   };
 
+  const stageRef = useRef(null);
   const deskCompassRef = useRef(null);
+  const deskNeedleRef = useRef(null);
   const clarityCompassRef = useRef(null);
+  const clarityNeedleRef = useRef(null);
   const marqueeRef = useRef(null);
-  const isClickScrollingRef = useRef(false);
-  const clickScrollTimerRef = useRef(null);
+
+  // Start funky story groove on mount (and unlock on first pointer/scroll if needed)
+  useEffect(() => {
+    if (!sfx.isMuted()) {
+      sfx.startStoryMusic();
+    }
+    const unlock = () => {
+      if (!sfx.isMuted()) sfx.startStoryMusic();
+    };
+    window.addEventListener('pointerdown', unlock, { once: true, passive: true });
+    return () => {
+      window.removeEventListener('pointerdown', unlock);
+      sfx.stopStoryMusic();
+    };
+  }, []);
 
   // Smooth mouse tracking and 360° compass needle orientation pointing directly at cursor
   useEffect(() => {
@@ -116,42 +118,36 @@ const NPathwaysStageStory = ({ onBackToCover, onLogin, onOpenDiscoveryModal }) =
     };
 
     const loop = () => {
-      let changed = false;
-
-      // 1. Character gaze normalized tracking
+      // 1. Character gaze normalized tracking (direct CSS variables — ZERO React re-renders)
       const dx = (animState.targetMouse.x - animState.currentMouse.x) * 0.12;
       const dy = (animState.targetMouse.y - animState.currentMouse.y) * 0.12;
       if (Math.abs(dx) > 0.001 || Math.abs(dy) > 0.001) {
         animState.currentMouse.x += dx;
         animState.currentMouse.y += dy;
-        changed = true;
+        if (stageRef.current) {
+          stageRef.current.style.setProperty('--mx', animState.currentMouse.x.toFixed(3));
+          stageRef.current.style.setProperty('--my', animState.currentMouse.y.toFixed(3));
+        }
       }
 
       // 2. Desk Compass: needle points directly at cursor (full 360°)
-      if (deskCompassRef.current) {
+      if (deskCompassRef.current && deskNeedleRef.current) {
         const targetDesk = getAngleToCursor(deskCompassRef.current, animState.cursor.x, animState.cursor.y);
         const diffDesk = shortestAngleDiff(targetDesk, animState.currentDeskAngle);
         if (Math.abs(diffDesk) > 0.08) {
           animState.currentDeskAngle += diffDesk * 0.15;
-          changed = true;
+          deskNeedleRef.current.style.transform = `rotate(${animState.currentDeskAngle.toFixed(2)}deg)`;
         }
       }
 
       // 3. Clarity Compass: needle points directly at cursor (full 360°)
-      if (clarityCompassRef.current) {
+      if (clarityCompassRef.current && clarityNeedleRef.current) {
         const targetClarity = getAngleToCursor(clarityCompassRef.current, animState.cursor.x, animState.cursor.y);
         const diffClarity = shortestAngleDiff(targetClarity, animState.currentClarityAngle);
         if (Math.abs(diffClarity) > 0.08) {
           animState.currentClarityAngle += diffClarity * 0.15;
-          changed = true;
+          clarityNeedleRef.current.style.transform = `rotate(${animState.currentClarityAngle.toFixed(2)}deg)`;
         }
-      }
-
-      // Only re-render when values actually changed to prevent main-thread lag
-      if (changed) {
-        setMouse({ x: animState.currentMouse.x, y: animState.currentMouse.y });
-        setDeskAngle(animState.currentDeskAngle);
-        setClarityAngle(animState.currentClarityAngle);
       }
 
       animId = requestAnimationFrame(loop);
@@ -166,7 +162,7 @@ const NPathwaysStageStory = ({ onBackToCover, onLogin, onOpenDiscoveryModal }) =
     };
   }, []);
 
-  // Update active nav based on scroll position with bulletproof viewport detection
+  // Update scroll-driven marquee & clarity compass reveal
   useEffect(() => {
     const scroller = document.querySelector('.wig-vertical-scroller');
     if (!scroller) return;
@@ -174,10 +170,9 @@ const NPathwaysStageStory = ({ onBackToCover, onLogin, onOpenDiscoveryModal }) =
     let rAFId = null;
 
     const checkScrollPosition = () => {
-      const scrollTop = scroller.scrollTop;
       const vh = window.innerHeight;
 
-      // 1. SCROLL-DRIVEN 3-LINE MARQUEE & SIDE NAV CONTRAST INVERSION
+      // 1. SCROLL-DRIVEN 3-LINE MARQUEE
       if (marqueeRef.current) {
         const mRect = marqueeRef.current.getBoundingClientRect();
         if (mRect.top < vh && mRect.bottom > 0) {
@@ -186,13 +181,6 @@ const NPathwaysStageStory = ({ onBackToCover, onLogin, onOpenDiscoveryModal }) =
           marqueeRef.current.style.setProperty('--scroll-shift-right', `${progress * 1000 - 550}px`);
           marqueeRef.current.style.setProperty('--scroll-shift-left-alt', `${progress * -850 - 200}px`);
         }
-
-        // Detect if side nav (vertically centered at 50vh) is overlapping the solid black section
-        const navMidY = vh * 0.5;
-        const onDark = mRect.top <= (navMidY + 140) && mRect.bottom >= (navMidY - 140);
-        setIsNavOnDark(prev => (prev === onDark ? prev : onDark));
-      } else {
-        setIsNavOnDark(false);
       }
 
       // 2. CLARITY COMPASS SEQUENTIAL SCROLL REVEAL (Compass in middle first -> characters build around it)
@@ -207,56 +195,6 @@ const NPathwaysStageStory = ({ onBackToCover, onLogin, onOpenDiscoveryModal }) =
           setCompassStage(prev => (prev === 'idle' ? prev : 'idle'));
         }
       }
-
-      // 1. FOOTER VISIBILITY: Hide side nav when footer enters the viewport
-      const footerEl = document.querySelector('.site-global-footer');
-      if (footerEl) {
-        const footerRect = footerEl.getBoundingClientRect();
-        setIsFooterVisible(footerRect.top <= vh * 0.7);
-      } else {
-        setIsFooterVisible(false);
-      }
-
-      // If a click scroll is in progress, skip manual nav tracking to avoid flicker
-      if (isClickScrollingRef.current) return;
-
-      // 2. TOP ZONE (The Beginning):
-      // If scrolled within the top 120px, it's 100% "The Beginning"
-      if (scrollTop <= 120) {
-        setActiveNav(prev => (prev === 'beginning' ? prev : 'beginning'));
-        return;
-      }
-
-      // 3. BOTTOM ZONE (Chase Your Dream):
-      // If scrolled to the bottom-most boundary, activate the last item
-      if (scrollTop + scroller.clientHeight >= scroller.scrollHeight - 50) {
-        const lastId = NAV_ITEMS[NAV_ITEMS.length - 1].id;
-        setActiveNav(prev => (prev === lastId ? prev : lastId));
-        return;
-      }
-
-      // 4. GREATEST VISIBILITY (Dominant Section Algorithm):
-      // Determine which section currently occupies the largest vertical area of the viewport
-      let bestId = NAV_ITEMS[0].id;
-      let maxVisibleHeight = -1;
-
-      for (let i = 0; i < NAV_ITEMS.length; i++) {
-        const section = document.getElementById(NAV_ITEMS[i].targetId);
-        if (!section) continue;
-        const rect = section.getBoundingClientRect();
-
-        // Visible slice of section in the viewport [0, vh]
-        const visibleTop = Math.max(0, rect.top);
-        const visibleBottom = Math.min(vh, rect.bottom);
-        const visibleHeight = Math.max(0, visibleBottom - visibleTop);
-
-        if (visibleHeight > maxVisibleHeight) {
-          maxVisibleHeight = visibleHeight;
-          bestId = NAV_ITEMS[i].id;
-        }
-      }
-
-      setActiveNav(prev => (prev === bestId ? prev : bestId));
     };
 
     const handleScroll = () => {
@@ -266,31 +204,40 @@ const NPathwaysStageStory = ({ onBackToCover, onLogin, onOpenDiscoveryModal }) =
 
     checkScrollPosition();
     scroller.addEventListener('scroll', handleScroll, { passive: true });
+
+    // Lightweight IntersectionObserver for scroll-triggered two-person plot dialogue
+    const plotEls = scroller.querySelectorAll('.plot-exchange');
+    let observer;
+    if ('IntersectionObserver' in window && plotEls.length > 0) {
+      observer = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('is-visible');
+            }
+          });
+        },
+        { root: scroller, threshold: 0.22 }
+      );
+      plotEls.forEach((el) => observer.observe(el));
+    } else {
+      plotEls.forEach((el) => el.classList.add('is-visible'));
+    }
+
     return () => {
       scroller.removeEventListener('scroll', handleScroll);
       if (rAFId) cancelAnimationFrame(rAFId);
-      if (clickScrollTimerRef.current) clearTimeout(clickScrollTimerRef.current);
+      if (observer) observer.disconnect();
     };
   }, []);
 
-  const scrollToSection = (targetId, navId) => {
-    // 1. Immediately highlight the clicked button
-    setActiveNav(navId);
+  const scrollToSection = (targetId) => {
     sfx.playClick();
 
     const scroller = document.querySelector('.wig-vertical-scroller');
     const el = document.getElementById(targetId);
 
     if (scroller && el) {
-      isClickScrollingRef.current = true;
-      if (clickScrollTimerRef.current) clearTimeout(clickScrollTimerRef.current);
-
-      // Lock duration long enough to allow browser smooth scroll to finish without intermediate hijacking
-      clickScrollTimerRef.current = setTimeout(() => {
-        isClickScrollingRef.current = false;
-      }, 1400);
-
-      // Exact offset scrolling for guaranteed alignment
       if (targetId === 'section-beginning') {
         scroller.scrollTo({ top: 0, behavior: 'smooth' });
       } else {
@@ -303,11 +250,16 @@ const NPathwaysStageStory = ({ onBackToCover, onLogin, onOpenDiscoveryModal }) =
     const next = !soundActive;
     setSoundActive(next);
     sfx.setMuted(!next);
-    if (next) sfx.playSparkle();
+    if (next) {
+      sfx.playSparkle();
+      sfx.startStoryMusic();
+    } else {
+      sfx.stopStoryMusic();
+    }
   };
 
   return (
-    <div className="wig-stage-experience">
+    <div className="wig-stage-experience" ref={stageRef}>
       {/* ========================================================
           1. TOP BAR: Global Site Header Component
           ======================================================== */}
@@ -361,7 +313,7 @@ const NPathwaysStageStory = ({ onBackToCover, onLogin, onOpenDiscoveryModal }) =
           </button>
         </nav>
 
-        {/* Right Corner: Independent Login Button */}
+        {/* Right Corner: Independent Login Button + Mobile Burger */}
         <div className="wig-header-right-zone">
           <button
             className="wig-header-login-btn"
@@ -370,36 +322,110 @@ const NPathwaysStageStory = ({ onBackToCover, onLogin, onOpenDiscoveryModal }) =
           >
             Login
           </button>
+
+          <button
+            type="button"
+            className={`wig-burger-btn ${isMobileMenuOpen ? 'is-open' : ''}`}
+            onClick={() => {
+              sfx.playClick();
+              setIsMobileMenuOpen((prev) => !prev);
+            }}
+            aria-label={isMobileMenuOpen ? 'Close menu' : 'Open menu'}
+            aria-expanded={isMobileMenuOpen}
+          >
+            <span className="burger-line" />
+            <span className="burger-line" />
+            <span className="burger-line" />
+          </button>
         </div>
       </header>
 
-      {/* ========================================================
-          LEFT SIDEBAR NAV: MINIMALIST DASH "-" AND LABEL
-          Pure typography and dashes responding dynamically to scroll
-          ======================================================== */}
-      <nav className={`story-left-dash-nav ${isNavOnDark ? 'nav-on-dark' : ''} ${isFooterVisible ? 'hidden-on-footer' : ''}`} aria-label="Story Chapters Nav">
-        {NAV_ITEMS.map((item, index) => {
-          const activeIndex = NAV_ITEMS.findIndex(n => n.id === activeNav);
-          const distance = Math.abs(index - activeIndex);
-
-          let stateClass = 'dash-inactive';
-          if (distance === 0) stateClass = 'dash-active';
-          else if (distance === 1) stateClass = 'dash-neighbor';
-
-          return (
+      {/* Full-Screen Mobile Menu Overlay */}
+      {isMobileMenuOpen && (
+        <div className="mobile-fullscreen-menu" role="dialog" aria-label="Mobile Navigation Menu">
+          <div className="mobile-menu-top">
+            <img src={npathwaysLogo} alt="NPathways Global" className="wig-brand-logo-img" />
             <button
-              key={item.id}
-              className={`story-dash-item ${stateClass}`}
-              onClick={() => scrollToSection(item.targetId, item.id)}
-              title={`Jump to ${item.label}`}
-              aria-current={distance === 0 ? 'step' : undefined}
+              type="button"
+              className="mobile-menu-close-btn"
+              onClick={() => {
+                sfx.playClick();
+                setIsMobileMenuOpen(false);
+              }}
+              aria-label="Close menu"
             >
-              <span className="dash-indicator" aria-hidden="true" />
-              <span className="dash-label">{item.label}</span>
+              ✕
             </button>
-          );
-        })}
-      </nav>
+          </div>
+
+          <nav className="mobile-menu-links" aria-label="Mobile Navigation">
+            <button
+              type="button"
+              className="mobile-menu-link active"
+              onClick={() => {
+                setIsMobileMenuOpen(false);
+                scrollToSection('section-beginning');
+              }}
+            >
+              <span>The Story</span>
+              <span className="menu-active-dot">Active</span>
+            </button>
+
+            <button
+              type="button"
+              className="mobile-menu-link"
+              onClick={() => {
+                sfx.playClick();
+                setIsMobileMenuOpen(false);
+                navigate('/who-we-are');
+              }}
+            >
+              <span>Who We Are</span>
+            </button>
+
+            <button
+              type="button"
+              className="mobile-menu-link"
+              onClick={() => {
+                sfx.playClick();
+                setIsMobileMenuOpen(false);
+                navigate('/services');
+              }}
+            >
+              <span>Services</span>
+            </button>
+
+            <button
+              type="button"
+              className="mobile-menu-link"
+              onClick={() => {
+                sfx.playClick();
+                setIsMobileMenuOpen(false);
+                navigate('/contact');
+              }}
+            >
+              <span>Contact</span>
+            </button>
+          </nav>
+
+          <div className="mobile-menu-footer">
+            <button
+              type="button"
+              className="mobile-menu-login-btn"
+              onClick={() => {
+                setIsMobileMenuOpen(false);
+                if (onLogin) onLogin();
+                else {
+                  sfx.playClick();
+                  toast.success('Student & Mentor Portal Login opening soon!');
+                }
+              }}
+            >
+              Login to Student Portal
+            </button>
+          </div>
+        </div>
+      )}
 
       {/* ========================================================
           2. SMOOTH VERTICAL SCROLL CONTAINER
@@ -418,7 +444,7 @@ const NPathwaysStageStory = ({ onBackToCover, onLogin, onOpenDiscoveryModal }) =
             <div
               className="scatter-slot slot-top-left-plane"
               onClick={() => sfx.playPop()}
-              style={{ transform: `translate3d(${mouse.x * 28}px, ${mouse.y * 22}px, 0) rotate(${mouse.x * 12 - 3}deg)` }}
+              style={{ transform: 'translate3d(calc(var(--mx, 0) * 28px), calc(var(--my, 0) * 22px), 0) rotate(calc(var(--mx, 0) * 12deg - 3deg))' }}
               title="Click to interact"
             >
               <DoodlePaperPlane size={110} />
@@ -426,7 +452,7 @@ const NPathwaysStageStory = ({ onBackToCover, onLogin, onOpenDiscoveryModal }) =
             <div
               className="scatter-slot slot-top-left-coffee"
               onClick={() => sfx.playPop()}
-              style={{ transform: `translate3d(${mouse.x * 16}px, ${mouse.y * 12}px, 0) rotate(${mouse.x * -8 + 5}deg)` }}
+              style={{ transform: 'translate3d(calc(var(--mx, 0) * 16px), calc(var(--my, 0) * 12px), 0) rotate(calc(var(--mx, 0) * -8deg + 5deg))' }}
               title="Click to interact"
             >
               <DoodleCoffee size={48} />
@@ -434,7 +460,7 @@ const NPathwaysStageStory = ({ onBackToCover, onLogin, onOpenDiscoveryModal }) =
             <div
               className="scatter-slot slot-top-left-star"
               onClick={() => sfx.playSparkle()}
-              style={{ transform: `translate3d(${mouse.x * -20}px, ${mouse.y * -16}px, 0) rotate(${mouse.x * 30}deg)` }}
+              style={{ transform: 'translate3d(calc(var(--mx, 0) * -20px), calc(var(--my, 0) * -16px), 0) rotate(calc(var(--mx, 0) * 30deg))' }}
               title="Click to interact"
             >
               <DoodleStar size={22} />
@@ -444,7 +470,7 @@ const NPathwaysStageStory = ({ onBackToCover, onLogin, onOpenDiscoveryModal }) =
             <div
               className="scatter-slot slot-top-right-moon"
               onClick={() => sfx.playSparkle()}
-              style={{ transform: `translate3d(${mouse.x * -24}px, ${mouse.y * -18}px, 0) rotate(${mouse.y * 10 + 6}deg)` }}
+              style={{ transform: 'translate3d(calc(var(--mx, 0) * -24px), calc(var(--my, 0) * -18px), 0) rotate(calc(var(--my, 0) * 10deg + 6deg))' }}
               title="Click to interact"
             >
               <DoodleDreamMoon size={75} />
@@ -452,7 +478,7 @@ const NPathwaysStageStory = ({ onBackToCover, onLogin, onOpenDiscoveryModal }) =
             <div
               className="scatter-slot slot-top-right-grad"
               onClick={() => sfx.playPop()}
-              style={{ transform: `translate3d(${mouse.x * 20}px, ${mouse.y * -14}px, 0) rotate(${mouse.x * -10 - 7}deg)` }}
+              style={{ transform: 'translate3d(calc(var(--mx, 0) * 20px), calc(var(--my, 0) * -14px), 0) rotate(calc(var(--mx, 0) * -10deg - 7deg))' }}
               title="Click to interact"
             >
               <DoodleGradCap size={75} />
@@ -460,7 +486,7 @@ const NPathwaysStageStory = ({ onBackToCover, onLogin, onOpenDiscoveryModal }) =
             <div
               className="scatter-slot slot-top-right-star"
               onClick={() => sfx.playSparkle()}
-              style={{ transform: `translate3d(${mouse.x * -15}px, ${mouse.y * 20}px, 0) rotate(${mouse.y * -25}deg)` }}
+              style={{ transform: 'translate3d(calc(var(--mx, 0) * -15px), calc(var(--my, 0) * 20px), 0) rotate(calc(var(--my, 0) * -25deg))' }}
               title="Click to interact"
             >
               <DoodleStar size={20} />
@@ -470,7 +496,7 @@ const NPathwaysStageStory = ({ onBackToCover, onLogin, onOpenDiscoveryModal }) =
             <div
               className="scatter-slot slot-flank-left-q"
               onClick={() => sfx.playPop()}
-              style={{ transform: `translateY(-50%) translate3d(${mouse.x * 22}px, ${mouse.y * 16}px, 0) rotate(${mouse.x * 12 - 10}deg)` }}
+              style={{ transform: 'translateY(-50%) translate3d(calc(var(--mx, 0) * 22px), calc(var(--my, 0) * 16px), 0) rotate(calc(var(--mx, 0) * 12deg - 10deg))' }}
               title="Click to interact"
             >
               <DoodleQuestion size={54} />
@@ -478,7 +504,7 @@ const NPathwaysStageStory = ({ onBackToCover, onLogin, onOpenDiscoveryModal }) =
             <div
               className="scatter-slot slot-flank-right-compass"
               onClick={() => sfx.playPop()}
-              style={{ transform: `translateY(-50%) translate3d(${mouse.x * -18}px, ${mouse.y * 14}px, 0) rotate(${mouse.x * -24 + 6}deg)` }}
+              style={{ transform: 'translateY(-50%) translate3d(calc(var(--mx, 0) * -18px), calc(var(--my, 0) * 14px), 0) rotate(calc(var(--mx, 0) * -24deg + 6deg))' }}
               title="Click to interact"
             >
               <DoodleCompassRose size={72} />
@@ -488,7 +514,7 @@ const NPathwaysStageStory = ({ onBackToCover, onLogin, onOpenDiscoveryModal }) =
             <div
               className="scatter-slot slot-bottom-left-book"
               onClick={() => sfx.playPop()}
-              style={{ transform: `translate3d(${mouse.x * 18}px, ${mouse.y * 20}px, 0) rotate(${mouse.y * -8 - 3}deg)` }}
+              style={{ transform: 'translate3d(calc(var(--mx, 0) * 18px), calc(var(--my, 0) * 20px), 0) rotate(calc(var(--my, 0) * -8deg - 3deg))' }}
               title="Click to interact"
             >
               <DoodleOpenBook size={92} />
@@ -496,7 +522,7 @@ const NPathwaysStageStory = ({ onBackToCover, onLogin, onOpenDiscoveryModal }) =
             <div
               className="scatter-slot slot-bottom-left-star"
               onClick={() => sfx.playSparkle()}
-              style={{ transform: `translate3d(${mouse.x * -14}px, ${mouse.y * -18}px, 0) rotate(${mouse.x * 28}deg)` }}
+              style={{ transform: 'translate3d(calc(var(--mx, 0) * -14px), calc(var(--my, 0) * -18px), 0) rotate(calc(var(--mx, 0) * 28deg))' }}
               title="Click to interact"
             >
               <DoodleStar size={18} />
@@ -504,7 +530,7 @@ const NPathwaysStageStory = ({ onBackToCover, onLogin, onOpenDiscoveryModal }) =
             <div
               className="scatter-slot slot-bottom-left-q"
               onClick={() => sfx.playPop()}
-              style={{ transform: `translate3d(${mouse.x * 12}px, ${mouse.y * -12}px, 0) rotate(${mouse.x * 8}deg)` }}
+              style={{ transform: 'translate3d(calc(var(--mx, 0) * 12px), calc(var(--my, 0) * -12px), 0) rotate(calc(var(--mx, 0) * 8deg))' }}
               title="Click to interact"
             >
               <DoodleQuestion size={36} opacity={0.35} />
@@ -514,7 +540,7 @@ const NPathwaysStageStory = ({ onBackToCover, onLogin, onOpenDiscoveryModal }) =
             <div
               className="scatter-slot slot-bottom-right-bulb"
               onClick={() => sfx.playSparkle()}
-              style={{ transform: `translate3d(${mouse.x * -26}px, ${mouse.y * 22}px, 0) rotate(${mouse.x * 10 + 7}deg)` }}
+              style={{ transform: 'translate3d(calc(var(--mx, 0) * -26px), calc(var(--my, 0) * 22px), 0) rotate(calc(var(--mx, 0) * 10deg + 7deg))' }}
               title="Click to interact"
             >
               <DoodleIdeaBulb size={70} />
@@ -522,7 +548,7 @@ const NPathwaysStageStory = ({ onBackToCover, onLogin, onOpenDiscoveryModal }) =
             <div
               className="scatter-slot slot-bottom-right-globe"
               onClick={() => sfx.playPop()}
-              style={{ transform: `translate3d(${mouse.x * 20}px, ${mouse.y * -18}px, 0) rotate(${mouse.x * -15 - 4}deg)` }}
+              style={{ transform: 'translate3d(calc(var(--mx, 0) * 20px), calc(var(--my, 0) * -18px), 0) rotate(calc(var(--mx, 0) * -15deg - 4deg))' }}
               title="Click to interact"
             >
               <DoodleGlobe size={68} />
@@ -530,7 +556,7 @@ const NPathwaysStageStory = ({ onBackToCover, onLogin, onOpenDiscoveryModal }) =
             <div
               className="scatter-slot slot-bottom-right-q"
               onClick={() => sfx.playPop()}
-              style={{ transform: `translate3d(${mouse.x * -16}px, ${mouse.y * -12}px, 0) rotate(${mouse.y * 10}deg)` }}
+              style={{ transform: 'translate3d(calc(var(--mx, 0) * -16px), calc(var(--my, 0) * -12px), 0) rotate(calc(var(--my, 0) * 10deg))' }}
               title="Click to interact"
             >
               <DoodleQuestion size={42} opacity={0.35} />
@@ -542,13 +568,15 @@ const NPathwaysStageStory = ({ onBackToCover, onLogin, onOpenDiscoveryModal }) =
             {/* 3-Tier Harmonious Headline */}
             <h1 className="wig-opening-headline">
               <span className="hero-line hero-line-dream">
-                Every journey begins with a dream.
+                &ldquo;What do you want to do with your life?&rdquo;
               </span>
               <span className="hero-line hero-line-choices">
-                But when you face hundreds of choices,
+                &ldquo;I have no idea. I have too many options.&rdquo;
               </span>
               <span className="hero-line hero-line-question">
-                there's only one question:
+                We&apos;ve heard that before.
+                <br />
+                And that&apos;s exactly why we&apos;re here.
               </span>
             </h1>
           </div>
@@ -556,7 +584,7 @@ const NPathwaysStageStory = ({ onBackToCover, onLogin, onOpenDiscoveryModal }) =
 
         {/* Seamless Narrative Connector Trail: From Dream to Dilemma */}
         <div className="seamless-connector-trail" aria-hidden="true">
-          <svg viewBox="0 0 80 90" width="48" height="64" fill="none" stroke="#18181b" strokeWidth="2.2" strokeLinecap="round" strokeDasharray="5 5" filter="url(#pencil-rough)">
+          <svg viewBox="0 0 80 90" width="48" height="64" fill="none" stroke="#18181b" strokeWidth="2.2" strokeLinecap="round" strokeDasharray="5 5">
             <path d="M 40 4 C 60 30 20 55 40 82" />
             <polygon points="36,76 40,85 44,76" fill="#18181b" stroke="none" />
           </svg>
@@ -570,7 +598,7 @@ const NPathwaysStageStory = ({ onBackToCover, onLogin, onOpenDiscoveryModal }) =
           <div className="wig-confused-stage-arena">
 
             {/* SVG ILLUSTRATION: CONFUSED STUDENT & OVERWHELMING CHOICES (3-COLUMN STAGE) */}
-            <svg viewBox="0 0 1440 640" className="confused-student-full-svg" filter="url(#pencil-rough)">
+            <svg viewBox="0 0 1440 640" className="confused-student-full-svg">
               {/* Subtle Horizon Floor Line */}
               <line x1="40" y1="530" x2="1400" y2="530" stroke="#18181b" strokeWidth="2.8" strokeLinecap="round" />
               <line x1="40" y1="536" x2="1400" y2="536" stroke="rgba(0,0,0,0.15)" strokeWidth="1.5" strokeDasharray="6 6" />
@@ -581,7 +609,7 @@ const NPathwaysStageStory = ({ onBackToCover, onLogin, onOpenDiscoveryModal }) =
                   ==================================================== */}
               <g className="confused-student-character" transform="translate(-55, 14) scale(0.95)">
                 {/* Swirling Thought Cloud above Head (Positioned cleanly to the right of the head) */}
-                <g className="tangled-thoughts-cloud" transform={`translate(${330 + mouse.x * 12}, ${65 + mouse.y * 10})`}>
+                <g className="tangled-thoughts-cloud" style={{ transform: 'translate3d(calc(330px + var(--mx, 0) * 12px), calc(65px + var(--my, 0) * 10px), 0)' }}>
                   <path
                     d="M 40 100 
                        C 10 90 0 50 30 30 
@@ -601,23 +629,23 @@ const NPathwaysStageStory = ({ onBackToCover, onLogin, onOpenDiscoveryModal }) =
                   <path d="M 70 110 Q 110 130 150 90 T 170 130" fill="none" stroke="rgba(0,0,0,0.35)" strokeWidth="2" strokeDasharray="4 4" />
 
                   {/* Question Marks inside Thought Cloud - wobbling with dilemma */}
-                  <text x="65" y="70" fontFamily="'Caveat', cursive" fontSize="38" fontWeight="700" fill="#18181b" transform={`rotate(${mouse.x * 10} 65 70)`}>?</text>
-                  <text x="110" y="55" fontFamily="'Caveat', cursive" fontSize="52" fontWeight="700" fill="#18181b" transform={`rotate(${mouse.x * -12} 110 55)`}>?</text>
-                  <text x="165" y="75" fontFamily="'Caveat', cursive" fontSize="42" fontWeight="700" fill="#18181b" transform={`rotate(${mouse.y * 14} 165 75)`}>?</text>
+                  <text x="65" y="70" fontFamily="'Caveat', cursive" fontSize="38" fontWeight="700" fill="#18181b" style={{ transform: 'rotate(calc(var(--mx, 0) * 10deg))', transformOrigin: '65px 70px' }}>?</text>
+                  <text x="110" y="55" fontFamily="'Caveat', cursive" fontSize="52" fontWeight="700" fill="#18181b" style={{ transform: 'rotate(calc(var(--mx, 0) * -12deg))', transformOrigin: '110px 55px' }}>?</text>
+                  <text x="165" y="75" fontFamily="'Caveat', cursive" fontSize="42" fontWeight="700" fill="#18181b" style={{ transform: 'rotate(calc(var(--my, 0) * 14deg))', transformOrigin: '165px 75px' }}>?</text>
 
                   {/* Mini Spinning Graduation Cap Doodle */}
-                  <g transform={`rotate(${mouse.x * 35} 135 95)`}>
+                  <g style={{ transform: 'rotate(calc(var(--mx, 0) * 35deg))', transformOrigin: '135px 95px' }}>
                     <polygon points="110,95 135,82 160,95 135,105" fill="#ffffff" stroke="#18181b" strokeWidth="2.2" />
                     <line x1="135" y1="95" x2="120" y2="108" stroke="#18181b" strokeWidth="2" />
                     <circle cx="120" cy="110" r="2" fill="#18181b" />
                   </g>
 
                   {/* Mini Flight Ticket / Plane Doodle */}
-                  <path d="M 85 120 L 105 110 L 95 130 Z" fill="#ffffff" stroke="#18181b" strokeWidth="2" transform={`rotate(${mouse.y * 20} 95 120)`} />
+                  <path d="M 85 120 L 105 110 L 95 130 Z" fill="#ffffff" stroke="#18181b" strokeWidth="2" style={{ transform: 'rotate(calc(var(--my, 0) * 20deg))', transformOrigin: '95px 120px' }} />
                 </g>
 
                 {/* Flying Paper Sheets Swirling in Air - reacting dynamically to cursor */}
-                <g className="floating-paper-sheet paper-1" transform={`translate(${85 + mouse.x * 18}, ${200 + mouse.y * 14}) rotate(${mouse.x * 10 - 18})`}>
+                <g className="floating-paper-sheet paper-1" style={{ transform: 'translate3d(calc(85px + var(--mx, 0) * 18px), calc(200px + var(--my, 0) * 14px), 0) rotate(calc(var(--mx, 0) * 10deg - 18deg))' }}>
                   <rect width="64" height="82" rx="3" fill="#ffffff" stroke="#18181b" strokeWidth="2.4" />
                   <line x1="12" y1="20" x2="52" y2="20" stroke="#18181b" strokeWidth="2" />
                   <line x1="12" y1="32" x2="48" y2="32" stroke="rgba(0,0,0,0.3)" strokeWidth="1.8" />
@@ -625,14 +653,14 @@ const NPathwaysStageStory = ({ onBackToCover, onLogin, onOpenDiscoveryModal }) =
                   <line x1="12" y1="56" x2="50" y2="56" stroke="rgba(0,0,0,0.3)" strokeWidth="1.8" />
                 </g>
 
-                <g className="floating-paper-sheet paper-2" transform={`translate(${110 + mouse.x * -14}, ${360 + mouse.y * 16}) rotate(${mouse.x * -8 + 20})`}>
+                <g className="floating-paper-sheet paper-2" style={{ transform: 'translate3d(calc(110px + var(--mx, 0) * -14px), calc(360px + var(--my, 0) * 16px), 0) rotate(calc(var(--mx, 0) * -8deg + 20deg))' }}>
                   <rect width="58" height="74" rx="3" fill="#ffffff" stroke="#18181b" strokeWidth="2.4" />
                   <line x1="10" y1="16" x2="48" y2="16" stroke="#18181b" strokeWidth="2" />
                   <line x1="10" y1="28" x2="40" y2="28" stroke="rgba(0,0,0,0.3)" strokeWidth="1.8" />
                   <line x1="10" y1="40" x2="44" y2="40" stroke="rgba(0,0,0,0.3)" strokeWidth="1.8" />
                 </g>
 
-                <g className="floating-paper-sheet paper-3" transform={`translate(${390 + mouse.x * 20}, ${255 + mouse.y * -12}) rotate(${mouse.y * 14 + 22})`}>
+                <g className="floating-paper-sheet paper-3" style={{ transform: 'translate3d(calc(390px + var(--mx, 0) * 20px), calc(255px + var(--my, 0) * -12px), 0) rotate(calc(var(--my, 0) * 14deg + 22deg))' }}>
                   <rect width="48" height="62" rx="3" fill="#ffffff" stroke="#18181b" strokeWidth="2.2" />
                   <line x1="8" y1="14" x2="40" y2="14" stroke="#18181b" strokeWidth="2" />
                   <line x1="8" y1="24" x2="34" y2="24" stroke="rgba(0,0,0,0.3)" strokeWidth="1.6" />
@@ -710,9 +738,8 @@ const NPathwaysStageStory = ({ onBackToCover, onLogin, onOpenDiscoveryModal }) =
                 <g
                   className="student-perplexed-head"
                   style={{
-                    transform: `translate3d(${mouse.x * 6}px, ${mouse.y * 4}px, 0) rotate(${mouse.x * 2.2}deg)`,
-                    transformOrigin: '320px 300px',
-                    transition: 'transform 0.06s linear'
+                    transform: 'translate3d(calc(var(--mx, 0) * 6px), calc(var(--my, 0) * 4px), 0) rotate(calc(var(--mx, 0) * 2.2deg))',
+                    transformOrigin: '320px 300px'
                   }}
                 >
                   {/* Connected Neck anchoring Chin to Collar */}
@@ -769,12 +796,16 @@ const NPathwaysStageStory = ({ onBackToCover, onLogin, onOpenDiscoveryModal }) =
 
                   {/* Wide Bewildered Eyes Tracking Cursor */}
                   <ellipse cx="304" cy="238" rx="6.5" ry="6.5" fill="#ffffff" stroke="#18181b" strokeWidth="1.5" />
-                  <ellipse cx={304 + mouse.x * 4} cy={238 + mouse.y * 3} rx="3.8" ry="4.8" fill="#18181b" />
-                  <circle cx={304 + mouse.x * 4 + 1.2} cy={238 + mouse.y * 3 - 1.2} r="1.2" fill="#ffffff" />
+                  <g style={{ transform: 'translate3d(calc(var(--mx, 0) * 4px), calc(var(--my, 0) * 3px), 0)' }}>
+                    <ellipse cx="304" cy="238" rx="3.8" ry="4.8" fill="#18181b" />
+                    <circle cx="305.2" cy="236.8" r="1.2" fill="#ffffff" />
+                  </g>
 
                   <ellipse cx="348" cy="235" rx="6.5" ry="6.5" fill="#ffffff" stroke="#18181b" strokeWidth="1.5" />
-                  <ellipse cx={348 + mouse.x * 4} cy={235 + mouse.y * 3} rx="3.8" ry="4.8" fill="#18181b" />
-                  <circle cx={348 + mouse.x * 4 + 1.2} cy={235 + mouse.y * 3 - 1.2} r="1.2" fill="#ffffff" />
+                  <g style={{ transform: 'translate3d(calc(var(--mx, 0) * 4px), calc(var(--my, 0) * 3px), 0)' }}>
+                    <ellipse cx="348" cy="235" rx="3.8" ry="4.8" fill="#18181b" />
+                    <circle cx="349.2" cy="233.8" r="1.2" fill="#ffffff" />
+                  </g>
 
                   {/* Nose & Wavy Dilemma Mouth */}
                   <path d="M 326 235 L 332 255 L 326 258" fill="none" stroke="#18181b" strokeWidth="2.8" strokeLinecap="round" />
@@ -800,8 +831,8 @@ const NPathwaysStageStory = ({ onBackToCover, onLogin, onOpenDiscoveryModal }) =
                   <circle cx="100" cy="48" r="22" fill="#ffffff" stroke="#18181b" strokeWidth="2.6" />
                   <circle cx="100" cy="48" r="2" fill="#18181b" />
                   <g
+                    ref={deskNeedleRef}
                     style={{
-                      transform: `rotate(${deskAngle}deg)`,
                       transformOrigin: '100px 48px'
                     }}
                   >
@@ -822,32 +853,32 @@ const NPathwaysStageStory = ({ onBackToCover, onLogin, onOpenDiscoveryModal }) =
                   <rect x="55" y="0" width="14" height="440" fill="#ffffff" stroke="#18181b" strokeWidth="3" />
 
                   {/* Arrow 1: STEM & AI */}
-                  <g transform={`translate(55, 24) rotate(${mouse.x * 3.5 - 5})`}>
+                  <g style={{ transform: 'translate3d(55px, 24px, 0) rotate(calc(var(--mx, 0) * 3.5deg - 5deg))' }}>
                     <polygon points="0,0 160,0 185,18 160,36 0,36" fill="#ffffff" stroke="#18181b" strokeWidth="2.8" />
                     <text x="80" y="24" textAnchor="middle" fontFamily="'Inter', sans-serif" fontSize="13" fontWeight="800" fill="#18181b">STEM & AI →</text>
                   </g>
 
                   {/* Arrow 2: STUDY ABROAD */}
-                  <g transform={`translate(-110, 78) rotate(${mouse.x * -3 + 3})`}>
+                  <g style={{ transform: 'translate3d(-110px, 78px, 0) rotate(calc(var(--mx, 0) * -3deg + 3deg))' }}>
                     <polygon points="25,0 155,0 155,36 25,36 0,18" fill="#ffffff" stroke="#18181b" strokeWidth="2.8" />
                     <text x="88" y="24" textAnchor="middle" fontFamily="'Inter', sans-serif" fontSize="12" fontWeight="800" fill="#18181b">← STUDY ABROAD</text>
                   </g>
 
                   {/* Arrow 3: MANAGEMENT */}
-                  <g transform={`translate(55, 134) rotate(${mouse.x * 3 + 2})`}>
+                  <g style={{ transform: 'translate3d(55px, 134px, 0) rotate(calc(var(--mx, 0) * 3deg + 2deg))' }}>
                     <polygon points="0,0 170,0 195,18 170,36 0,36" fill="#ffffff" stroke="#18181b" strokeWidth="2.8" />
                     <text x="85" y="24" textAnchor="middle" fontFamily="'Inter', sans-serif" fontSize="12" fontWeight="800" fill="#18181b">MANAGEMENT →</text>
                   </g>
 
                   {/* Arrow 4: DESIGN & LAW (Ends at y=226, well clear of laptop below) */}
-                  <g transform={`translate(-100, 190) rotate(${mouse.x * -2.5 - 4})`}>
+                  <g style={{ transform: 'translate3d(-100px, 190px, 0) rotate(calc(var(--mx, 0) * -2.5deg - 4deg))' }}>
                     <polygon points="25,0 150,0 150,36 25,36 0,18" fill="#ffffff" stroke="#18181b" strokeWidth="2.8" />
                     <text x="85" y="24" textAnchor="middle" fontFamily="'Inter', sans-serif" fontSize="12" fontWeight="800" fill="#18181b">← DESIGN & LAW</text>
                   </g>
                 </g>
 
                 {/* Stack of Heavy Books on Ground beside Laptop */}
-                <g className="heavy-books-stack" transform={`translate(30, 445) rotate(${mouse.x * 1.5})`}>
+                <g className="heavy-books-stack" style={{ transform: 'translate3d(30px, 445px, 0) rotate(calc(var(--mx, 0) * 1.5deg))' }}>
                   <rect x="0" y="32" width="60" height="18" rx="2" fill="#ffffff" stroke="#18181b" strokeWidth="2.2" />
                   <rect x="4" y="14" width="54" height="18" rx="2" fill="#ffffff" stroke="#18181b" strokeWidth="2.2" />
                   <rect x="8" y="-4" width="48" height="18" rx="2" fill="#ffffff" stroke="#18181b" strokeWidth="2.2" />
@@ -865,10 +896,10 @@ const NPathwaysStageStory = ({ onBackToCover, onLogin, onOpenDiscoveryModal }) =
                   <line x1="52" y1="65" x2="105" y2="65" stroke="rgba(0,0,0,0.3)" strokeWidth="1.8" />
 
                   {/* Billowing Steam & "54 TABS" Badge drifting with cursor */}
-                  <g className="laptop-smoke-billows" transform={`skewX(${mouse.x * 8}) translate(${mouse.x * 5}, 0)`}>
+                  <g className="laptop-smoke-billows" style={{ transform: 'skewX(calc(var(--mx, 0) * 8deg)) translate3d(calc(var(--mx, 0) * 5px), 0, 0)' }}>
                     <path d="M 80 30 C 72 15 88 2 76 -14 C 68 -26 80 -38 72 -50" fill="none" stroke="#18181b" strokeWidth="2.4" strokeLinecap="round" />
                     <path d="M 98 28 C 106 12 94 -4 106 -18" fill="none" stroke="rgba(0,0,0,0.4)" strokeWidth="2" strokeLinecap="round" />
-                    <g transform={`translate(${86 + mouse.x * 3}, ${-38 + mouse.y * 2})`}>
+                    <g style={{ transform: 'translate3d(calc(86px + var(--mx, 0) * 3px), calc(-38px + var(--my, 0) * 2px), 0)' }}>
                       <rect width="66" height="22" rx="11" fill="#ffffff" stroke="#18181b" strokeWidth="2" />
                       <text x="33" y="15" textAnchor="middle" fontFamily="'Inter', sans-serif" fontSize="9.5" fontWeight="800" fill="#18181b">54 TABS</text>
                     </g>
@@ -888,7 +919,7 @@ const NPathwaysStageStory = ({ onBackToCover, onLogin, onOpenDiscoveryModal }) =
                 <div
                   className="cdoodle cdoodle-tl-star"
                   onClick={() => sfx.playSparkle()}
-                  style={{ transform: `translate3d(${mouse.x * -10}px, ${mouse.y * -16}px, 0) rotate(${mouse.x * 35}deg)` }}
+                  style={{ transform: 'translate3d(calc(var(--mx, 0) * -10px), calc(var(--my, 0) * -16px), 0) rotate(calc(var(--mx, 0) * 35deg))' }}
                   title="Click to interact"
                 >
                   <DoodleStar size={18} />
@@ -898,7 +929,7 @@ const NPathwaysStageStory = ({ onBackToCover, onLogin, onOpenDiscoveryModal }) =
                 <div
                   className="cdoodle cdoodle-tr-q"
                   onClick={() => sfx.playPop()}
-                  style={{ transform: `translate3d(${mouse.x * 18}px, ${mouse.y * -14}px, 0) rotate(${mouse.x * 15 + 15}deg)` }}
+                  style={{ transform: 'translate3d(calc(var(--mx, 0) * 18px), calc(var(--my, 0) * -14px), 0) rotate(calc(var(--mx, 0) * 15deg + 15deg))' }}
                   title="Click to interact"
                 >
                   <span className="ink-question-doodle">?</span>
@@ -906,7 +937,7 @@ const NPathwaysStageStory = ({ onBackToCover, onLogin, onOpenDiscoveryModal }) =
                 <div
                   className="cdoodle cdoodle-tr-star"
                   onClick={() => sfx.playSparkle()}
-                  style={{ transform: `translate3d(${mouse.x * 14}px, ${mouse.y * 18}px, 0) rotate(${mouse.y * -30}deg)` }}
+                  style={{ transform: 'translate3d(calc(var(--mx, 0) * 14px), calc(var(--my, 0) * 18px), 0) rotate(calc(var(--my, 0) * -30deg))' }}
                   title="Click to interact"
                 >
                   <DoodleStar size={20} />
@@ -916,7 +947,7 @@ const NPathwaysStageStory = ({ onBackToCover, onLogin, onOpenDiscoveryModal }) =
                 <div
                   className="cdoodle cdoodle-bl-star"
                   onClick={() => sfx.playSparkle()}
-                  style={{ transform: `translate3d(${mouse.x * -12}px, ${mouse.y * 14}px, 0) rotate(${mouse.x * 25}deg)` }}
+                  style={{ transform: 'translate3d(calc(var(--mx, 0) * -12px), calc(var(--my, 0) * 14px), 0) rotate(calc(var(--mx, 0) * 25deg))' }}
                   title="Click to interact"
                 >
                   <DoodleStar size={16} />
@@ -924,7 +955,7 @@ const NPathwaysStageStory = ({ onBackToCover, onLogin, onOpenDiscoveryModal }) =
                 <div
                   className="cdoodle cdoodle-br-star"
                   onClick={() => sfx.playSparkle()}
-                  style={{ transform: `translate3d(${mouse.x * 16}px, ${mouse.y * 12}px, 0) rotate(${mouse.y * 25}deg)` }}
+                  style={{ transform: 'translate3d(calc(var(--mx, 0) * 16px), calc(var(--my, 0) * 12px), 0) rotate(calc(var(--my, 0) * 25deg))' }}
                   title="Click to interact"
                 >
                   <DoodleStar size={16} />
@@ -932,7 +963,7 @@ const NPathwaysStageStory = ({ onBackToCover, onLogin, onOpenDiscoveryModal }) =
                 <div
                   className="cdoodle cdoodle-bottom-q"
                   onClick={() => sfx.playPop()}
-                  style={{ transform: `translate3d(${mouse.x * 10}px, ${mouse.y * 16}px, 0) rotate(${mouse.x * -12 - 10}deg)` }}
+                  style={{ transform: 'translate3d(calc(var(--mx, 0) * 10px), calc(var(--my, 0) * 16px), 0) rotate(calc(var(--mx, 0) * -12deg - 10deg))' }}
                   title="Click to interact"
                 >
                   <span className="ink-question-doodle-sm">?</span>
@@ -943,9 +974,17 @@ const NPathwaysStageStory = ({ onBackToCover, onLogin, onOpenDiscoveryModal }) =
               <h2 className="confused-main-question">
                 What do I want to become?
               </h2>
-              <p className="confused-sub-dilemma">
-                1,000+ courses. Endless options. Zero certainty.
-              </p>
+              <div className="plot-exchange" data-plot-index="0" aria-label="Student and NPathways discussion">
+                <div className="plot-turn turn-student">
+                  <span className="plot-voice-name">Student</span>
+                  <p className="plot-voice-line">&ldquo;Everyone else seems to have it figured out. How do I even pick one path?&rdquo;</p>
+                </div>
+                <span className="plot-thread" aria-hidden="true" />
+                <div className="plot-turn turn-mentor">
+                  <span className="plot-voice-name">NPathways</span>
+                  <p className="plot-voice-line">&ldquo;You don&apos;t need to solve the next ten years today. You just need a clearer place to start.&rdquo;</p>
+                </div>
+              </div>
             </div>
 
           </div>
@@ -1114,10 +1153,21 @@ const NPathwaysStageStory = ({ onBackToCover, onLogin, onOpenDiscoveryModal }) =
               <p className="mentor-main-subtitle">
                 You don't have to navigate alone. When clarity replaces confusion, a universe of possibilities opens up.
               </p>
+              <div className="plot-exchange" data-plot-index="1" aria-label="Student and NPathways discussion">
+                <div className="plot-turn turn-student">
+                  <span className="plot-voice-name">Student</span>
+                  <p className="plot-voice-line">&ldquo;Wait—there are actually paths that fit what I&apos;m good at?&rdquo;</p>
+                </div>
+                <span className="plot-thread" aria-hidden="true" />
+                <div className="plot-turn turn-mentor">
+                  <span className="plot-voice-name">NPathways</span>
+                  <p className="plot-voice-line">&ldquo;Plenty of them. Let&apos;s map out what&apos;s out there for you.&rdquo;</p>
+                </div>
+              </div>
             </div>
 
             {/* SVG SCENE: STUDENT MEETS COUNSELLOR & THE UNIVERSE OF POSSIBILITIES UNROLLS */}
-            <svg viewBox="0 0 1440 680" className="mentor-full-svg" filter="url(#pencil-rough)">
+            <svg viewBox="0 0 1440 680" className="mentor-full-svg">
               {/* Floor Horizon Line */}
               <line x1="40" y1="560" x2="1400" y2="560" stroke="#18181b" strokeWidth="2.8" strokeLinecap="round" />
               <line x1="40" y1="566" x2="1400" y2="566" stroke="rgba(0,0,0,0.15)" strokeWidth="1.5" strokeDasharray="6 6" />
@@ -1183,9 +1233,8 @@ const NPathwaysStageStory = ({ onBackToCover, onLogin, onOpenDiscoveryModal }) =
                 <g
                   className="student-happy-head"
                   style={{
-                    transform: `translate3d(${mouse.x * 5}px, ${mouse.y * 3}px, 0) rotate(${mouse.x * 2}deg)`,
-                    transformOrigin: '305px 330px',
-                    transition: 'transform 0.06s linear'
+                    transform: 'translate3d(calc(var(--mx, 0) * 5px), calc(var(--my, 0) * 3px), 0) rotate(calc(var(--mx, 0) * 2deg))',
+                    transformOrigin: '305px 330px'
                   }}
                 >
                   {/* Neck */}
@@ -1226,12 +1275,16 @@ const NPathwaysStageStory = ({ onBackToCover, onLogin, onOpenDiscoveryModal }) =
 
                   {/* Attentive Eyes Looking Right toward Counsellor */}
                   <ellipse cx="290" cy="278" rx="6.5" ry="6.5" fill="#ffffff" stroke="#18181b" strokeWidth="1.5" />
-                  <ellipse cx={292 + mouse.x * 3} cy={278 + mouse.y * 2} rx="3.8" ry="4.5" fill="#18181b" />
-                  <circle cx={292 + mouse.x * 3 + 1} cy={278 + mouse.y * 2 - 1} r="1.2" fill="#ffffff" />
+                  <g style={{ transform: 'translate3d(calc(var(--mx, 0) * 3px), calc(var(--my, 0) * 2px), 0)' }}>
+                    <ellipse cx="292" cy="278" rx="3.8" ry="4.5" fill="#18181b" />
+                    <circle cx="293" cy="277" r="1.2" fill="#ffffff" />
+                  </g>
 
                   <ellipse cx="332" cy="278" rx="6.5" ry="6.5" fill="#ffffff" stroke="#18181b" strokeWidth="1.5" />
-                  <ellipse cx={334 + mouse.x * 3} cy={278 + mouse.y * 2} rx="3.8" ry="4.5" fill="#18181b" />
-                  <circle cx={334 + mouse.x * 3 + 1} cy={278 + mouse.y * 2 - 1} r="1.2" fill="#ffffff" />
+                  <g style={{ transform: 'translate3d(calc(var(--mx, 0) * 3px), calc(var(--my, 0) * 2px), 0)' }}>
+                    <ellipse cx="334" cy="278" rx="3.8" ry="4.5" fill="#18181b" />
+                    <circle cx="335" cy="277" r="1.2" fill="#ffffff" />
+                  </g>
 
                   {/* Reassured Smile */}
                   <path d="M 310 284 L 314 298 L 309 301" fill="none" stroke="#18181b" strokeWidth="2.5" strokeLinecap="round" />
@@ -1312,8 +1365,7 @@ const NPathwaysStageStory = ({ onBackToCover, onLogin, onOpenDiscoveryModal }) =
                 <g
                   className="floating-possibility-globe"
                   style={{
-                    transform: `translate(240px, 205px) translate3d(${mouse.x * 12}px, ${mouse.y * 10}px, 0)`,
-                    transition: 'transform 0.08s ease-out'
+                    transform: 'translate3d(calc(240px + var(--mx, 0) * 12px), calc(205px + var(--my, 0) * 10px), 0)'
                   }}
                 >
                   {/* Subtle Spherical Aura */}
@@ -1426,7 +1478,7 @@ const NPathwaysStageStory = ({ onBackToCover, onLogin, onOpenDiscoveryModal }) =
                 {/* 1. Oxford & Cambridge (Top-Left) */}
                 <g
                   className="constellation-badge badge-oxford"
-                  style={{ transform: `translate(25px, 60px) rotate(-4deg) translate3d(${mouse.x * -14}px, ${mouse.y * -10}px, 0)` }}
+                  style={{ transform: 'translate3d(calc(25px + var(--mx, 0) * -14px), calc(60px + var(--my, 0) * -10px), 0) rotate(-4deg)' }}
                 >
                   <rect x="2" y="2" width="168" height="34" rx="17" fill="#18181b" opacity="0.08" />
                   <rect x="0" y="0" width="168" height="34" rx="17" fill="#ffffff" stroke="#18181b" strokeWidth="2.4" />
@@ -1437,7 +1489,7 @@ const NPathwaysStageStory = ({ onBackToCover, onLogin, onOpenDiscoveryModal }) =
                 {/* 2. MIT & Stanford (Top-Right) */}
                 <g
                   className="constellation-badge badge-mit"
-                  style={{ transform: `translate(295px, 48px) rotate(4deg) translate3d(${mouse.x * 16}px, ${mouse.y * -12}px, 0)` }}
+                  style={{ transform: 'translate3d(calc(295px + var(--mx, 0) * 16px), calc(48px + var(--my, 0) * -12px), 0) rotate(4deg)' }}
                 >
                   <rect x="2" y="2" width="155" height="34" rx="17" fill="#18181b" opacity="0.08" />
                   <rect x="0" y="0" width="155" height="34" rx="17" fill="#ffffff" stroke="#18181b" strokeWidth="2.4" />
@@ -1448,7 +1500,7 @@ const NPathwaysStageStory = ({ onBackToCover, onLogin, onOpenDiscoveryModal }) =
                 {/* 3. Global Career Horizons (Bottom-Left) */}
                 <g
                   className="constellation-badge badge-careers"
-                  style={{ transform: `translate(-15px, 240px) rotate(3deg) translate3d(${mouse.x * 12}px, ${mouse.y * 14}px, 0)` }}
+                  style={{ transform: 'translate3d(calc(-15px + var(--mx, 0) * 12px), calc(240px + var(--my, 0) * 14px), 0) rotate(3deg)' }}
                 >
                   <rect x="2" y="2" width="175" height="32" rx="16" fill="#18181b" opacity="0.08" />
                   <rect x="0" y="0" width="175" height="32" rx="16" fill="#ffffff" stroke="#18181b" strokeWidth="2.2" />
@@ -1458,7 +1510,7 @@ const NPathwaysStageStory = ({ onBackToCover, onLogin, onOpenDiscoveryModal }) =
                 {/* 4. Singapore & Sydney (Bottom-Right) */}
                 <g
                   className="constellation-badge badge-asia-pac"
-                  style={{ transform: `translate(325px, 230px) rotate(-3deg) translate3d(${mouse.x * -16}px, ${mouse.y * 12}px, 0)` }}
+                  style={{ transform: 'translate3d(calc(325px + var(--mx, 0) * -16px), calc(230px + var(--my, 0) * 12px), 0) rotate(-3deg)' }}
                 >
                   <rect x="2" y="2" width="165" height="32" rx="16" fill="#18181b" opacity="0.08" />
                   <rect x="0" y="0" width="165" height="32" rx="16" fill="#ffffff" stroke="#18181b" strokeWidth="2.2" />
@@ -1474,7 +1526,7 @@ const NPathwaysStageStory = ({ onBackToCover, onLogin, onOpenDiscoveryModal }) =
                   <path d="M 240 25 Q 240 38 228 38 Q 240 38 240 51 Q 240 38 252 38 Q 240 38 240 25 Z" fill="#18181b" />
                   
                   {/* Soaring Inspiration Paper Plane */}
-                  <g transform={`translate(${235 + mouse.x * 20}, ${20 + mouse.y * -15}) rotate(${mouse.x * 15 - 12})`}>
+                  <g style={{ transform: 'translate3d(calc(235px + var(--mx, 0) * 20px), calc(20px + var(--my, 0) * -15px), 0) rotate(calc(var(--mx, 0) * 15deg - 12deg))' }}>
                     <polygon points="30,0 0,16 12,24" fill="#ffffff" stroke="#18181b" strokeWidth="2.2" />
                     <line x1="30" y1="0" x2="12" y2="24" stroke="#18181b" strokeWidth="2" />
                   </g>
@@ -1489,9 +1541,8 @@ const NPathwaysStageStory = ({ onBackToCover, onLogin, onOpenDiscoveryModal }) =
                 <g
                   className="counsellor-hair-group"
                   style={{
-                    transform: `translate3d(${mouse.x * 4}px, ${mouse.y * 3}px, 0) rotate(${mouse.x * -1.5}deg)`,
-                    transformOrigin: '215px 290px',
-                    transition: 'transform 0.06s linear'
+                    transform: 'translate3d(calc(var(--mx, 0) * 4px), calc(var(--my, 0) * 3px), 0) rotate(calc(var(--mx, 0) * -1.5deg))',
+                    transformOrigin: '215px 290px'
                   }}
                 >
                   <path
@@ -1567,9 +1618,8 @@ const NPathwaysStageStory = ({ onBackToCover, onLogin, onOpenDiscoveryModal }) =
                   <g
                     className="counsellor-badge-group"
                     style={{
-                      transform: `rotate(${mouse.x * 6}deg)`,
-                      transformOrigin: '215px 410px',
-                      transition: 'transform 0.1s ease-out'
+                      transform: 'rotate(calc(var(--mx, 0) * 6deg))',
+                      transformOrigin: '215px 410px'
                     }}
                   >
                     <line x1="188" y1="410" x2="212" y2="465" stroke="#18181b" strokeWidth="2.6" strokeLinecap="round" />
@@ -1584,9 +1634,8 @@ const NPathwaysStageStory = ({ onBackToCover, onLogin, onOpenDiscoveryModal }) =
                 <g
                   className="counsellor-head"
                   style={{
-                    transform: `translate3d(${mouse.x * 4}px, ${mouse.y * 3}px, 0) rotate(${mouse.x * -1.5}deg)`,
-                    transformOrigin: '215px 290px',
-                    transition: 'transform 0.06s linear'
+                    transform: 'translate3d(calc(var(--mx, 0) * 4px), calc(var(--my, 0) * 3px), 0) rotate(calc(var(--mx, 0) * -1.5deg))',
+                    transformOrigin: '215px 290px'
                   }}
                 >
                   {/* Face Contour */}
@@ -1622,12 +1671,16 @@ const NPathwaysStageStory = ({ onBackToCover, onLogin, onOpenDiscoveryModal }) =
 
                   {/* Eyes Looking Left toward Student with Cursor Tracking */}
                   <ellipse cx="192" cy="254" rx="5" ry="5" fill="#ffffff" stroke="#18181b" strokeWidth="1.2" />
-                  <ellipse cx={190 + mouse.x * 2.5} cy={254 + mouse.y * 2} rx="3" ry="4" fill="#18181b" />
-                  <circle cx={190 + mouse.x * 2.5 - 0.8} cy={254 + mouse.y * 2 - 1} r="1" fill="#ffffff" />
+                  <g style={{ transform: 'translate3d(calc(var(--mx, 0) * 2.5px), calc(var(--my, 0) * 2px), 0)' }}>
+                    <ellipse cx="190" cy="254" rx="3" ry="4" fill="#18181b" />
+                    <circle cx="189.2" cy="253" r="1" fill="#ffffff" />
+                  </g>
 
                   <ellipse cx="238" cy="254" rx="5" ry="5" fill="#ffffff" stroke="#18181b" strokeWidth="1.2" />
-                  <ellipse cx={236 + mouse.x * 2.5} cy={254 + mouse.y * 2} rx="3" ry="4" fill="#18181b" />
-                  <circle cx={236 + mouse.x * 2.5 - 0.8} cy={254 + mouse.y * 2 - 1} r="1" fill="#ffffff" />
+                  <g style={{ transform: 'translate3d(calc(var(--mx, 0) * 2.5px), calc(var(--my, 0) * 2px), 0)' }}>
+                    <ellipse cx="236" cy="254" rx="3" ry="4" fill="#18181b" />
+                    <circle cx="235.2" cy="253" r="1" fill="#ffffff" />
+                  </g>
 
                   {/* Nose & Warm Reassuring Smile */}
                   <path d="M 215 258 L 218 274 L 214 277" fill="none" stroke="#18181b" strokeWidth="2.5" strokeLinecap="round" />
@@ -1646,7 +1699,7 @@ const NPathwaysStageStory = ({ onBackToCover, onLogin, onOpenDiscoveryModal }) =
 
         {/* Seamless Narrative Connector Trail: From The Guide to Clarity Compass */}
         <div className="seamless-connector-trail" aria-hidden="true">
-          <svg viewBox="0 0 80 90" width="48" height="64" fill="none" stroke="#18181b" strokeWidth="2.2" strokeLinecap="round" strokeDasharray="5 5" filter="url(#pencil-rough)">
+          <svg viewBox="0 0 80 90" width="48" height="64" fill="none" stroke="#18181b" strokeWidth="2.2" strokeLinecap="round" strokeDasharray="5 5">
             <path d="M 40 4 C 60 30 20 55 40 82" />
             <polygon points="36,76 40,85 44,76" fill="#18181b" stroke="none" />
           </svg>
@@ -1671,10 +1724,21 @@ const NPathwaysStageStory = ({ onBackToCover, onLogin, onOpenDiscoveryModal }) =
               <p className="compass-pathway-caption">
                 From self-discovery to landing at your dream global university, every milestone is clearly charted to your True North.
               </p>
+              <div className="plot-exchange" data-plot-index="2" aria-label="Student and NPathways discussion">
+                <div className="plot-turn turn-student">
+                  <span className="plot-voice-name">Student</span>
+                  <p className="plot-voice-line">&ldquo;Okay, I see the direction now. How do we actually make it happen?&rdquo;</p>
+                </div>
+                <span className="plot-thread" aria-hidden="true" />
+                <div className="plot-turn turn-mentor">
+                  <span className="plot-voice-name">NPathways</span>
+                  <p className="plot-voice-line">&ldquo;Step by step—your strengths, your shortlist, your essays, and your offer.&rdquo;</p>
+                </div>
+              </div>
             </div>
 
             {/* SVG: Grand Hand-Drawn Pathway & Clarity Compass Art */}
-            <svg viewBox="0 0 1440 680" className="clarity-compass-full-svg" filter="url(#pencil-rough)">
+            <svg viewBox="0 0 1440 680" className="clarity-compass-full-svg">
               {/* Floor Horizon Line */}
               <g className="compass-floor-build-wrap">
                 <line x1="40" y1="580" x2="1400" y2="580" stroke="#18181b" strokeWidth="2.8" strokeLinecap="round" />
@@ -1753,9 +1817,8 @@ const NPathwaysStageStory = ({ onBackToCover, onLogin, onOpenDiscoveryModal }) =
                 <g
                   className="student-compass-head"
                   style={{
-                    transform: `translate3d(${mouse.x * 5}px, ${mouse.y * 3}px, 0) rotate(${mouse.x * 2}deg)`,
-                    transformOrigin: '305px 350px',
-                    transition: 'transform 0.06s linear'
+                    transform: 'translate3d(calc(var(--mx, 0) * 5px), calc(var(--my, 0) * 3px), 0) rotate(calc(var(--mx, 0) * 2deg))',
+                    transformOrigin: '305px 350px'
                   }}
                 >
                   {/* Neck */}
@@ -1796,12 +1859,16 @@ const NPathwaysStageStory = ({ onBackToCover, onLogin, onOpenDiscoveryModal }) =
 
                   {/* Eyes Looking Right Along Pathway */}
                   <ellipse cx="290" cy="298" rx="6.5" ry="6.5" fill="#ffffff" stroke="#18181b" strokeWidth="1.5" />
-                  <ellipse cx={292 + mouse.x * 3} cy={298 + mouse.y * 2} rx="3.8" ry="4.5" fill="#18181b" />
-                  <circle cx={292 + mouse.x * 3 + 1} cy={298 + mouse.y * 2 - 1} r="1.2" fill="#ffffff" />
+                  <g style={{ transform: 'translate3d(calc(var(--mx, 0) * 3px), calc(var(--my, 0) * 2px), 0)' }}>
+                    <ellipse cx="292" cy="298" rx="3.8" ry="4.5" fill="#18181b" />
+                    <circle cx="293" cy="297" r="1.2" fill="#ffffff" />
+                  </g>
 
                   <ellipse cx="332" cy="298" rx="6.5" ry="6.5" fill="#ffffff" stroke="#18181b" strokeWidth="1.5" />
-                  <ellipse cx={334 + mouse.x * 3} cy={298 + mouse.y * 2} rx="3.8" ry="4.5" fill="#18181b" />
-                  <circle cx={334 + mouse.x * 3 + 1} cy={298 + mouse.y * 2 - 1} r="1.2" fill="#ffffff" />
+                  <g style={{ transform: 'translate3d(calc(var(--mx, 0) * 3px), calc(var(--my, 0) * 2px), 0)' }}>
+                    <ellipse cx="334" cy="298" rx="3.8" ry="4.5" fill="#18181b" />
+                    <circle cx="335" cy="297" r="1.2" fill="#ffffff" />
+                  </g>
 
                   {/* Confident Smile */}
                   <path d="M 310 304 L 314 318 L 309 321" fill="none" stroke="#18181b" strokeWidth="2.5" strokeLinecap="round" />
@@ -1877,8 +1944,8 @@ const NPathwaysStageStory = ({ onBackToCover, onLogin, onOpenDiscoveryModal }) =
 
                 {/* Dynamic Interactive Compass Needle (360° Cursor Tracking - North Tip points to Cursor) */}
                 <g
+                  ref={clarityNeedleRef}
                   style={{
-                    transform: `rotate(${clarityAngle}deg)`,
                     transformOrigin: '680px 210px'
                   }}
                 >
@@ -2015,10 +2082,8 @@ const NPathwaysStageStory = ({ onBackToCover, onLogin, onOpenDiscoveryModal }) =
                 {/* Radiant 8-Point Dream Star (True North Beacon) */}
                 <g
                   className="radiant-dream-star"
-                  transform="translate(1322, 28)"
                   style={{
-                    transform: `translate(1322px, 28px) translate3d(${mouse.x * -8}px, ${mouse.y * -6}px, 0)`,
-                    transition: 'transform 0.1s ease-out'
+                    transform: 'translate3d(calc(1322px + var(--mx, 0) * -8px), calc(28px + var(--my, 0) * -6px), 0)'
                   }}
                 >
                   <line x1="0" y1="-26" x2="0" y2="26" stroke="#18181b" strokeWidth="3" strokeLinecap="round" />
@@ -2041,8 +2106,7 @@ const NPathwaysStageStory = ({ onBackToCover, onLogin, onOpenDiscoveryModal }) =
               <g className="flight-trajectory-group">
                 {/* Ascending Paper Plane */}
                 <g
-                  transform={`translate(${1220 + mouse.x * 10}, ${70 + mouse.y * -6}) rotate(${mouse.x * 8 - 18})`}
-                  style={{ transition: 'transform 0.08s ease-out' }}
+                  style={{ transform: 'translate3d(calc(1220px + var(--mx, 0) * 10px), calc(70px + var(--my, 0) * -6px), 0) rotate(calc(var(--mx, 0) * 8deg - 18deg))' }}
                 >
                   <polygon points="32,0 0,16 12,24" fill="#ffffff" stroke="#18181b" strokeWidth="2.4" />
                   <line x1="32" y1="0" x2="12" y2="24" stroke="#18181b" strokeWidth="2.2" />
@@ -2072,10 +2136,21 @@ const NPathwaysStageStory = ({ onBackToCover, onLogin, onOpenDiscoveryModal }) =
               <p className="launch-pathway-caption">
                 The acceptance letter arrives. The bags are packed, the visa is approved, and the runway stretches into the open clouds. From an uncertain dream to a global flight — your real journey begins now.
               </p>
+              <div className="plot-exchange" data-plot-index="3" aria-label="Student and NPathways discussion">
+                <div className="plot-turn turn-student">
+                  <span className="plot-voice-name">Student</span>
+                  <p className="plot-voice-line">&ldquo;Remember when I had 54 tabs open and zero clue what to do?&rdquo;</p>
+                </div>
+                <span className="plot-thread" aria-hidden="true" />
+                <div className="plot-turn turn-mentor">
+                  <span className="plot-voice-name">NPathways</span>
+                  <p className="plot-voice-line">&ldquo;Look how far one honest question can take you.&rdquo;</p>
+                </div>
+              </div>
             </div>
 
             {/* SVG: Grand Hand-Drawn Flight & Acceptance Art */}
-            <svg viewBox="0 0 1440 680" className="launch-flight-full-svg" filter="url(#pencil-rough)">
+            <svg viewBox="0 0 1440 680" className="launch-flight-full-svg">
               {/* Floor Horizon Line */}
               <line x1="40" y1="580" x2="1400" y2="580" stroke="#18181b" strokeWidth="2.8" strokeLinecap="round" />
               <line x1="40" y1="586" x2="1400" y2="586" stroke="rgba(0,0,0,0.15)" strokeWidth="1.5" strokeDasharray="6 6" />
@@ -2318,7 +2393,7 @@ const NPathwaysStageStory = ({ onBackToCover, onLogin, onOpenDiscoveryModal }) =
                   title="Click to celebrate acceptance!"
                 >
                   {/* Parchment Certificate */}
-                  <rect x="0" y="0" width="140" height="180" rx="8" fill="#ffffff" stroke="#18181b" strokeWidth="3" filter="drop-shadow(0 6px 16px rgba(0,0,0,0.08))" />
+                  <rect x="0" y="0" width="140" height="180" rx="8" fill="#ffffff" stroke="#18181b" strokeWidth="3" />
                   {/* Decorative Border Inset */}
                   <rect x="6" y="6" width="128" height="168" rx="5" fill="none" stroke="rgba(24,24,27,0.35)" strokeWidth="1.2" strokeDasharray="4 4" />
                   
@@ -2356,9 +2431,8 @@ const NPathwaysStageStory = ({ onBackToCover, onLogin, onOpenDiscoveryModal }) =
                 <g
                   className="student-launch-head"
                   style={{
-                    transform: `translate3d(${mouse.x * 6}px, ${mouse.y * 4}px, 0) rotate(${mouse.x * 2.5}deg)`,
-                    transformOrigin: '305px 350px',
-                    transition: 'transform 0.06s linear'
+                    transform: 'translate3d(calc(var(--mx, 0) * 6px), calc(var(--my, 0) * 4px), 0) rotate(calc(var(--mx, 0) * 2.5deg))',
+                    transformOrigin: '305px 350px'
                   }}
                 >
                   {/* Neck */}
@@ -2476,12 +2550,16 @@ const NPathwaysStageStory = ({ onBackToCover, onLogin, onOpenDiscoveryModal }) =
 
                   {/* Happy Looking Upward-Right Eyes */}
                   <ellipse cx="290" cy="296" rx="6.5" ry="6.5" fill="#ffffff" stroke="#18181b" strokeWidth="1.5" />
-                  <ellipse cx={292 + mouse.x * 2.5} cy={294 + mouse.y * 2} rx="3.8" ry="4.5" fill="#18181b" />
-                  <circle cx={292 + mouse.x * 2.5 + 1} cy={294 + mouse.y * 2 - 1} r="1.2" fill="#ffffff" />
+                  <g style={{ transform: 'translate3d(calc(var(--mx, 0) * 2.5px), calc(var(--my, 0) * 2px), 0)' }}>
+                    <ellipse cx="292" cy="294" rx="3.8" ry="4.5" fill="#18181b" />
+                    <circle cx="293" cy="293" r="1.2" fill="#ffffff" />
+                  </g>
 
                   <ellipse cx="332" cy="296" rx="6.5" ry="6.5" fill="#ffffff" stroke="#18181b" strokeWidth="1.5" />
-                  <ellipse cx={334 + mouse.x * 2.5} cy={294 + mouse.y * 2} rx="3.8" ry="4.5" fill="#18181b" />
-                  <circle cx={334 + mouse.x * 2.5 + 1} cy={294 + mouse.y * 2 - 1} r="1.2" fill="#ffffff" />
+                  <g style={{ transform: 'translate3d(calc(var(--mx, 0) * 2.5px), calc(var(--my, 0) * 2px), 0)' }}>
+                    <ellipse cx="334" cy="294" rx="3.8" ry="4.5" fill="#18181b" />
+                    <circle cx="335" cy="293" r="1.2" fill="#ffffff" />
+                  </g>
 
                   {/* Beaming Victorious Smile */}
                   <path d="M 310 304 L 314 316 L 309 319" fill="none" stroke="#18181b" strokeWidth="2.5" strokeLinecap="round" />
@@ -2495,8 +2573,10 @@ const NPathwaysStageStory = ({ onBackToCover, onLogin, onOpenDiscoveryModal }) =
                   ==================================================== */}
               <g
                 className="takeoff-airliner-group"
-                transform={`translate(${810 + mouse.x * 12}, ${225 + mouse.y * -8}) scale(0.72) rotate(${-18 + mouse.x * 4})`}
-                style={{ transition: 'transform 0.08s ease-out', cursor: 'pointer' }}
+                style={{
+                  transform: 'translate3d(calc(810px + var(--mx, 0) * 12px), calc(225px + var(--my, 0) * -8px), 0) scale(0.72) rotate(calc(-18deg + var(--mx, 0) * 4deg))',
+                  cursor: 'pointer'
+                }}
                 onClick={() => {
                   sfx.playWhoosh();
                   toast.success('✈️ Flight cleared for takeoff to your dream university!');
@@ -2920,7 +3000,7 @@ const NPathwaysStageStory = ({ onBackToCover, onLogin, onOpenDiscoveryModal }) =
                   <path d="M 12 60 L 12 35 Q 22.5 25 33 35 L 33 60" fill="#ffffff" stroke="#18181b" strokeWidth="2" />
                 </g>
                 {/* Drifting Hot Air Balloon Doodle */}
-                <g transform={`translate(${290 + mouse.x * -8}, ${15 + mouse.y * -6})`}>
+                <g style={{ transform: 'translate3d(calc(290px + var(--mx, 0) * -8px), calc(15px + var(--my, 0) * -6px), 0)' }}>
                   <path d="M 0 20 C -15 0 0 -22 15 -22 C 30 -22 45 0 30 20 L 22 26 L 8 26 Z" fill="#ffffff" stroke="#18181b" strokeWidth="2" />
                   <rect x="11" y="30" width="8" height="6" fill="#ffffff" stroke="#18181b" strokeWidth="1.5" />
                   <line x1="8" y1="26" x2="11" y2="30" stroke="#18181b" strokeWidth="1.2" />
@@ -2966,12 +3046,12 @@ const NPathwaysStageStory = ({ onBackToCover, onLogin, onOpenDiscoveryModal }) =
                 The map is drawn. The stars are aligned. Take the leap.
               </p>
               <p className="chase-pathway-caption">
-                Every great journey begins with a choice. Not someone else's expectations, but your own authentic North. With clarity in your heart and mentors by your side, step forward into your tomorrow.
+                You brought the curiosity. We helped find the compass. Every great journey begins with a choice—step forward into your tomorrow.
               </p>
             </div>
 
             {/* SVG: Grand Hand-Drawn "Chase Your Dream" Ascent Art */}
-            <svg viewBox="0 0 1440 680" className="chase-dream-full-svg" filter="url(#pencil-rough)">
+            <svg viewBox="0 0 1440 680" className="chase-dream-full-svg">
               {/* Floor Horizon Line with Inked Track Dash */}
               <line x1="40" y1="580" x2="1400" y2="580" stroke="#18181b" strokeWidth="2.8" strokeLinecap="round" />
               <line x1="40" y1="586" x2="1400" y2="586" stroke="rgba(24,24,27,0.15)" strokeWidth="1.5" strokeDasharray="6 6" />
@@ -3152,8 +3232,7 @@ const NPathwaysStageStory = ({ onBackToCover, onLogin, onOpenDiscoveryModal }) =
                   ==================================================== */}
               <g
                 className="chase-leaping-student"
-                transform={`translate(${460 + mouse.x * 12}, ${260 + mouse.y * -8}) scale(0.72)`}
-                style={{ transition: 'transform 0.08s ease-out' }}
+                style={{ transform: 'translate3d(calc(460px + var(--mx, 0) * 12px), calc(260px + var(--my, 0) * -8px), 0) scale(0.72)' }}
               >
                 {/* Magnificent Origami Flight Wings (Unfolding from backpack) */}
                 <g className="student-wings-ambition" transform="translate(-10, 10)">
@@ -3300,12 +3379,16 @@ const NPathwaysStageStory = ({ onBackToCover, onLogin, onOpenDiscoveryModal }) =
 
                   {/* Bright Looking Eyes Tracking the Star */}
                   <ellipse cx="20" cy="14" rx="6" ry="6" fill="#ffffff" stroke="#18181b" strokeWidth="1.5" />
-                  <ellipse cx={22 + mouse.x * 2.5} cy={12 + mouse.y * 2} rx="3.5" ry="4" fill="#18181b" />
-                  <circle cx={22 + mouse.x * 2.5 + 1} cy={12 + mouse.y * 2 - 1} r="1.2" fill="#ffffff" />
+                  <g style={{ transform: 'translate3d(calc(var(--mx, 0) * 2.5px), calc(var(--my, 0) * 2px), 0)' }}>
+                    <ellipse cx="22" cy="12" rx="3.5" ry="4" fill="#18181b" />
+                    <circle cx="23" cy="11" r="1.2" fill="#ffffff" />
+                  </g>
 
                   <ellipse cx="58" cy="14" rx="6" ry="6" fill="#ffffff" stroke="#18181b" strokeWidth="1.5" />
-                  <ellipse cx={60 + mouse.x * 2.5} cy={12 + mouse.y * 2} rx="3.5" ry="4" fill="#18181b" />
-                  <circle cx={60 + mouse.x * 2.5 + 1} cy={12 + mouse.y * 2 - 1} r="1.2" fill="#ffffff" />
+                  <g style={{ transform: 'translate3d(calc(var(--mx, 0) * 2.5px), calc(var(--my, 0) * 2px), 0)' }}>
+                    <ellipse cx="60" cy="12" rx="3.5" ry="4" fill="#18181b" />
+                    <circle cx="61" cy="11" r="1.2" fill="#ffffff" />
+                  </g>
 
                   {/* Victorious Thrilled Smile */}
                   <path d="M 38 22 L 42 32 L 37 35" fill="none" stroke="#18181b" strokeWidth="2.5" strokeLinecap="round" />
@@ -3365,8 +3448,10 @@ const NPathwaysStageStory = ({ onBackToCover, onLogin, onOpenDiscoveryModal }) =
                     ================================================ */}
                 <g
                   className="giant-radiant-dream-star"
-                  transform={`translate(${130 + mouse.x * -10}, ${78 + mouse.y * -8})`}
-                  style={{ transition: 'transform 0.08s ease-out', cursor: 'pointer' }}
+                  style={{
+                    transform: 'translate3d(calc(130px + var(--mx, 0) * -10px), calc(78px + var(--my, 0) * -8px), 0)',
+                    cursor: 'pointer'
+                  }}
                   onClick={() => {
                     sfx.playCelebration();
                     toast.success('✨ Your True North is unlocked! Go chase your dream!');
@@ -3437,8 +3522,7 @@ const NPathwaysStageStory = ({ onBackToCover, onLogin, onOpenDiscoveryModal }) =
 
                 {/* Flying Paper Plane in Flight Formation */}
                 <g
-                  transform={`translate(${930 + mouse.x * 12}, ${120 + mouse.y * -8}) rotate(-26)`}
-                  style={{ transition: 'transform 0.08s ease-out' }}
+                  style={{ transform: 'translate3d(calc(930px + var(--mx, 0) * 12px), calc(120px + var(--my, 0) * -8px), 0) rotate(-26deg)' }}
                 >
                   <polygon points="34,0 0,16 12,24" fill="#ffffff" stroke="#18181b" strokeWidth="2.4" />
                   <line x1="34" y1="0" x2="12" y2="24" stroke="#18181b" strokeWidth="2.2" />
@@ -3504,7 +3588,6 @@ const NPathwaysStageStory = ({ onBackToCover, onLogin, onOpenDiscoveryModal }) =
                   <div className="dispatch-header-bar">
                     <div className="dispatch-kicker-zone">
                       <span className="dispatch-airmail-pill">✈ AIRMAIL · 1ST CLASS DISPATCH</span>
-                      <span className="dispatch-confidential-tag">1-ON-1 MENTOR CONVERSATION</span>
                     </div>
 
                     {/* Hand-Drawn Postage Stamp Badge */}
@@ -3698,6 +3781,17 @@ const NPathwaysStageStory = ({ onBackToCover, onLogin, onOpenDiscoveryModal }) =
                   </div>
                 </button>
               </div>
+            </div>
+
+            {/* Clean Closing Brand Note (No Bubbles) */}
+            <div className="story-closing-message-band">
+              <h3 className="story-closing-heading">And that&apos;s where your real story starts.</h3>
+              <p className="story-closing-copy">
+                Every ambition deserves clarity, and every journey deserves a steady guide.
+              </p>
+              <p className="story-closing-signature">
+                NPathways — Beyond Boundaries. Into Purpose.
+              </p>
             </div>
 
           </div>

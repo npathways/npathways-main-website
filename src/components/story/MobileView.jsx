@@ -28,10 +28,8 @@ const MOBILE_CHAPTERS = [
 const MobileView = ({ onBackToCover, onLogin, onOpenDiscoveryModal }) => {
   const navigate = useNavigate();
   const [activeChapter, setActiveChapter] = useState('m-beginning');
-  const [soundActive, setSoundActive] = useState(true);
+  const [soundActive, setSoundActive] = useState(() => !sfx.isMuted());
   const [compassAngle, setCompassAngle] = useState(0);
-  const [isSpinningGlobe, setIsSpinningGlobe] = useState(false);
-  const [globeAngle, setGlobeAngle] = useState(0);
 
   // Airmail Dispatch Form State (3-4 conversational fields)
   const [dispatchForm, setDispatchForm] = useState({
@@ -43,15 +41,19 @@ const MobileView = ({ onBackToCover, onLogin, onOpenDiscoveryModal }) => {
   const [isSubmittingDispatch, setIsSubmittingDispatch] = useState(false);
   const [isDispatchSubmitted, setIsDispatchSubmitted] = useState(false);
 
-  // Globe spin animation timer
+  // Start funky story groove on mount (and unlock on first tap if needed)
   useEffect(() => {
-    let frameId;
-    const animateGlobe = () => {
-      setGlobeAngle((prev) => (prev + 0.6) % 360);
-      frameId = requestAnimationFrame(animateGlobe);
+    if (!sfx.isMuted()) {
+      sfx.startStoryMusic();
+    }
+    const unlock = () => {
+      if (!sfx.isMuted()) sfx.startStoryMusic();
     };
-    frameId = requestAnimationFrame(animateGlobe);
-    return () => cancelAnimationFrame(frameId);
+    window.addEventListener('pointerdown', unlock, { once: true, passive: true });
+    return () => {
+      window.removeEventListener('pointerdown', unlock);
+      sfx.stopStoryMusic();
+    };
   }, []);
 
   // Track scroll position to update active chapter indicator
@@ -89,7 +91,12 @@ const MobileView = ({ onBackToCover, onLogin, onOpenDiscoveryModal }) => {
     const next = !soundActive;
     setSoundActive(next);
     sfx.setMuted(!next);
-    if (next) sfx.playSparkle();
+    if (next) {
+      sfx.playSparkle();
+      sfx.startStoryMusic();
+    } else {
+      sfx.stopStoryMusic();
+    }
   };
 
   const handleSpinCompass = () => {
@@ -174,10 +181,12 @@ const MobileView = ({ onBackToCover, onLogin, onOpenDiscoveryModal }) => {
         <div className="mobile-content-box">
           <span className="mobile-kicker-tag">A TRUE NORTH STORY</span>
           <h1 className="mobile-huge-headline">
-            Every journey begins with a dream.
+            &ldquo;What do you want to do with your life?&rdquo;
           </h1>
           <p className="mobile-lead-text">
-            A quiet ambition. A question waiting to be answered. The feeling that your true potential lies somewhere beyond the horizon.
+            &ldquo;I have no idea. I have too many options.&rdquo;
+            <br />
+            We&apos;ve heard that before. And that&apos;s exactly why we&apos;re here.
           </p>
 
           <div className="m-scroll-cue-box" onClick={() => scrollToChapter('m-question')}>
@@ -267,14 +276,14 @@ const MobileView = ({ onBackToCover, onLogin, onOpenDiscoveryModal }) => {
                   fill="none"
                   stroke="#18181b"
                   strokeWidth="1.6"
-                  transform={`rotate(${globeAngle})`}
+                  className="mobile-globe-ring-spin"
                 />
 
                 {/* Center Core Compass Star */}
                 <polygon
                   points="0,-18 5,-5 18,0 5,5 0,18 -5,5 -18,0 -5,-5"
                   fill="#18181b"
-                  transform={`rotate(${-globeAngle * 1.5})`}
+                  className="mobile-globe-star-spin"
                 />
               </g>
 

@@ -131,3 +131,216 @@
     font-size: 0.78rem;
   }
 }
+
+
+.modal-24hr-notice {
+  margin: 8px 0 0;
+  padding: 10px 14px;
+  background: #fafafa;
+  border: 1.5px solid #18181b;
+  border-radius: 10px;
+  font-size: 0.86rem;
+  line-height: 1.45;
+  color: #27272a;
+}
+
+.modal-service-prefilled {
+  font-weight: 800;
+  background: #f4f4f5 !important;
+  color: #111111;
+}
+
+
+/* =========================================================================
+   SERVICE BOOKING POP-UP MODAL
+   ========================================================================= */
+.story-modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(17, 17, 19, 0.6);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  z-index: 2000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1.25rem;
+  box-sizing: border-box;
+}
+
+.story-modal-card {
+  position: relative;
+  background: #ffffff;
+  color: #18181b;
+  border: 2px solid #18181b;
+  border-radius: 20px;
+  corner-shape: squircle;
+  box-shadow: 6px 6px 0px #18181b, 0 24px 50px rgba(0, 0, 0, 0.24);
+  max-width: 540px;
+  width: 100%;
+  max-height: 90vh;
+  overflow-y: auto;
+  padding: clamp(1.5rem, 3vw, 2.2rem);
+  box-sizing: border-box;
+  animation: modalPopIn 0.24s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes modalPopIn {
+  from {
+    opacity: 0;
+    transform: translateY(14px) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.story-modal-card .modal-close-btn {
+  position: absolute;
+  top: 1rem;
+  right: 1rem;
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  corner-shape: squircle;
+  border: 1.5px solid #18181b;
+  background: #ffffff;
+  color: #18181b;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  font-size: 0.95rem;
+  font-weight: 800;
+  transition: all 0.2s ease;
+}
+
+.story-modal-card .modal-close-btn:hover {
+  background: #18181b;
+  color: #ffffff;
+}
+
+.modal-inner-content {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.modal-header {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding-right: 2rem;
+}
+
+.story-modal-card .modal-badge-pill {
+  display: inline-block;
+  width: fit-content;
+  font-size: 0.68rem;
+  font-weight: 900;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  background: #18181b;
+  color: #ffffff;
+  padding: 4px 10px;
+  border-radius: 999px;
+}
+
+.story-modal-card .modal-title {
+  margin: 0;
+  font-size: clamp(1.3rem, 2.2vw, 1.65rem);
+  font-weight: 900;
+  color: #111111;
+  line-height: 1.2;
+}
+
+.modal-lead-form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.modal-lead-form .form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.modal-lead-form .form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.modal-lead-form .form-group label {
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: #27272a;
+}
+
+.modal-lead-form .modal-input {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 10px 12px;
+  border-radius: 10px;
+  border: 1.5px solid #d4d4d8;
+  background: #ffffff;
+  font-family: inherit;
+  font-size: 0.9rem;
+  color: #18181b;
+  transition: border-color 0.2s ease;
+}
+
+.modal-lead-form .modal-input:focus {
+  outline: none;
+  border-color: #18181b;
+}
+
+.story-modal-card .btn-modal-submit {
+  width: 100%;
+  padding: 12px 20px;
+  margin-top: 4px;
+  background: #18181b;
+  color: #ffffff;
+  border: 1.5px solid #18181b;
+  border-radius: 14px;
+  corner-shape: squircle;
+  font-family: inherit;
+  font-size: 0.92rem;
+  font-weight: 800;
+  cursor: pointer;
+  box-shadow: 2px 2px 0px #18181b;
+  transition: transform 0.2s ease, background-color 0.2s ease;
+}
+
+.story-modal-card .btn-modal-submit:hover:not(:disabled) {
+  background: #000000;
+  transform: translateY(-2px);
+}
+
+.story-modal-card .modal-success-screen {
+  text-align: center;
+  padding: 1rem 0;
+}
+
+.story-modal-card .success-icon-ring {
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  background: #dcfce7;
+  color: #15803d;
+  border: 2px solid #15803d;
+  font-size: 1.6rem;
+  font-weight: 900;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 1rem;
+}
+
+@media (max-width: 560px) {
+  .modal-lead-form .form-row {
+    grid-template-columns: 1fr;
+  }
+}

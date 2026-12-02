@@ -24,11 +24,14 @@
   /* Typography */
   --font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
   
-  /* Radii & Shadows */
-  --radius-sm: 6px;
-  --radius-md: 10px;
+  /* Radii & Shadows (Squircle System) */
+  --radius-sm: 8px;
+  --radius-md: 12px;
   --radius-lg: 16px;
-  --radius-full: 9999px;
+  --radius-full: 14px;
+  --squircle-sm: 10px;
+  --squircle-md: 14px;
+  --squircle-lg: 18px;
 
   --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
   --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.08), 0 2px 4px -2px rgba(0, 0, 0, 0.05);
@@ -80,6 +83,53 @@ button {
   cursor: pointer;
   border: none;
   background: none;
+  corner-shape: squircle;
+}
+
+/* Global Squircle Cohesion across buttons, menus, badges, forms & cards */
+.hub-tab-btn,
+.country-pill,
+.hub-cta-btn,
+.tbl-cta-btn,
+.item-book-btn,
+.compass-badge-pill,
+.launch-badge-pill,
+.chase-badge-pill,
+.hero-kicker-pill,
+.who-kicker-badge,
+.contact-kicker-badge,
+.hub-kicker-badge,
+.dispatch-airmail-pill,
+.dispatch-optional-badge,
+.dispatch-success-wax-stamp {
+  border-radius: 12px !important;
+  corner-shape: squircle;
+}
+
+.dispatch-postcard-body,
+.dispatch-success-stationery,
+.pricing-card,
+.country-detail-card,
+.service-column-card,
+.stage-block,
+.philo-card,
+.philo-how-box,
+.founder-letter-frame,
+.entity-box,
+.info-card,
+.hub-legal-footer,
+.story-modal-card,
+.modal-dialog-card {
+  border-radius: 20px !important;
+  corner-shape: squircle;
+}
+
+.dispatch-handwritten-textarea,
+.modal-input,
+.modal-24hr-notice,
+.dispatch-submit-launch-btn {
+  border-radius: 12px !important;
+  corner-shape: squircle;
 }
 
 .container {
@@ -87,5 +137,33 @@ button {
   max-width: 1280px;
   margin: 0 auto;
   padding: 0 1.5rem;
+}
+
+/* Mobile Performance: Zero fading/decorative animations & instant reveals */
+@media (max-width: 860px) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+  }
+
+  .plot-turn,
+  .plot-thread,
+  .who-reveal,
+  .grand-compass-dial-group,
+  .compass-floor-build-wrap,
+  .compass-student-build-wrap,
+  .compass-startpost-build-wrap,
+  .mapped-pathway-group,
+  .mapped-pathway-group .pathway-milestone,
+  .mapped-pathway-group .milestone-pop-body,
+  .dream-destination-summit,
+  .flight-trajectory-group {
+    opacity: 1 !important;
+    transform: none !important;
+  }
 }
 

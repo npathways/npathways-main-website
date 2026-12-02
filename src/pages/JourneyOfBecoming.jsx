@@ -3,7 +3,6 @@ import npathwaysLogo from '../assets/logo.png';
 import { PencilFilter } from '../components/illustrations/PencilFilter';
 import LandingCoverHero from '../components/landing/LandingCoverHero';
 import NPathwaysStageStory from '../components/story/NPathwaysStageStory';
-import MobileView from '../components/story/MobileView';
 import { sfx } from '../utils/soundEffects';
 import toast, { Toaster } from 'react-hot-toast';
 import './JourneyOfBecoming.css';
@@ -12,17 +11,6 @@ const JourneyOfBecoming = () => {
   const [hasEntered, setHasEntered] = useState(false);
   const [soundEnabled, setSoundEnabled] = useState(true);
   const [isModalOpen, setIsModalOpen] = useState(false);
-  const [isMobile, setIsMobile] = useState(() => {
-    return typeof window !== 'undefined' ? window.innerWidth <= 768 : false;
-  });
-
-  useEffect(() => {
-    const handleResize = () => {
-      setIsMobile(window.innerWidth <= 768);
-    };
-    window.addEventListener('resize', handleResize);
-    return () => window.removeEventListener('resize', handleResize);
-  }, []);
 
   // Lead Form State
   const [leadForm, setLeadForm] = useState({
@@ -116,37 +104,20 @@ const JourneyOfBecoming = () => {
       <PencilFilter />
       <Toaster position="top-right" />
 
-      {/* STAGE EXPERIENCE: Responsive Mobile View (Portrait Webtoon) vs. Desktop Stage */}
-      {isMobile ? (
-        <MobileView
-          onBackToCover={() => {
-            sfx.playWhoosh();
-            setHasEntered(false);
-          }}
-          onLogin={() => toast.success('Student & Mentor Portal Login opening soon!')}
-          onOpenDiscoveryModal={(preselectedProgram) => {
-            sfx.playSparkle();
-            if (preselectedProgram && typeof preselectedProgram === 'string') {
-              setLeadForm(prev => ({ ...prev, program: preselectedProgram }));
-            }
-            setIsModalOpen(true);
-          }}
-        />
-      ) : (
-        <NPathwaysStageStory
-          onBackToCover={() => {
-            sfx.playWhoosh();
-            setHasEntered(false);
-          }}
-          onOpenDiscoveryModal={(preselectedProgram) => {
-            sfx.playSparkle();
-            if (preselectedProgram && typeof preselectedProgram === 'string') {
-              setLeadForm(prev => ({ ...prev, program: preselectedProgram }));
-            }
-            setIsModalOpen(true);
-          }}
-        />
-      )}
+      {/* STAGE EXPERIENCE: Unified Story Experience across Desktop & Mobile */}
+      <NPathwaysStageStory
+        onBackToCover={() => {
+          sfx.playWhoosh();
+          setHasEntered(false);
+        }}
+        onOpenDiscoveryModal={(preselectedProgram) => {
+          sfx.playSparkle();
+          if (preselectedProgram && typeof preselectedProgram === 'string') {
+            setLeadForm(prev => ({ ...prev, program: preselectedProgram }));
+          }
+          setIsModalOpen(true);
+        }}
+      />
 
       {/* DISCOVERY SESSION MODAL */}
       {isModalOpen && (
@@ -233,7 +204,6 @@ const JourneyOfBecoming = () => {
                       >
                         <option value="Clarity Compass Core (₹4,499)">Clarity Compass Core (₹4,499)</option>
                         <option value="Clarity Compass Pro (₹11,000)">Clarity Compass Pro (₹11,000)</option>
-                        <option value="Free 10-Question Mini-Assessment">Free 10-Question Mini-Assessment</option>
                         <option value="Study Abroad Plans (Lite / Basic / Standard / Pro)">Study Abroad Plans (Lite / Basic / Standard / Pro)</option>
                         <option value="Germany Masters Package (₹97,000)">Germany Masters Package (₹97,000)</option>
                         <option value="Italy Public Universities & Scholarships (₹1,62,000)">Italy Public Universities (₹1,62,000)</option>
@@ -241,8 +211,6 @@ const JourneyOfBecoming = () => {
                         <option value="MBBS Abroad (₹1,47,500)">MBBS Abroad (Russia / Georgia)</option>
                         <option value="Ivy League & Top Global Universities">Ivy League &amp; Top Global Universities</option>
                         <option value="Live Paid Masterclasses (₹299)">Live Masterclass (₹299)</option>
-                        <option value="Student / Campus Boot Camp">Student / Campus Boot Camp</option>
-                        <option value="ADG Finance Credentials (US CMA / CPA / EA / ACCA)">ADG Finance Credentials (CMA / CPA / EA / ACCA)</option>
                         <option value="IELTS / Language Coaching (German / French)">IELTS / Language Coaching (German / French)</option>
                         <option value="Standalone SOP / LOR / Visa Service">Standalone SOP / LOR / Visa Service</option>
                       </select>

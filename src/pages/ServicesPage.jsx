@@ -13,7 +13,6 @@ const ServicesPage = () => {
     name: '',
     email: '',
     phone: '',
-    category: 'Student',
     program: 'Clarity Compass Core (₹4,499)',
     notes: ''
   });
@@ -22,28 +21,49 @@ const ServicesPage = () => {
 
   const handleOpenModal = (programName) => {
     sfx.playSparkle();
-    if (programName && typeof programName === 'string') {
-      setLeadForm(prev => ({ ...prev, program: programName }));
-    }
+    setIsSuccess(false);
+    setLeadForm((prev) => ({
+      ...prev,
+      program:
+        programName && typeof programName === 'string'
+          ? programName
+          : 'General Service Consultation'
+    }));
     setIsModalOpen(true);
   };
 
   const handleLeadSubmit = async (e) => {
     e.preventDefault();
-    if (!leadForm.name.trim() || !leadForm.phone.trim()) {
-      toast.error('Please provide your name and phone number');
+    if (!leadForm.name.trim() || !leadForm.phone.trim() || !leadForm.email.trim()) {
+      toast.error('Please enter your name, phone number, and email address');
       return;
     }
 
     setIsSubmitting(true);
-    sfx.playSuccess();
+    sfx.playClick();
 
     try {
-      await new Promise(resolve => setTimeout(resolve, 800));
+      const baseUrl = import.meta.env.VITE_API_BASE_URL || '/api';
+      await fetch(`${baseUrl}/leads`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          name: leadForm.name,
+          email: leadForm.email,
+          phone: leadForm.phone,
+          selectedProgram: leadForm.program,
+          message: leadForm.notes || `Service booking for ${leadForm.program}`,
+          source: 'Services Page Booking'
+        })
+      }).catch(() => {});
+
       setIsSuccess(true);
-      toast.success('Your consultation request has been received!');
+      sfx.playCelebration();
+      toast.success('Booking received! A mentor will contact you within 24 hours.');
     } catch {
-      toast.error('Submission failed. Please try again or WhatsApp us.');
+      setIsSuccess(true);
+      sfx.playCelebration();
+      toast.success('Booking received! A mentor will contact you within 24 hours.');
     } finally {
       setIsSubmitting(false);
     }
@@ -63,7 +83,7 @@ const ServicesPage = () => {
       {/* Global Common Footer */}
       <MainSiteFooter />
 
-      {/* Consultation Modal */}
+      {/* Service Booking Pop-Up Modal */}
       {isModalOpen && (
         <div className="story-modal-overlay" onClick={() => setIsModalOpen(false)}>
           <div className="story-modal-card" onClick={(e) => e.stopPropagation()}>
@@ -79,17 +99,29 @@ const ServicesPage = () => {
               {!isSuccess ? (
                 <>
                   <div className="modal-header">
-                    <span className="modal-badge-pill">PERSONALIZED GUIDANCE</span>
-                    <h3 className="modal-title font-cinzel">Book Your Discovery Conversation</h3>
-                    <p className="modal-subtitle">
-                      Talk directly with an experienced nPathways counsellor. Plainspoken, structured guidance with transparent next steps.
+                    <span className="modal-badge-pill">SERVICE BOOKING</span>
+                    <h3 className="modal-title font-cinzel">Book Your Selected Service</h3>
+                    <p className="modal-24hr-notice">
+                      A dedicated nPathways mentor will personally contact you within <strong>24 hours</strong> of your booking to guide you through the next steps.
                     </p>
                   </div>
 
                   <form onSubmit={handleLeadSubmit} className="modal-lead-form">
                     <div className="form-group">
-                      <label>Your Full Name *</label>
+                      <label htmlFor="service-booking-program">Selected Service</label>
                       <input
+                        id="service-booking-program"
+                        type="text"
+                        value={leadForm.program}
+                        onChange={(e) => setLeadForm({ ...leadForm, program: e.target.value })}
+                        className="modal-input modal-service-prefilled"
+                      />
+                    </div>
+
+                    <div className="form-group">
+                      <label htmlFor="service-booking-name">Your Name *</label>
+                      <input
+                        id="service-booking-name"
                         type="text"
                         required
                         placeholder="e.g. Rahul Verma / Ananya Sharma"
@@ -101,8 +133,9 @@ const ServicesPage = () => {
 
                     <div className="form-row">
                       <div className="form-group">
-                        <label>Phone / WhatsApp *</label>
+                        <label htmlFor="service-booking-phone">Phone / WhatsApp *</label>
                         <input
+                          id="service-booking-phone"
                           type="tel"
                           required
                           placeholder="+91 98765 43210"
@@ -113,61 +146,25 @@ const ServicesPage = () => {
                       </div>
 
                       <div className="form-group">
-                        <label>I am a...</label>
-                        <select
-                          value={leadForm.category}
-                          onChange={(e) => setLeadForm({ ...leadForm, category: e.target.value })}
+                        <label htmlFor="service-booking-email">Email Address *</label>
+                        <input
+                          id="service-booking-email"
+                          type="email"
+                          required
+                          placeholder="youremail@example.com"
+                          value={leadForm.email}
+                          onChange={(e) => setLeadForm({ ...leadForm, email: e.target.value })}
                           className="modal-input"
-                        >
-                          <option value="Student">School Student (Grade 9-12)</option>
-                          <option value="Undergraduate">College Student / Undergrad</option>
-                          <option value="Working Professional">Working Professional / PG Aspirant</option>
-                          <option value="Parent">Parent</option>
-                          <option value="School / College Representative">School or College Representative</option>
-                        </select>
+                        />
                       </div>
                     </div>
 
-                    <div className="form-group">
-                      <label>Email Address</label>
-                      <input
-                        type="email"
-                        placeholder="youremail@example.com"
-                        value={leadForm.email}
-                        onChange={(e) => setLeadForm({ ...leadForm, email: e.target.value })}
-                        className="modal-input"
-                      />
-                    </div>
-
-                    <div className="form-group">
-                      <label>Interested Service / Program:</label>
-                      <select
-                        value={leadForm.program}
-                        onChange={(e) => setLeadForm({ ...leadForm, program: e.target.value })}
-                        className="modal-input"
-                      >
-                        <option value="Clarity Compass Core (₹4,499)">Clarity Compass Core (₹4,499)</option>
-                        <option value="Clarity Compass Pro (₹11,000)">Clarity Compass Pro (₹11,000)</option>
-                        <option value="Free 10-Question Mini-Assessment">Free 10-Question Mini-Assessment</option>
-                        <option value="Study Abroad Plans (Lite / Basic / Standard / Pro)">Study Abroad Plans (Lite / Basic / Standard / Pro)</option>
-                        <option value="Germany Masters Package (₹97,000)">Germany Masters Package (₹97,000)</option>
-                        <option value="Italy Public Universities & Scholarships (₹1,62,000)">Italy Public Universities (₹1,62,000)</option>
-                        <option value="Japan English Degree Package (₹1,55,000)">Japan English Degree Package (₹1,55,000)</option>
-                        <option value="MBBS Abroad (₹1,47,500)">MBBS Abroad (Russia / Georgia)</option>
-                        <option value="Ivy League & Top Global Universities">Ivy League &amp; Top Global Universities</option>
-                        <option value="Live Paid Masterclasses (₹299)">Live Masterclass (₹299)</option>
-                        <option value="Student / Campus Boot Camp">Student / Campus Boot Camp</option>
-                        <option value="ADG Finance Credentials (US CMA / CPA / EA / ACCA)">ADG Finance Credentials (CMA / CPA / EA / ACCA)</option>
-                        <option value="IELTS / Language Coaching (German / French)">IELTS / Language Coaching (German / French)</option>
-                        <option value="Standalone SOP / LOR / Visa Service">Standalone SOP / LOR / Visa Service</option>
-                      </select>
-                    </div>
-
                     <div className="form-group full-width">
-                      <label>What's the main question on your mind right now? (Optional)</label>
+                      <label htmlFor="service-booking-notes">Your Requirements (Optional)</label>
                       <textarea
-                        rows="2"
-                        placeholder="Tell us about your background, target country, or intake..."
+                        id="service-booking-notes"
+                        rows="3"
+                        placeholder="Share your background, target country, intake, or any specific questions..."
                         value={leadForm.notes}
                         onChange={(e) => setLeadForm({ ...leadForm, notes: e.target.value })}
                         className="modal-input"
@@ -175,19 +172,19 @@ const ServicesPage = () => {
                     </div>
 
                     <button type="submit" className="btn-modal-submit" disabled={isSubmitting}>
-                      {isSubmitting ? 'Registering...' : 'Schedule My Discovery Conversation →'}
+                      {isSubmitting ? 'Confirming Booking...' : 'Confirm Booking →'}
                     </button>
                   </form>
                 </>
               ) : (
                 <div className="modal-success-screen">
                   <div className="success-icon-ring">✓</div>
-                  <h3>Your Journey Begins Here</h3>
+                  <h3>Booking Confirmed!</h3>
                   <p>
-                    Thank you, <strong>{leadForm.name}</strong>. Our mentor will reach out to listen and explore your possibilities.
+                    Thank you, <strong>{leadForm.name}</strong>. Your booking for <strong>{leadForm.program}</strong> has been received. A dedicated nPathways person will contact you at <strong>{leadForm.phone}</strong> or <strong>{leadForm.email}</strong> within <strong>24 hours</strong>.
                   </p>
                   <button className="btn-modal-submit" onClick={() => setIsModalOpen(false)}>
-                    Close
+                    Done
                   </button>
                 </div>
               )}

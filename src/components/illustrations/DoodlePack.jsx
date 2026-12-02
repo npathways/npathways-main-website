@@ -17,7 +17,6 @@ export const DoodlePaperPlane = ({ className = '', size = 80 }) => (
     strokeWidth="2.6" 
     strokeLinecap="round" 
     strokeLinejoin="round"
-    filter="url(#pencil-rough)"
     style={{ display: 'block', overflow: 'visible' }}
   >
     {/* Looped flight trajectory trail */}
@@ -48,7 +47,6 @@ export const DoodleDreamMoon = ({ className = '', size = 70 }) => (
     strokeWidth="2.6" 
     strokeLinecap="round" 
     strokeLinejoin="round"
-    filter="url(#pencil-rough)"
     style={{ display: 'block', overflow: 'visible' }}
   >
     <path 
@@ -79,7 +77,6 @@ export const DoodleGradCap = ({ className = '', size = 70 }) => (
     strokeWidth="2.6" 
     strokeLinecap="round" 
     strokeLinejoin="round"
-    filter="url(#pencil-rough)"
     style={{ display: 'block', overflow: 'visible' }}
   >
     <polygon points="50,12 95,30 50,48 5,30" fill="#ffffff" />
@@ -101,7 +98,6 @@ export const DoodleIdeaBulb = ({ className = '', size = 65 }) => (
     strokeWidth="2.6" 
     strokeLinecap="round" 
     strokeLinejoin="round"
-    filter="url(#pencil-rough)"
     style={{ display: 'block', overflow: 'visible' }}
   >
     {/* Glass bulb */}
@@ -136,7 +132,6 @@ export const DoodleOpenBook = ({ className = '', size = 75 }) => (
     strokeWidth="2.6" 
     strokeLinecap="round" 
     strokeLinejoin="round"
-    filter="url(#pencil-rough)"
     style={{ display: 'block', overflow: 'visible' }}
   >
     {/* Left Page */}
@@ -163,7 +158,6 @@ export const DoodleGlobe = ({ className = '', size = 65 }) => (
     strokeWidth="2.5" 
     strokeLinecap="round" 
     strokeLinejoin="round"
-    filter="url(#pencil-rough)"
     style={{ display: 'block', overflow: 'visible' }}
   >
     <circle cx="40" cy="40" r="32" fill="#ffffff" />
@@ -186,7 +180,6 @@ export const DoodleCompassRose = ({ className = '', size = 70 }) => (
     strokeWidth="2.4" 
     strokeLinecap="round" 
     strokeLinejoin="round"
-    filter="url(#pencil-rough)"
     style={{ display: 'block', overflow: 'visible' }}
   >
     <circle cx="45" cy="45" r="36" fill="#ffffff" strokeWidth="2.5" />
@@ -211,7 +204,6 @@ export const DoodleCoffee = ({ className = '', size = 55 }) => (
     strokeWidth="2.5" 
     strokeLinecap="round" 
     strokeLinejoin="round"
-    filter="url(#pencil-rough)"
     style={{ display: 'block', overflow: 'visible' }}
   >
     {/* Cup */}

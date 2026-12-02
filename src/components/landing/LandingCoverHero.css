@@ -59,7 +59,7 @@
 /* Center Container - Perfect Vertical Centering with Generous Width */
 .landing-cover-container {
   width: 100%;
-  max-width: 760px;
+  max-width: 780px;
   height: 100%;
   max-height: 100%;
   display: flex;
@@ -67,24 +67,176 @@
   align-items: center;
   justify-content: center;
   margin: auto;
-  gap: clamp(8px, 1.8vh, 18px);
+  gap: clamp(6px, 1.4vh, 14px);
   box-sizing: border-box;
 }
 
-/* Circle Vignette Illustration (Scaled Bigger with Living Cursor Micro-Interactions) */
+/* =========================================================================
+   AUTHENTIC COMIC CLOUD DIALOGUE (Matching Reference Image)
+   ========================================================================= */
+
+.comic-cloud-bubble {
+  position: absolute;
+  top: clamp(-34px, -5.5vh, -16px);
+  width: clamp(245px, 49%, 305px);
+  min-height: clamp(106px, 17.5vh, 132px);
+  height: auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 30;
+  cursor: pointer;
+  user-select: none;
+  animation: comicCloudEntrance 0.35s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), filter 0.25s ease;
+  will-change: transform, opacity;
+  filter: drop-shadow(0 6px 18px rgba(0, 0, 0, 0.08));
+}
+
+.comic-cloud-bubble:hover {
+  transform: translateY(-2px) scale(1.015);
+  filter: drop-shadow(0 8px 24px rgba(0, 0, 0, 0.12));
+}
+
+/* Aligned above Student (Left side, directly above student's head) */
+.comic-cloud-bubble.speaker-student {
+  left: clamp(2px, 2.5%, 18px);
+}
+
+/* Aligned above Counsellor / NPathways (Right side, directly above mentor's head) */
+.comic-cloud-bubble.speaker-mentor {
+  right: clamp(2px, 2.5%, 18px);
+}
+
+@keyframes comicCloudEntrance {
+  0% {
+    opacity: 0;
+    transform: scale(0.92) translateY(6px);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+/* The SVG Vector Cloud Silhouette */
+.comic-cloud-svg-bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  display: block;
+}
+
+.comic-cloud-path {
+  fill: #ffffff;
+  stroke: #18181b;
+  stroke-width: 2.8;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+}
+
+/* Text Content Area positioned cleanly in the safe center of the cloud */
+.comic-cloud-content {
+  position: relative;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 24px 34px;
+  z-index: 2;
+  box-sizing: border-box;
+}
+
+.comic-cloud-text {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  font-size: clamp(0.74rem, 1.35vh, 0.86rem);
+  font-weight: 700;
+  color: #111111;
+  line-height: 1.36;
+  margin: 0;
+  text-align: center;
+  letter-spacing: -0.01em;
+  overflow-wrap: break-word;
+  word-wrap: break-word;
+  max-width: 100%;
+  animation: smoothQuoteFade 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: opacity, transform;
+}
+
+.comic-cloud-quote {
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: 1.2em;
+  color: #71717a;
+  vertical-align: -1px;
+  margin: 0 2px;
+  line-height: 0;
+}
+
+/* Comic Thought Bubble Trail (3 descending puffy circles pointing to character's head) */
+.comic-cloud-trail {
+  position: absolute;
+  bottom: -22px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  pointer-events: none;
+  z-index: 5;
+}
+
+.speaker-student .comic-cloud-trail {
+  left: 56%;
+  transform: rotate(14deg);
+}
+
+.speaker-mentor .comic-cloud-trail {
+  right: 56%;
+  transform: rotate(-14deg);
+}
+
+.cloud-trail-circle {
+  background: #ffffff;
+  border: 2.2px solid #18181b;
+  border-radius: 50%;
+  display: block;
+  box-sizing: border-box;
+}
+
+.cloud-trail-circle.circle-1 {
+  width: 14px;
+  height: 14px;
+  margin-bottom: -1px;
+}
+
+.cloud-trail-circle.circle-2 {
+  width: 9px;
+  height: 9px;
+  margin-bottom: -1px;
+}
+
+.cloud-trail-circle.circle-3 {
+  width: 5px;
+  height: 5px;
+}
+
+/* Circle Vignette Illustration */
 .landing-illustration-wrap {
   width: auto;
-  height: clamp(170px, 33vh, 310px);
-  max-height: 36vh;
-  max-width: min(92vw, 470px);
+  height: clamp(170px, 31vh, 300px);
+  max-height: 34vh;
+  max-width: min(94vw, 470px);
   aspect-ratio: 720 / 475;
   display: flex;
   align-items: center;
   justify-content: center;
   flex-shrink: 1;
   margin: 0;
-  animation: gentleVignetteFloat 5s infinite ease-in-out;
+  animation: gentleVignetteFloat 6s infinite ease-in-out;
   transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+  position: relative;
+  will-change: transform;
 }
 
 .landing-illustration-wrap:hover {
@@ -99,11 +251,54 @@
   display: block;
   object-fit: contain;
   user-select: none;
-  filter: url(#pencil-rough);
 }
 
 /* =========================================================================
-   ANIMATED LIVING DOODLE CHARACTERS (The Student & The Counsellor)
+   HARDWARE-ACCELERATED PARALLAX (Zero React re-renders, 60/120 FPS)
+   ========================================================================= */
+.char-ambient-bg {
+  transform: translate3d(calc(var(--mx, 0) * -6px), calc(var(--my, 0) * -4px), 0);
+  will-change: transform;
+}
+
+.char-drawstrings {
+  transform: rotate(calc(var(--mx, 0) * 6deg));
+  transform-origin: 205px 352px;
+  will-change: transform;
+}
+
+.student-head-parallax {
+  transform: translate3d(calc(var(--mx, 0) * 5px), calc(var(--my, 0) * 3px), 0);
+  transform-origin: 205px 285px;
+  will-change: transform;
+}
+
+.mentor-backhair-parallax {
+  transform: translate3d(calc(var(--mx, 0) * 4px), calc(var(--my, 0) * 2.5px), 0);
+  transform-origin: 515px 290px;
+  will-change: transform;
+}
+
+.mentor-head-parallax {
+  transform: translate3d(calc(var(--mx, 0) * 4px), calc(var(--my, 0) * 2.5px), 0);
+  transform-origin: 515px 290px;
+  will-change: transform;
+}
+
+.char-earring-wrap {
+  transform: rotate(calc(var(--mx, 0) * 8deg));
+  transform-origin: 574px 254px;
+  will-change: transform;
+}
+
+.char-lanyard-badge {
+  transform: rotate(calc(var(--mx, 0) * 6deg));
+  transform-origin: 515px 345px;
+  will-change: transform;
+}
+
+/* =========================================================================
+   ANIMATED LIVING DOODLE CHARACTERS (Smooth, Organic Movements at 60/120 FPS)
    ========================================================================= */
 
 /* Interactive Clickable Group Wrappers */
@@ -116,55 +311,160 @@
 
 .char-student-interactive-wrapper:hover,
 .char-counsellor-interactive-wrapper:hover {
-  filter: drop-shadow(0 4px 18px rgba(0, 0, 0, 0.06));
+  opacity: 0.92;
 }
 
-/* The Student Breathing Float */
-.char-student-torso {
+/* -------------------------------------------------------------
+   STUDENT ANIMATIONS: SPEAKING & LISTENING
+   ------------------------------------------------------------- */
+
+/* Student Speaking: Gentle conversational head nod and tilt */
+.student-head-motion.is-talking {
+  animation: smoothStudentTalk 2.8s infinite ease-in-out;
+  transform-origin: 205px 285px;
+  will-change: transform;
+}
+
+@keyframes smoothStudentTalk {
+  0%, 100% {
+    transform: translateY(0) rotate(0deg);
+  }
+  30% {
+    transform: translateY(-2.5px) rotate(-1.5deg);
+  }
+  70% {
+    transform: translateY(1px) rotate(1deg);
+  }
+}
+
+/* Student Listening: Attentive, receptive tilt towards mentor */
+.student-head-motion.is-listening {
+  animation: smoothStudentListen 3.6s infinite ease-in-out;
+  transform-origin: 205px 285px;
+  will-change: transform;
+}
+
+@keyframes smoothStudentListen {
+  0%, 100% {
+    transform: translateY(0) rotate(1deg);
+  }
+  50% {
+    transform: translateY(-1.5px) rotate(2deg);
+  }
+}
+
+/* Student Torso Speaking Lean */
+.char-student-torso.torso-speaking {
+  animation: smoothStudentTorso 2.8s infinite ease-in-out;
+  transform-origin: 205px 460px;
+  will-change: transform;
+}
+
+@keyframes smoothStudentTorso {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  40% {
+    transform: translateY(-2px);
+  }
+}
+
+.char-student-torso.torso-listening {
   animation: studentBreath 4.2s infinite ease-in-out;
 }
 
-@keyframes studentBreath {
-  0%, 100% {
-    transform: translateY(0);
+/* Student Talking Mouth Articulation */
+.talking-mouth-active {
+  animation: mouthArticulate 0.65s infinite alternate ease-in-out;
+  transform-origin: 217px 247px;
+  will-change: transform;
+}
+
+@keyframes mouthArticulate {
+  0% {
+    transform: scaleY(0.9);
   }
-  50% {
-    transform: translateY(-2.5px);
+  100% {
+    transform: scaleY(1.3);
   }
 }
 
-/* The Counsellor Breathing Float */
-.char-counsellor-torso {
+/* -------------------------------------------------------------
+   COUNSELLOR / NPATHWAYS ANIMATIONS: SPEAKING & LISTENING
+   ------------------------------------------------------------- */
+
+/* Counsellor Speaking: Reassuring, rhythmic guidance nods */
+.mentor-head-motion.is-talking {
+  animation: smoothMentorTalk 3.2s infinite ease-in-out;
+  transform-origin: 515px 290px;
+  will-change: transform;
+}
+
+@keyframes smoothMentorTalk {
+  0%, 100% {
+    transform: translateY(0) rotate(0deg);
+  }
+  35% {
+    transform: translateY(-2.5px) rotate(1.2deg);
+  }
+  75% {
+    transform: translateY(1px) rotate(-1deg);
+  }
+}
+
+/* Counsellor Listening: Empathetic, focused listening tilt towards student */
+.mentor-head-motion.is-listening {
+  animation: smoothMentorListen 3.8s infinite ease-in-out;
+  transform-origin: 515px 290px;
+  will-change: transform;
+}
+
+@keyframes smoothMentorListen {
+  0%, 100% {
+    transform: translateY(0) rotate(-1deg);
+  }
+  50% {
+    transform: translateY(-1.2px) rotate(-1.8deg);
+  }
+}
+
+/* Counsellor Torso Speaking */
+.char-counsellor-torso.torso-speaking {
+  animation: smoothMentorTorso 3.2s infinite ease-in-out;
+  transform-origin: 515px 460px;
+  will-change: transform;
+}
+
+@keyframes smoothMentorTorso {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  45% {
+    transform: translateY(-2px);
+  }
+}
+
+.char-counsellor-torso.torso-listening {
   animation: counsellorBreath 4.6s infinite ease-in-out 0.4s;
 }
 
-@keyframes counsellorBreath {
-  0%, 100% {
-    transform: translateY(0);
+/* Counsellor Talking Mouth Articulation */
+.talking-mouth-active-mentor {
+  animation: mouthArticulateMentor 0.7s infinite alternate ease-in-out;
+  transform-origin: 511px 271px;
+  will-change: transform;
+}
+
+@keyframes mouthArticulateMentor {
+  0% {
+    transform: scaleY(0.9);
   }
-  50% {
-    transform: translateY(-2.5px);
+  100% {
+    transform: scaleY(1.35);
   }
 }
 
-/* Radiating Sparks Pulse */
-.char-sparkles {
-  transform-origin: center;
-  animation: sparkPulse 2.5s infinite ease-in-out;
-}
-
-@keyframes sparkPulse {
-  0%, 100% {
-    opacity: 0.85;
-    transform: scale(1);
-  }
-  50% {
-    opacity: 1;
-    transform: scale(1.12);
-  }
-}
-
-/* Living Natural Eyelid Blinking */
+/* Natural Eyelid Blinking */
 .student-eye-group {
   transform-origin: 214px 214px;
   animation: naturalBlinkStudent 4.4s infinite ease-in-out;
@@ -193,26 +493,35 @@
   }
 }
 
-/* Hand-Drawn Thought & Speech Bubbles */
-.char-dialogue-bubble {
-  transform-origin: bottom center;
-  animation: bubblePop 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
-  pointer-events: none;
+/* Radiating Sparks Pulse */
+.char-sparkles {
+  transform-origin: center;
+  animation: sparkPulse 2.5s infinite ease-in-out;
 }
 
-.bubble-bg-rect {
-  filter: drop-shadow(0 4px 14px rgba(0, 0, 0, 0.08));
-  transition: all 0.2s ease;
+.char-sparkles.sparkles-active {
+  animation: sparkPulseActive 1.6s infinite ease-in-out;
 }
 
-@keyframes bubblePop {
-  0% {
-    opacity: 0;
-    transform: translateY(6px) scale(0.92);
+@keyframes sparkPulse {
+  0%, 100% {
+    opacity: 0.85;
+    transform: scale(1);
   }
-  100% {
+  50% {
     opacity: 1;
-    transform: translateY(0) scale(1);
+    transform: scale(1.12);
+  }
+}
+
+@keyframes sparkPulseActive {
+  0%, 100% {
+    opacity: 0.9;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.24);
   }
 }
 
@@ -292,6 +601,67 @@
   margin: 0;
 }
 
+/* Visitor Name Prompt & Welcome Note */
+.landing-name-welcome-zone {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 5px;
+  margin: 2px 0;
+}
+
+.landing-name-input-wrap {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.landing-name-label {
+  font-size: clamp(0.76rem, 1.3vh, 0.88rem);
+  font-weight: 600;
+  color: #3f3f46;
+}
+
+.landing-name-input {
+  font-family: 'Patrick Hand', 'Inter', sans-serif;
+  font-size: clamp(0.92rem, 1.5vh, 1.05rem);
+  font-weight: 700;
+  color: #111111;
+  background: #ffffff;
+  border: none;
+  border-bottom: 2px solid #18181b;
+  padding: 2px 8px;
+  width: 150px;
+  text-align: center;
+  outline: none;
+  transition: border-color 0.2s ease, width 0.2s ease;
+}
+
+.landing-name-input:focus {
+  width: 172px;
+  border-bottom-color: #000000;
+}
+
+.landing-name-input::placeholder {
+  color: #a1a1aa;
+  font-weight: 500;
+}
+
+.landing-welcome-note {
+  margin: 0;
+  font-family: 'Patrick Hand', 'Inter', sans-serif;
+  font-size: clamp(0.84rem, 1.4vh, 0.98rem);
+  color: #71717a;
+  transition: color 0.25s ease, transform 0.25s ease;
+}
+
+.landing-welcome-note.is-named {
+  color: #18181b;
+  font-weight: 700;
+}
+
 /* Black Pill Button (EXPLORE / LET'S START) */
 .landing-btn-row {
   margin: 0;
@@ -301,7 +671,8 @@
   background-color: #111111;
   color: #ffffff;
   border: none;
-  border-radius: 999px;
+  border-radius: 14px;
+  corner-shape: squircle;
   padding: clamp(11px, 1.6vh, 16px) clamp(34px, 5vw, 54px);
   font-size: clamp(0.85rem, 1.45vh, 1.05rem);
   font-weight: 800;
@@ -358,11 +729,36 @@
     max-width: 260px;
   }
   .landing-cover-container {
-    gap: 6px;
+    gap: 4px;
+  }
+  .comic-cloud-bubble {
+    width: clamp(220px, 48%, 275px);
+    min-height: clamp(90px, 15vh, 114px);
+    height: auto;
+    top: -18px;
+  }
+  .comic-cloud-content {
+    padding: 18px 26px;
+  }
+  .comic-cloud-text {
+    font-size: 0.7rem;
+    line-height: 1.32;
+  }
+  .cloud-trail-circle.circle-1 {
+    width: 11px;
+    height: 11px;
+  }
+  .cloud-trail-circle.circle-2 {
+    width: 7.5px;
+    height: 7.5px;
+  }
+  .cloud-trail-circle.circle-3 {
+    width: 4px;
+    height: 4px;
   }
   .landing-illustration-wrap {
     height: 25vh;
-    max-height: 150px;
+    max-height: 160px;
   }
   .landing-story-badge {
     font-size: 0.62rem;
@@ -394,9 +790,28 @@
     height: clamp(54px, 8.5vh, 72px);
     max-width: 270px;
   }
+  .comic-cloud-bubble {
+    width: clamp(205px, 58%, 260px);
+    min-height: clamp(88px, 15vh, 110px);
+    height: auto;
+    top: -20px;
+  }
+  .comic-cloud-bubble.speaker-student {
+    left: 2px;
+  }
+  .comic-cloud-bubble.speaker-mentor {
+    right: 2px;
+  }
+  .comic-cloud-content {
+    padding: 18px 24px;
+  }
+  .comic-cloud-text {
+    font-size: 0.69rem;
+    line-height: 1.32;
+  }
   .landing-illustration-wrap {
-    height: clamp(150px, 30vh, 220px);
-    max-width: 330px;
+    height: clamp(160px, 28vh, 230px);
+    max-width: 340px;
     aspect-ratio: 720 / 475;
   }
   .landing-story-badge {

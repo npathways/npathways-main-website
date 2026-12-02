@@ -45,7 +45,7 @@
 }
 
 .mobile-brand-logo {
-  height: 34px;
+  height: 42px;
   width: auto;
   object-fit: contain;
 }
@@ -795,4 +795,28 @@
 
 .mobile-floating-sound-btn:active {
   transform: scale(0.92);
+}
+
+
+/* Hardware-accelerated Globe & Compass Star spin (zero React re-renders) */
+.mobile-globe-ring-spin {
+  transform-origin: 0 0;
+  animation: mobileSpinCW 10s linear infinite;
+  will-change: transform;
+}
+
+.mobile-globe-star-spin {
+  transform-origin: 0 0;
+  animation: mobileSpinCCW 6.67s linear infinite;
+  will-change: transform;
+}
+
+@keyframes mobileSpinCW {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+@keyframes mobileSpinCCW {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(-360deg); }
 }
