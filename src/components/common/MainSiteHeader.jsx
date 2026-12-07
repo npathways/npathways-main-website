@@ -2,7 +2,6 @@ import React, { useState } from 'react';
 import { NavLink, useNavigate } from 'react-router-dom';
 import npathwaysLogo from '../../assets/logo.png';
 import { sfx } from '../../utils/soundEffects';
-import toast from 'react-hot-toast';
 import './MainSiteHeader.css';
 
 const MainSiteHeader = ({ onOpenDiscoveryModal }) => {
@@ -58,19 +57,8 @@ const MainSiteHeader = ({ onOpenDiscoveryModal }) => {
           </NavLink>
         </nav>
 
-        {/* Right Action: Login + Mobile Burger */}
+        {/* Right Action: Mobile Burger */}
         <div className="site-header-right">
-          <button
-            className="site-login-btn"
-            onClick={() => {
-              sfx.playClick();
-              toast.success('Student & Mentor Portal Login opening soon!');
-            }}
-            aria-label="Login to Student Portal"
-          >
-            Login
-          </button>
-
           <button
             type="button"
             className={`wig-burger-btn ${isMobileMenuOpen ? 'is-open' : ''}`}
@@ -171,20 +159,6 @@ const MainSiteHeader = ({ onOpenDiscoveryModal }) => {
               )}
             </NavLink>
           </nav>
-
-          <div className="mobile-menu-footer">
-            <button
-              type="button"
-              className="mobile-menu-login-btn"
-              onClick={() => {
-                sfx.playClick();
-                setIsMobileMenuOpen(false);
-                toast.success('Student & Mentor Portal Login opening soon!');
-              }}
-            >
-              Login to Student Portal
-            </button>
-          </div>
         </div>
       )}
     </>

@@ -23,13 +23,12 @@ const NPathwaysServiceHub = ({ onOpenDiscoveryModal }) => {
   const [activeTab, setActiveTab] = useState('compass');
   const [activeCountry, setActiveCountry] = useState('germany');
 
-  const handleAction = (serviceName, price) => {
+  const handleAction = (serviceName) => {
     sfx.playSparkle();
-    const formattedService = price ? `${serviceName} (${price})` : serviceName;
     if (onOpenDiscoveryModal) {
-      onOpenDiscoveryModal(formattedService);
+      onOpenDiscoveryModal(serviceName);
     } else {
-      toast.success(`Selected ${formattedService}. A counsellor will contact you within 24 hours.`);
+      toast.success(`Selected ${serviceName}. A counsellor will contact you within 24 hours.`);
     }
   };
 
@@ -41,13 +40,13 @@ const NPathwaysServiceHub = ({ onOpenDiscoveryModal }) => {
         <div className="hub-header-zone">
           <div className="hub-kicker-badge">
             <DoodleCompassRose size={18} />
-            <span>TRANSPARENT SERVICES &amp; PRICING</span>
+            <span>STRUCTURED GUIDANCE &amp; SERVICES</span>
           </div>
           <h2 className="hub-main-headline">
             One Pathway. Planned Properly.
           </h2>
           <p className="hub-subtext">
-            No ambiguous promises. No generic templates. Seasoned counsellors providing structured, honest guidance with transparent pricing (+18% GST).
+            No ambiguous promises. No generic templates. Seasoned counsellors providing structured, honest guidance tailored to your pathway.
           </p>
         </div>
 
@@ -84,11 +83,6 @@ const NPathwaysServiceHub = ({ onOpenDiscoveryModal }) => {
               <div className="pricing-card">
                 <div className="card-top-tag">FOUNDATIONAL</div>
                 <h4 className="card-title">Compass Core</h4>
-                <div className="card-price-block">
-                  <span className="currency">₹</span>
-                  <span className="amount">4,499</span>
-                  <span className="tax">+ 18% GST</span>
-                </div>
                 <p className="card-purpose">
                   Ideal for Classes 9–12, Undergraduates, and early-career switchers needing diagnostic clarity.
                 </p>
@@ -100,22 +94,16 @@ const NPathwaysServiceHub = ({ onOpenDiscoveryModal }) => {
                 </ul>
                 <button
                   className="hub-cta-btn secondary"
-                  onClick={() => handleAction('Clarity Compass Core', '₹4,499')}
+                  onClick={() => handleAction('Clarity Compass Core')}
                 >
                   Book Compass Core
                 </button>
-                <div className="card-note">Non-refundable once assessment link is issued.</div>
               </div>
 
               {/* Pro Tier (Featured) */}
               <div className="pricing-card featured">
                 <div className="card-top-tag featured-badge">RECOMMENDED FOR ADMISSIONS</div>
                 <h4 className="card-title">Compass Pro</h4>
-                <div className="card-price-block">
-                  <span className="currency">₹</span>
-                  <span className="amount">11,000</span>
-                  <span className="tax">+ 18% GST</span>
-                </div>
                 <p className="card-purpose">
                   Assessment plus 6 months of guided follow-through to build a competitive university profile.
                 </p>
@@ -127,21 +115,16 @@ const NPathwaysServiceHub = ({ onOpenDiscoveryModal }) => {
                 </ul>
                 <button
                   className="hub-cta-btn primary"
-                  onClick={() => handleAction('Clarity Compass Pro', '₹11,000')}
+                  onClick={() => handleAction('Clarity Compass Pro')}
                 >
                   Enrol in Compass Pro
                 </button>
-                <div className="card-note">Non-refundable once assessment link is issued.</div>
               </div>
 
               {/* Lite Tier (Institutions) */}
               <div className="pricing-card">
                 <div className="card-top-tag">FOR SCHOOLS &amp; COLLEGES</div>
                 <h4 className="card-title">Compass Lite</h4>
-                <div className="card-price-block">
-                  <span className="amount custom-fee">Custom / On Request</span>
-                  <span className="tax">₹450–600 per student</span>
-                </div>
                 <p className="card-purpose">
                   Cohort career assessment for institutions. Minimum 100 students per batch.
                 </p>
@@ -153,11 +136,10 @@ const NPathwaysServiceHub = ({ onOpenDiscoveryModal }) => {
                 </ul>
                 <button
                   className="hub-cta-btn secondary"
-                  onClick={() => handleAction('Clarity Compass Lite (Institutions)', 'Custom Fee')}
+                  onClick={() => handleAction('Clarity Compass Lite (Institutions)')}
                 >
                   Request Institution Quote
                 </button>
-                <div className="card-note">Includes accreditation &amp; placement reporting.</div>
               </div>
             </div>
           </div>
@@ -167,9 +149,9 @@ const NPathwaysServiceHub = ({ onOpenDiscoveryModal }) => {
         {activeTab === 'study-abroad' && (
           <div className="hub-tab-pane animate-fade-in">
             <div className="hub-pane-intro">
-              <h3>Pay only for the level of support you actually need.</h3>
+              <h3>Choose the level of support you actually need.</h3>
               <p>
-                Studying abroad involves an extensive tail of paperwork. We offer four structured tiers from a free starting point to a fully managed journey with pre-departure and landing support.
+                Studying abroad involves an extensive tail of paperwork. We offer four structured tiers from a starter option to a fully managed journey with pre-departure and landing support.
               </p>
             </div>
 
@@ -181,20 +163,16 @@ const NPathwaysServiceHub = ({ onOpenDiscoveryModal }) => {
                     <th>Service Deliverable</th>
                     <th className="tier-col">
                       <div className="tier-name">Lite</div>
-                      <div className="tier-price">Free</div>
                     </th>
                     <th className="tier-col">
                       <div className="tier-name">Basic</div>
-                      <div className="tier-price">₹14,500 <small>+GST</small></div>
                     </th>
                     <th className="tier-col highlighted">
                       <div className="tier-name">Standard</div>
-                      <div className="tier-price">₹36,500 <small>+GST</small></div>
                       <span className="col-badge">POPULAR</span>
                     </th>
                     <th className="tier-col">
                       <div className="tier-name">Pro</div>
-                      <div className="tier-price">₹97,500 <small>+GST</small></div>
                     </th>
                   </tr>
                 </thead>
@@ -260,15 +238,15 @@ const NPathwaysServiceHub = ({ onOpenDiscoveryModal }) => {
                     <td>
                       <button
                         className="tbl-cta-btn outline"
-                        onClick={() => handleAction('Study Abroad Lite', 'Free')}
+                        onClick={() => handleAction('Study Abroad Lite')}
                       >
-                        Start Free
+                        Choose Lite
                       </button>
                     </td>
                     <td>
                       <button
                         className="tbl-cta-btn secondary"
-                        onClick={() => handleAction('Study Abroad Basic', '₹14,500')}
+                        onClick={() => handleAction('Study Abroad Basic')}
                       >
                         Choose Basic
                       </button>
@@ -276,7 +254,7 @@ const NPathwaysServiceHub = ({ onOpenDiscoveryModal }) => {
                     <td className="highlighted-cell">
                       <button
                         className="tbl-cta-btn primary"
-                        onClick={() => handleAction('Study Abroad Standard', '₹36,500')}
+                        onClick={() => handleAction('Study Abroad Standard')}
                       >
                         Choose Standard
                       </button>
@@ -284,7 +262,7 @@ const NPathwaysServiceHub = ({ onOpenDiscoveryModal }) => {
                     <td>
                       <button
                         className="tbl-cta-btn secondary"
-                        onClick={() => handleAction('Study Abroad Pro', '₹97,500')}
+                        onClick={() => handleAction('Study Abroad Pro')}
                       >
                         Choose Pro
                       </button>
@@ -304,9 +282,9 @@ const NPathwaysServiceHub = ({ onOpenDiscoveryModal }) => {
         {activeTab === 'destinations' && (
           <div className="hub-tab-pane animate-fade-in">
             <div className="hub-pane-intro">
-              <h3>Country-Specific End-to-End Packages. Paid in Milestones.</h3>
+              <h3>Country-Specific End-to-End Packages. Structured in Milestones.</h3>
               <p>
-                Each destination package is paid in stages. Families commit to the second stage only after the first milestone (such as receiving an official offer letter) is delivered.
+                Each destination package is structured in stages, moving to the next milestone after key deliverables (such as receiving an official offer letter) are achieved.
               </p>
             </div>
 
@@ -353,19 +331,15 @@ const NPathwaysServiceHub = ({ onOpenDiscoveryModal }) => {
                       <h4 className="pkg-country-title">Study in Germany (Masters Pathway)</h4>
                       <div className="pkg-tags">Public Universities • Low Tuition • High ROI</div>
                     </div>
-                    <div className="pkg-total-price">
-                      <span className="price-label">TOTAL PACKAGE</span>
-                      <span className="price-val">₹97,000 <small>+ 18% GST</small></span>
-                    </div>
                   </div>
 
                   <div className="stages-grid">
                     <div className="stage-block">
-                      <div className="stage-num">STAGE 01 · ₹48,500 + GST</div>
+                      <div className="stage-num">STAGE 01</div>
                       <h5>Registration &amp; University Applications</h5>
                       <ul>
                         <li>University profiling and shortlisting (up to 10 universities)</li>
-                        <li>Up to 5 complete applications submitted (extra apps ₹2,900 each)</li>
+                        <li>Up to 5 complete applications submitted</li>
                         <li>SOP writing, CV crafting, LOR/transcript sample templates</li>
                         <li>APS certificate assistance and interview preparation</li>
                         <li>University correspondence and admission follow-up</li>
@@ -373,7 +347,7 @@ const NPathwaysServiceHub = ({ onOpenDiscoveryModal }) => {
                     </div>
 
                     <div className="stage-block">
-                      <div className="stage-num">STAGE 02 · ₹48,500 + GST</div>
+                      <div className="stage-num">STAGE 02</div>
                       <h5>Offer Received → Visa &amp; Landing Services</h5>
                       <ul>
                         <li>Official Offer of Admission confirmation</li>
@@ -389,7 +363,7 @@ const NPathwaysServiceHub = ({ onOpenDiscoveryModal }) => {
                     <div className="pkg-exclusions">Excludes: University application fees, consulate visa fee, health insurance, APS verification fee, airfare.</div>
                     <button
                       className="hub-cta-btn primary"
-                      onClick={() => handleAction('Germany Masters Package', '₹97,000 in 2 stages')}
+                      onClick={() => handleAction('Germany Masters Package')}
                     >
                       Enquire for Germany Intake
                     </button>
@@ -404,15 +378,11 @@ const NPathwaysServiceHub = ({ onOpenDiscoveryModal }) => {
                       <h4 className="pkg-country-title">Study in Italy (Public Universities &amp; Scholarships)</h4>
                       <div className="pkg-tags">100% Regional Scholarship Pathways • DSU Guidance</div>
                     </div>
-                    <div className="pkg-total-price">
-                      <span className="price-label">TOTAL PACKAGE</span>
-                      <span className="price-val">₹1,62,000 <small>+ 18% GST</small></span>
-                    </div>
                   </div>
 
                   <div className="stages-grid">
                     <div className="stage-block">
-                      <div className="stage-num">STAGE 01 · ₹79,500 + GST</div>
+                      <div className="stage-num">STAGE 01</div>
                       <h5>Registration, Applications &amp; Offer Letter</h5>
                       <ul>
                         <li>University profiling and shortlisting across top public universities</li>
@@ -422,7 +392,7 @@ const NPathwaysServiceHub = ({ onOpenDiscoveryModal }) => {
                     </div>
 
                     <div className="stage-block">
-                      <div className="stage-num">STAGE 02 · ₹82,500 + GST</div>
+                      <div className="stage-num">STAGE 02</div>
                       <h5>Scholarships, DOV &amp; Visa Filing</h5>
                       <ul>
                         <li>Regional scholarship application support (e.g., DSU / EDISU)</li>
@@ -438,7 +408,7 @@ const NPathwaysServiceHub = ({ onOpenDiscoveryModal }) => {
                     <div className="pkg-exclusions">Excludes: University enrollment fees, IELTS exam, embassy visa fee, apostille/translation costs.</div>
                     <button
                       className="hub-cta-btn primary"
-                      onClick={() => handleAction('Italy Public University Package', '₹1,62,000 in 2 stages')}
+                      onClick={() => handleAction('Italy Public University Package')}
                     >
                       Enquire for Italy Intake
                     </button>
@@ -453,15 +423,11 @@ const NPathwaysServiceHub = ({ onOpenDiscoveryModal }) => {
                       <h4 className="pkg-country-title">Study in Japan (Global Degrees &amp; MEXT Guidance)</h4>
                       <div className="pkg-tags">English-Taught Degrees • Part-Time Work Rights</div>
                     </div>
-                    <div className="pkg-total-price">
-                      <span className="price-label">TOTAL PACKAGE</span>
-                      <span className="price-val">₹1,55,000 <small>+ 18% GST</small></span>
-                    </div>
                   </div>
 
                   <div className="stages-grid">
                     <div className="stage-block">
-                      <div className="stage-num">STAGE 01 · ₹74,500 + GST</div>
+                      <div className="stage-num">STAGE 01</div>
                       <h5>Registration &amp; University Applications</h5>
                       <ul>
                         <li>University profiling, SOP drafting, IELTS coaching</li>
@@ -471,7 +437,7 @@ const NPathwaysServiceHub = ({ onOpenDiscoveryModal }) => {
                     </div>
 
                     <div className="stage-block">
-                      <div className="stage-num">STAGE 02 · ₹80,500 + GST</div>
+                      <div className="stage-num">STAGE 02</div>
                       <h5>COE, Scholarships &amp; Visa Services</h5>
                       <ul>
                         <li>Certificate of Eligibility (COE) and enrolment documentation</li>
@@ -486,7 +452,7 @@ const NPathwaysServiceHub = ({ onOpenDiscoveryModal }) => {
                     <div className="pkg-exclusions">Excludes: University entrance examination/screening fees, insurance, airfare.</div>
                     <button
                       className="hub-cta-btn primary"
-                      onClick={() => handleAction('Study in Japan Package', '₹1,55,000 in 2 stages')}
+                      onClick={() => handleAction('Study in Japan Package')}
                     >
                       Enquire for Japan Intake
                     </button>
@@ -500,10 +466,6 @@ const NPathwaysServiceHub = ({ onOpenDiscoveryModal }) => {
                     <div>
                       <h4 className="pkg-country-title">MBBS Abroad (Russia &amp; Georgia)</h4>
                       <div className="pkg-tags">WDOMS Listed • NMC Compliant • English Medium</div>
-                    </div>
-                    <div className="pkg-total-price">
-                      <span className="price-label">SINGLE COMPLETE PACKAGE</span>
-                      <span className="price-val">₹1,47,500 <small>+ 18% GST</small></span>
                     </div>
                   </div>
 
@@ -525,7 +487,7 @@ const NPathwaysServiceHub = ({ onOpenDiscoveryModal }) => {
                     <div className="pkg-exclusions">Note: Students must qualify NEET. University tuition, hostel, airfare, and visa fees are paid directly to institutions.</div>
                     <button
                       className="hub-cta-btn primary"
-                      onClick={() => handleAction('MBBS Abroad Package', '₹1,47,500')}
+                      onClick={() => handleAction('MBBS Abroad Package')}
                     >
                       Check MBBS Eligibility
                     </button>
@@ -540,15 +502,11 @@ const NPathwaysServiceHub = ({ onOpenDiscoveryModal }) => {
                       <h4 className="pkg-country-title">Ivy League &amp; Top 30 Global Universities</h4>
                       <div className="pkg-tags">USA • UK • Singapore • Highly Selective Admissions</div>
                     </div>
-                    <div className="pkg-total-price">
-                      <span className="price-label">MASTERS / PHD: ₹4,21,500 • UG (CL 10-12): ₹5,46,000</span>
-                      <span className="price-val">3 Staged Milestones</span>
-                    </div>
                   </div>
 
                   <div className="stages-grid grid-3">
                     <div className="stage-block">
-                      <div className="stage-num">STAGE 01 · ₹1,24,500</div>
+                      <div className="stage-num">STAGE 01</div>
                       <h5>Preparatory Stage (UG Only)</h5>
                       <ul>
                         <li>Book &amp; media writing mentorship</li>
@@ -559,7 +517,7 @@ const NPathwaysServiceHub = ({ onOpenDiscoveryModal }) => {
                     </div>
 
                     <div className="stage-block">
-                      <div className="stage-num">STAGE 02 · ₹1,69,500</div>
+                      <div className="stage-num">STAGE 02</div>
                       <h5>Core Preparation &amp; Spikes</h5>
                       <ul>
                         <li>Deep academic spike assessment</li>
@@ -570,7 +528,7 @@ const NPathwaysServiceHub = ({ onOpenDiscoveryModal }) => {
                     </div>
 
                     <div className="stage-block">
-                      <div className="stage-num">STAGE 03 · ₹2,52,000</div>
+                      <div className="stage-num">STAGE 03</div>
                       <h5>Application &amp; Admission</h5>
                       <ul>
                         <li>Applications to up to 10 top universities</li>
@@ -586,7 +544,7 @@ const NPathwaysServiceHub = ({ onOpenDiscoveryModal }) => {
                     <div className="pkg-exclusions">UG students complete all 3 stages; Masters and PhD applicants begin directly at Stage 2.</div>
                     <button
                       className="hub-cta-btn primary"
-                      onClick={() => handleAction('Ivy League Pathway', '₹4,21,500 - ₹5,46,000')}
+                      onClick={() => handleAction('Ivy League Pathway')}
                     >
                       Apply for Ivy League Evaluation
                     </button>
@@ -605,9 +563,6 @@ const NPathwaysServiceHub = ({ onOpenDiscoveryModal }) => {
               <p>
                 Targeted, à la carte services for students and professionals who only need specific application components, housing/loan setup, or dedicated visa representation.
               </p>
-              <div className="service-tab-policy-notice">
-                <span>✦ All fees are exclusive of 18% GST. Services are non-refundable once drafting or filing begins. Third-party visa fees paid directly to embassies.</span>
-              </div>
             </div>
 
             <div className="standalone-services-grid">
@@ -618,13 +573,12 @@ const NPathwaysServiceHub = ({ onOpenDiscoveryModal }) => {
                   <div className="item-row">
                     <div className="item-main-col">
                       <div className="item-name">SOP Writing</div>
-                      <div className="item-desc">One tailored Statement of Purpose written for your specific application. Non-refundable once drafting begins.</div>
+                      <div className="item-desc">One tailored Statement of Purpose written for your specific application.</div>
                     </div>
                     <div className="item-action-col">
-                      <div className="item-fee">₹3,900 <span className="fee-gst">+18% GST</span></div>
                       <button
                         className="item-book-btn"
-                        onClick={() => handleAction('SOP Writing', '₹3,900 + 18% GST')}
+                        onClick={() => handleAction('SOP Writing')}
                       >
                         Book Service →
                       </button>
@@ -634,13 +588,12 @@ const NPathwaysServiceHub = ({ onOpenDiscoveryModal }) => {
                   <div className="item-row">
                     <div className="item-main-col">
                       <div className="item-name">LOR Drafting</div>
-                      <div className="item-desc">One letter of recommendation draft matching target university standards. Non-refundable once drafting begins.</div>
+                      <div className="item-desc">One letter of recommendation draft matching target university standards.</div>
                     </div>
                     <div className="item-action-col">
-                      <div className="item-fee">₹1,200 <span className="fee-gst">+18% GST</span></div>
                       <button
                         className="item-book-btn"
-                        onClick={() => handleAction('LOR Drafting', '₹1,200 + 18% GST')}
+                        onClick={() => handleAction('LOR Drafting')}
                       >
                         Book Service →
                       </button>
@@ -650,13 +603,12 @@ const NPathwaysServiceHub = ({ onOpenDiscoveryModal }) => {
                   <div className="item-row">
                     <div className="item-main-col">
                       <div className="item-name">Accommodation &amp; Education Loan Assistance</div>
-                      <div className="item-desc">Help finding verified student housing and applying for an education loan (collateral / non-collateral). Non-refundable.</div>
+                      <div className="item-desc">Help finding verified student housing and applying for an education loan (collateral / non-collateral).</div>
                     </div>
                     <div className="item-action-col">
-                      <div className="item-fee">₹9,900 <span className="fee-gst">+18% GST</span></div>
                       <button
                         className="item-book-btn"
-                        onClick={() => handleAction('Accommodation & Education Loan Assistance', '₹9,900 + 18% GST')}
+                        onClick={() => handleAction('Accommodation & Education Loan Assistance')}
                       >
                         Book Service →
                       </button>
@@ -672,13 +624,12 @@ const NPathwaysServiceHub = ({ onOpenDiscoveryModal }) => {
                   <div className="item-row">
                     <div className="item-main-col">
                       <div className="item-name">Visa Services</div>
-                      <div className="item-desc">Visa guidance, official form filling, document review, financial profiling and appointment booking. Visa fees not included. Non-refundable.</div>
+                      <div className="item-desc">Visa guidance, official form filling, document review, financial profiling and appointment booking.</div>
                     </div>
                     <div className="item-action-col">
-                      <div className="item-fee">₹29,900 <span className="fee-gst">+18% GST</span></div>
                       <button
                         className="item-book-btn"
-                        onClick={() => handleAction('Visa Services', '₹29,900 + 18% GST')}
+                        onClick={() => handleAction('Visa Services')}
                       >
                         Book Service →
                       </button>
@@ -688,13 +639,12 @@ const NPathwaysServiceHub = ({ onOpenDiscoveryModal }) => {
                   <div className="item-row">
                     <div className="item-main-col">
                       <div className="item-name">Visa Services (Rejection Case)</div>
-                      <div className="item-desc">Everything in Visa Services plus visa SOP review, a dedicated counsellor and re-application support after a refusal. Non-refundable.</div>
+                      <div className="item-desc">Everything in Visa Services plus visa SOP review, a dedicated counsellor and re-application support after a refusal.</div>
                     </div>
                     <div className="item-action-col">
-                      <div className="item-fee">₹40,500 <span className="fee-gst">+18% GST</span></div>
                       <button
                         className="item-book-btn"
-                        onClick={() => handleAction('Visa Services (Rejection Case)', '₹40,500 + 18% GST')}
+                        onClick={() => handleAction('Visa Services (Rejection Case)')}
                       >
                         Book Service →
                       </button>
@@ -704,13 +654,12 @@ const NPathwaysServiceHub = ({ onOpenDiscoveryModal }) => {
                   <div className="item-row">
                     <div className="item-main-col">
                       <div className="item-name">Visa + Housing + Ticketing</div>
-                      <div className="item-desc">Visa Services with visa SOP review and dedicated counsellor, plus housing, flight ticketing, airport pickup and extra baggage assistance. Non-refundable.</div>
+                      <div className="item-desc">Visa Services with visa SOP review and dedicated counsellor, plus housing, flight ticketing, airport pickup and extra baggage assistance.</div>
                     </div>
                     <div className="item-action-col">
-                      <div className="item-fee">₹38,900 <span className="fee-gst">+18% GST</span></div>
                       <button
                         className="item-book-btn"
-                        onClick={() => handleAction('Visa + Housing + Ticketing', '₹38,900 + 18% GST')}
+                        onClick={() => handleAction('Visa + Housing + Ticketing')}
                       >
                         Book Service →
                       </button>
@@ -720,13 +669,12 @@ const NPathwaysServiceHub = ({ onOpenDiscoveryModal }) => {
                   <div className="item-row">
                     <div className="item-main-col">
                       <div className="item-name">Visa + Housing + Ticketing (Re-Application Case)</div>
-                      <div className="item-desc">The complete Visa + Housing + Ticketing suite plus full re-application support and refusal remediation after a previous visa refusal. Non-refundable.</div>
+                      <div className="item-desc">The complete Visa + Housing + Ticketing suite plus full re-application support and refusal remediation after a previous visa refusal.</div>
                     </div>
                     <div className="item-action-col">
-                      <div className="item-fee">₹49,900 <span className="fee-gst">+18% GST</span></div>
                       <button
                         className="item-book-btn"
-                        onClick={() => handleAction('Visa + Housing + Ticketing (Re-Application Case)', '₹49,900 + 18% GST')}
+                        onClick={() => handleAction('Visa + Housing + Ticketing (Re-Application Case)')}
                       >
                         Book Service →
                       </button>
@@ -744,11 +692,8 @@ const NPathwaysServiceHub = ({ onOpenDiscoveryModal }) => {
             <div className="hub-pane-intro">
               <h3>Test Prep &amp; Language Add-ons</h3>
               <p>
-                Structured test preparation and certified foreign language training. One Cashfree link per course. Exam registration fees not included. Non-refundable once classes begin.
+                Structured test preparation and certified foreign language training tailored to your target score and timeline.
               </p>
-              <div className="service-tab-policy-notice">
-                <span>✦ Description pattern: [Course] — [duration and format]. Fee: ₹[X] + 18% GST. Non-refundable once classes begin.</span>
-              </div>
             </div>
 
             <div className="test-prep-multi-grid">
@@ -762,10 +707,9 @@ const NPathwaysServiceHub = ({ onOpenDiscoveryModal }) => {
                       <div className="item-desc">Pre-recorded, mocks and practice tests</div>
                     </div>
                     <div className="item-action-col">
-                      <div className="item-fee">₹5,900 <span className="fee-gst">+18% GST</span></div>
                       <button
                         className="item-book-btn"
-                        onClick={() => handleAction('IELTS Self Prep', '₹5,900 + 18% GST')}
+                        onClick={() => handleAction('IELTS Self Prep')}
                       >
                         Enroll →
                       </button>
@@ -778,10 +722,9 @@ const NPathwaysServiceHub = ({ onOpenDiscoveryModal }) => {
                       <div className="item-desc">18 hrs coaching, teaching + mocks</div>
                     </div>
                     <div className="item-action-col">
-                      <div className="item-fee">₹7,900 <span className="fee-gst">+18% GST</span></div>
                       <button
                         className="item-book-btn"
-                        onClick={() => handleAction('IELTS Full Course', '₹7,900 + 18% GST')}
+                        onClick={() => handleAction('IELTS Full Course')}
                       >
                         Enroll →
                       </button>
@@ -794,10 +737,9 @@ const NPathwaysServiceHub = ({ onOpenDiscoveryModal }) => {
                       <div className="item-desc">8 weeks, beginner + advanced</div>
                     </div>
                     <div className="item-action-col">
-                      <div className="item-fee">₹10,900 <span className="fee-gst">+18% GST</span></div>
                       <button
                         className="item-book-btn"
-                        onClick={() => handleAction('IELTS Foundation', '₹10,900 + 18% GST')}
+                        onClick={() => handleAction('IELTS Foundation')}
                       >
                         Enroll →
                       </button>
@@ -810,10 +752,9 @@ const NPathwaysServiceHub = ({ onOpenDiscoveryModal }) => {
                       <div className="item-desc">25 hrs, one-to-one online</div>
                     </div>
                     <div className="item-action-col">
-                      <div className="item-fee">₹11,900 <span className="fee-gst">+18% GST</span></div>
                       <button
                         className="item-book-btn"
-                        onClick={() => handleAction('IELTS Personalised Coaching', '₹11,900 + 18% GST')}
+                        onClick={() => handleAction('IELTS Personalised Coaching')}
                       >
                         Enroll →
                       </button>
@@ -832,10 +773,9 @@ const NPathwaysServiceHub = ({ onOpenDiscoveryModal }) => {
                       <div className="item-desc">6 weeks, practice tests + mocks</div>
                     </div>
                     <div className="item-action-col">
-                      <div className="item-fee">₹7,500 <span className="fee-gst">+18% GST</span></div>
                       <button
                         className="item-book-btn"
-                        onClick={() => handleAction('PTE Academic', '₹7,500 + 18% GST')}
+                        onClick={() => handleAction('PTE Academic')}
                       >
                         Enroll →
                       </button>
@@ -848,10 +788,9 @@ const NPathwaysServiceHub = ({ onOpenDiscoveryModal }) => {
                       <div className="item-desc">12 weeks, grammar coaching + doubt solving</div>
                     </div>
                     <div className="item-action-col">
-                      <div className="item-fee">₹7,900 <span className="fee-gst">+18% GST</span></div>
                       <button
                         className="item-book-btn"
-                        onClick={() => handleAction('TOEFL iBT', '₹7,900 + 18% GST')}
+                        onClick={() => handleAction('TOEFL iBT')}
                       >
                         Enroll →
                       </button>
@@ -864,10 +803,9 @@ const NPathwaysServiceHub = ({ onOpenDiscoveryModal }) => {
                       <div className="item-desc">12 weeks, for UG aspirants</div>
                     </div>
                     <div className="item-action-col">
-                      <div className="item-fee">₹18,900 <span className="fee-gst">+18% GST</span></div>
                       <button
                         className="item-book-btn"
-                        onClick={() => handleAction('SAT', '₹18,900 + 18% GST')}
+                        onClick={() => handleAction('SAT')}
                       >
                         Enroll →
                       </button>
@@ -880,10 +818,9 @@ const NPathwaysServiceHub = ({ onOpenDiscoveryModal }) => {
                       <div className="item-desc">12 weeks, training + mocks, for master's aspirants</div>
                     </div>
                     <div className="item-action-col">
-                      <div className="item-fee">₹19,500 <span className="fee-gst">+18% GST</span></div>
                       <button
                         className="item-book-btn"
-                        onClick={() => handleAction('GRE', '₹19,500 + 18% GST')}
+                        onClick={() => handleAction('GRE')}
                       >
                         Enroll →
                       </button>
@@ -896,10 +833,9 @@ const NPathwaysServiceHub = ({ onOpenDiscoveryModal }) => {
                       <div className="item-desc">8 weeks, for MBA aspirants</div>
                     </div>
                     <div className="item-action-col">
-                      <div className="item-fee">₹19,500 <span className="fee-gst">+18% GST</span></div>
                       <button
                         className="item-book-btn"
-                        onClick={() => handleAction('GMAT', '₹19,500 + 18% GST')}
+                        onClick={() => handleAction('GMAT')}
                       >
                         Enroll →
                       </button>
@@ -912,10 +848,9 @@ const NPathwaysServiceHub = ({ onOpenDiscoveryModal }) => {
                       <div className="item-desc">10 weeks live, beginner + advanced</div>
                     </div>
                     <div className="item-action-col">
-                      <div className="item-fee">₹4,900 <span className="fee-gst">+18% GST</span></div>
                       <button
                         className="item-book-btn"
-                        onClick={() => handleAction('Spoken English Champion', '₹4,900 + 18% GST')}
+                        onClick={() => handleAction('Spoken English Champion')}
                       >
                         Enroll →
                       </button>
@@ -934,10 +869,9 @@ const NPathwaysServiceHub = ({ onOpenDiscoveryModal }) => {
                       <div className="item-desc">150 days comprehensive training for German study and visa requirements</div>
                     </div>
                     <div className="item-action-col">
-                      <div className="item-fee">₹14,500 <span className="fee-gst">+18% GST</span></div>
                       <button
                         className="item-book-btn"
-                        onClick={() => handleAction('German Basic + A1', '₹14,500 + 18% GST')}
+                        onClick={() => handleAction('German Basic + A1')}
                       >
                         Enroll →
                       </button>
@@ -950,10 +884,9 @@ const NPathwaysServiceHub = ({ onOpenDiscoveryModal }) => {
                       <div className="item-desc">90 days dedicated single level coaching</div>
                     </div>
                     <div className="item-action-col">
-                      <div className="item-fee">₹15,900 <span className="fee-gst">each +18% GST</span></div>
                       <button
                         className="item-book-btn"
-                        onClick={() => handleAction('German A1 / A2 / B1 (each)', '₹15,900 + 18% GST')}
+                        onClick={() => handleAction('German A1 / A2 / B1 (each)')}
                       >
                         Enroll →
                       </button>
@@ -966,10 +899,9 @@ const NPathwaysServiceHub = ({ onOpenDiscoveryModal }) => {
                       <div className="item-desc">210 days foundation through elementary qualification</div>
                     </div>
                     <div className="item-action-col">
-                      <div className="item-fee">₹19,500 <span className="fee-gst">+18% GST</span></div>
                       <button
                         className="item-book-btn"
-                        onClick={() => handleAction('German Basic + A1 + A2', '₹19,500 + 18% GST')}
+                        onClick={() => handleAction('German Basic + A1 + A2')}
                       >
                         Enroll →
                       </button>
@@ -982,10 +914,9 @@ const NPathwaysServiceHub = ({ onOpenDiscoveryModal }) => {
                       <div className="item-desc">308 days complete fluency track for German university admissions</div>
                     </div>
                     <div className="item-action-col">
-                      <div className="item-fee">₹26,500 <span className="fee-gst">+18% GST</span></div>
                       <button
                         className="item-book-btn"
-                        onClick={() => handleAction('German Basic to B1', '₹26,500 + 18% GST')}
+                        onClick={() => handleAction('German Basic to B1')}
                       >
                         Enroll →
                       </button>
@@ -1004,12 +935,9 @@ const NPathwaysServiceHub = ({ onOpenDiscoveryModal }) => {
                       <div className="item-desc">150 days; morning or evening / all timings / weekend</div>
                     </div>
                     <div className="item-action-col">
-                      <div className="item-fee">
-                        ₹12,500 / ₹15,500 / ₹18,900 <span className="fee-gst">+18% GST</span>
-                      </div>
                       <button
                         className="item-book-btn"
-                        onClick={() => handleAction('French Basic + A1', '₹12,500 - ₹18,900 + 18% GST')}
+                        onClick={() => handleAction('French Basic + A1')}
                       >
                         Enroll →
                       </button>
@@ -1022,12 +950,9 @@ const NPathwaysServiceHub = ({ onOpenDiscoveryModal }) => {
                       <div className="item-desc">Morning or evening / all timings</div>
                     </div>
                     <div className="item-action-col">
-                      <div className="item-fee">
-                        ₹19,500 / ₹23,500 <span className="fee-gst">+18% GST</span>
-                      </div>
                       <button
                         className="item-book-btn"
-                        onClick={() => handleAction('French Basic + A1 + A2', '₹19,500 - ₹23,500 + 18% GST')}
+                        onClick={() => handleAction('French Basic + A1 + A2')}
                       >
                         Enroll →
                       </button>
@@ -1040,10 +965,9 @@ const NPathwaysServiceHub = ({ onOpenDiscoveryModal }) => {
                       <div className="item-desc">90 days dedicated single level coaching</div>
                     </div>
                     <div className="item-action-col">
-                      <div className="item-fee">₹15,900 <span className="fee-gst">each +18% GST</span></div>
                       <button
                         className="item-book-btn"
-                        onClick={() => handleAction('French A2 / B1 / B2 (each)', '₹15,900 + 18% GST')}
+                        onClick={() => handleAction('French A2 / B1 / B2 (each)')}
                       >
                         Enroll →
                       </button>
@@ -1056,10 +980,9 @@ const NPathwaysServiceHub = ({ onOpenDiscoveryModal }) => {
                       <div className="item-desc">210 days advanced proficiency and Canadian immigration TEF preparation</div>
                     </div>
                     <div className="item-action-col">
-                      <div className="item-fee">₹32,500 <span className="fee-gst">+18% GST</span></div>
                       <button
                         className="item-book-btn"
-                        onClick={() => handleAction('French B1 + B2 + TEF', '₹32,500 + 18% GST')}
+                        onClick={() => handleAction('French B1 + B2 + TEF')}
                       >
                         Enroll →
                       </button>
@@ -1080,7 +1003,7 @@ const NPathwaysServiceHub = ({ onOpenDiscoveryModal }) => {
           </div>
           <div className="legal-terms-row">
             <p>
-              All fees are exclusive of 18% GST unless stated. Fees for public university packages and services already delivered are non-refundable. Third-party fees (universities, testing bodies, consulates, awarding bodies) are paid directly by the student and are not collected by us. Admission, visa and exam outcomes rest with the concerned institutions.
+              Third-party fees (universities, testing bodies, consulates, awarding bodies) are paid directly by the student and are not collected by us. Admission, visa and exam outcomes rest with the concerned institutions.
             </p>
           </div>
         </div>

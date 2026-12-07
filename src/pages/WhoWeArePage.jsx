@@ -121,7 +121,7 @@ const WhoWeArePage = () => {
             <span>NPATHWAYS GLOBAL · WHO WE ARE</span>
           </div>
           <h1 className="who-main-headline">
-            Beyond Borders. Into Purpose.
+            Beyond Boundaries. Into Purpose.
           </h1>
           <p className="who-hero-subtext">
             Education isn't about passing exams or collecting credentials. It's about discovering who you are becoming, aligning your authentic strengths, and stepping into the global arena with clarity and unwavering confidence.
@@ -302,7 +302,7 @@ const WhoWeArePage = () => {
             {/* Signature Block */}
             <div className="letter-signature-block">
               <div className="motto-lines">
-                <span className="motto-1">Beyond borders.</span>
+                <span className="motto-1">Beyond boundaries.</span>
                 <span className="motto-2">Into purpose.</span>
               </div>
               <div className="signature-area">

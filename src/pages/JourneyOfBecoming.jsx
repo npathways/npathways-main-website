@@ -4,6 +4,7 @@ import { PencilFilter } from '../components/illustrations/PencilFilter';
 import LandingCoverHero from '../components/landing/LandingCoverHero';
 import NPathwaysStageStory from '../components/story/NPathwaysStageStory';
 import { sfx } from '../utils/soundEffects';
+import { submitToGoogleSheet } from '../utils/googleSheetSubmit';
 import toast, { Toaster } from 'react-hot-toast';
 import './JourneyOfBecoming.css';
 
@@ -53,31 +54,40 @@ const JourneyOfBecoming = () => {
     setIsSubmitting(true);
     sfx.playClick();
     try {
-      const baseUrl = import.meta.env.VITE_API_BASE_URL || '/api';
-      const response = await fetch(`${baseUrl}/leads`, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          name: leadForm.name,
-          email: leadForm.email,
-          phone: leadForm.phone,
-          category: leadForm.category,
-          selectedProgram: leadForm.program,
-          message: leadForm.notes || 'Submitted via The Journey of Becoming Stage',
-          source: 'Stage Experience'
-        })
+      await submitToGoogleSheet({
+        source: 'stage_discovery',
+        name: leadForm.name,
+        email: leadForm.email,
+        phone: leadForm.phone,
+        selectedProgram: leadForm.program,
+        message: leadForm.notes || 'Submitted via The Journey of Becoming Stage'
       });
-      if (!response.ok) throw new Error('Submission failed');
+
+      const baseUrl = import.meta.env.VITE_API_BASE_URL;
+      if (baseUrl) {
+        await fetch(`${baseUrl}/leads`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            name: leadForm.name,
+            email: leadForm.email,
+            phone: leadForm.phone,
+            category: leadForm.category,
+            selectedProgram: leadForm.program,
+            message: leadForm.notes || 'Submitted via The Journey of Becoming Stage',
+            source: 'Stage Experience'
+          })
+        }).catch(() => {});
+      }
+
       setIsSubmitting(false);
       setIsSuccess(true);
       sfx.playCelebration();
       toast.success('Your discovery session is booked! A mentor will contact you shortly.');
     } catch (err) {
-      console.warn('Fallback: Recording local inquiry', err);
+      console.warn('Google Sheet / API submission error', err);
       setIsSubmitting(false);
-      setIsSuccess(true);
-      sfx.playCelebration();
-      toast.success('Thank you! Your mentorship request has been registered.');
+      toast.error('Could not submit request. Please WhatsApp us directly.');
     }
   };
 

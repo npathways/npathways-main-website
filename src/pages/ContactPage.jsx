@@ -9,6 +9,7 @@ import {
   DoodleIdeaBulb
 } from '../components/illustrations/DoodlePack';
 import { sfx } from '../utils/soundEffects';
+import { submitToGoogleSheet } from '../utils/googleSheetSubmit';
 import toast, { Toaster } from 'react-hot-toast';
 import './ContactPage.css';
 
@@ -37,7 +38,13 @@ const ContactPage = () => {
     sfx.playSparkle();
 
     try {
-      await new Promise(resolve => setTimeout(resolve, 700));
+      await submitToGoogleSheet({
+        source: 'contact',
+        name: form.name,
+        email: form.email,
+        phone: form.phone,
+        message: form.message || 'Submitted via Contact Page Dispatch'
+      });
       setIsSubmitted(true);
       sfx.playCelebration();
       toast.success('✈️ Your dispatch is flying to our mentors!');

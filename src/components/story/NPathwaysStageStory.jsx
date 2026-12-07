@@ -2,6 +2,7 @@ import React, { useState, useEffect, useRef } from 'react';
 import { useNavigate } from 'react-router-dom';
 import npathwaysLogo from '../../assets/logo.png';
 import { sfx } from '../../utils/soundEffects';
+import { submitToGoogleSheet } from '../../utils/googleSheetSubmit';
 import toast from 'react-hot-toast';
 import {
   DoodlePaperPlane,
@@ -34,7 +35,7 @@ const NPathwaysStageStory = ({ onBackToCover, onLogin, onOpenDiscoveryModal }) =
   const [isSubmittingChase, setIsSubmittingChase] = useState(false);
   const [isChaseSubmitted, setIsChaseSubmitted] = useState(false);
 
-  const handleChaseSubmit = (e) => {
+  const handleChaseSubmit = async (e) => {
     e.preventDefault();
     if (!chaseForm.name.trim() || !chaseForm.email.trim() || !chaseForm.phone.trim()) {
       toast.error('Please enter your name, email, and phone number');
@@ -46,12 +47,22 @@ const NPathwaysStageStory = ({ onBackToCover, onLogin, onOpenDiscoveryModal }) =
     }
     setIsSubmittingChase(true);
     sfx.playSparkle();
-    setTimeout(() => {
-      setIsSubmittingChase(false);
+    try {
+      await submitToGoogleSheet({
+        source: 'story_dispatch',
+        name: chaseForm.name,
+        email: chaseForm.email,
+        phone: chaseForm.phone,
+        message: chaseForm.message || 'Submitted via Story Dispatch Form'
+      });
       setIsChaseSubmitted(true);
       sfx.playCelebration();
       toast.success('✈️ Your dispatch is flying to our mentors!');
-    }, 600);
+    } catch {
+      toast.error('Could not submit dispatch. Please WhatsApp us directly.');
+    } finally {
+      setIsSubmittingChase(false);
+    }
   };
 
   const stageRef = useRef(null);
@@ -313,16 +324,8 @@ const NPathwaysStageStory = ({ onBackToCover, onLogin, onOpenDiscoveryModal }) =
           </button>
         </nav>
 
-        {/* Right Corner: Independent Login Button + Mobile Burger */}
+        {/* Right Corner: Mobile Burger */}
         <div className="wig-header-right-zone">
-          <button
-            className="wig-header-login-btn"
-            onClick={onLogin || (() => { sfx.playClick(); toast.success('Student & Mentor Portal Login opening soon!'); })}
-            aria-label="Login to Student Portal"
-          >
-            Login
-          </button>
-
           <button
             type="button"
             className={`wig-burger-btn ${isMobileMenuOpen ? 'is-open' : ''}`}
@@ -407,23 +410,6 @@ const NPathwaysStageStory = ({ onBackToCover, onLogin, onOpenDiscoveryModal }) =
               <span>Contact</span>
             </button>
           </nav>
-
-          <div className="mobile-menu-footer">
-            <button
-              type="button"
-              className="mobile-menu-login-btn"
-              onClick={() => {
-                setIsMobileMenuOpen(false);
-                if (onLogin) onLogin();
-                else {
-                  sfx.playClick();
-                  toast.success('Student & Mentor Portal Login opening soon!');
-                }
-              }}
-            >
-              Login to Student Portal
-            </button>
-          </div>
         </div>
       )}
 

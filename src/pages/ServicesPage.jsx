@@ -4,6 +4,7 @@ import MainSiteFooter from '../components/common/MainSiteFooter';
 import NPathwaysServiceHub from '../components/story/NPathwaysServiceHub';
 import { PencilFilter } from '../components/illustrations/PencilFilter';
 import { sfx } from '../utils/soundEffects';
+import { submitToGoogleSheet } from '../utils/googleSheetSubmit';
 import toast, { Toaster } from 'react-hot-toast';
 import './ServicesPage.css';
 
@@ -13,7 +14,7 @@ const ServicesPage = () => {
     name: '',
     email: '',
     phone: '',
-    program: 'Clarity Compass Core (₹4,499)',
+    program: 'Clarity Compass Core',
     notes: ''
   });
   const [isSubmitting, setIsSubmitting] = useState(false);
@@ -43,27 +44,36 @@ const ServicesPage = () => {
     sfx.playClick();
 
     try {
-      const baseUrl = import.meta.env.VITE_API_BASE_URL || '/api';
-      await fetch(`${baseUrl}/leads`, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          name: leadForm.name,
-          email: leadForm.email,
-          phone: leadForm.phone,
-          selectedProgram: leadForm.program,
-          message: leadForm.notes || `Service booking for ${leadForm.program}`,
-          source: 'Services Page Booking'
-        })
-      }).catch(() => {});
+      await submitToGoogleSheet({
+        source: 'services',
+        name: leadForm.name,
+        email: leadForm.email,
+        phone: leadForm.phone,
+        selectedProgram: leadForm.program,
+        message: leadForm.notes || `Service booking for ${leadForm.program}`
+      });
+
+      const baseUrl = import.meta.env.VITE_API_BASE_URL;
+      if (baseUrl) {
+        await fetch(`${baseUrl}/leads`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            name: leadForm.name,
+            email: leadForm.email,
+            phone: leadForm.phone,
+            selectedProgram: leadForm.program,
+            message: leadForm.notes || `Service booking for ${leadForm.program}`,
+            source: 'Services Page Booking'
+          })
+        }).catch(() => {});
+      }
 
       setIsSuccess(true);
       sfx.playCelebration();
       toast.success('Booking received! A mentor will contact you within 24 hours.');
     } catch {
-      setIsSuccess(true);
-      sfx.playCelebration();
-      toast.success('Booking received! A mentor will contact you within 24 hours.');
+      toast.error('Could not submit booking. Please WhatsApp us directly.');
     } finally {
       setIsSubmitting(false);
     }

@@ -1,7 +1,7 @@
 import React, { useEffect, useRef, useState } from 'react';
 import './FigmaCursor.css';
 
-const DARK_SELECTOR = '.confusion-vortex-section, .sec-question-dark, .btn-lets-start, .wig-header-login-btn';
+const DARK_SELECTOR = '.confusion-vortex-section, .sec-question-dark, .btn-lets-start, .btn-modal-submit, .hub-cta-btn.primary, .tbl-cta-btn.primary, .item-book-btn, .dispatch-submit-launch-btn';
 
 const getCursorContext = (target) => {
   if (!target || !target.closest) return { mode: 'default', action: '' };

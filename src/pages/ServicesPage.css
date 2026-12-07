@@ -315,8 +315,10 @@
 }
 
 .story-modal-card .btn-modal-submit:hover:not(:disabled) {
-  background: #000000;
+  background: #ffffff;
+  color: #18181b;
   transform: translateY(-2px);
+  box-shadow: 4px 4px 0px #18181b;
 }
 
 .story-modal-card .modal-success-screen {
