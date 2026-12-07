@@ -1,0 +1,3048 @@
+/* =========================================================================
+   NPathwaysStageStory.css
+   Clean, smooth vertical scrolling experience
+   Section-by-section development with top pill navbar
+   ========================================================================= */
+
+.wig-stage-experience {
+  width: 100vw;
+  height: 100vh;
+  height: 100dvh;
+  background-color: #ffffff;
+  color: #111111;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  overflow: hidden;
+  user-select: none;
+  box-sizing: border-box;
+}
+
+/* =========================================================================
+   1. TOP BAR: Brand Logo (Left) + Center Nav + Right Login
+   ========================================================================= */
+.wig-stage-header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  padding: clamp(0.75rem, 2vh, 1.4rem) clamp(1.2rem, 3.5vw, 3rem);
+  box-sizing: border-box;
+  z-index: 50;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  pointer-events: none;
+}
+
+/* Brand Logo (Left) */
+.wig-brand-zone {
+  display: flex;
+  align-items: center;
+  cursor: pointer;
+  user-select: none;
+  pointer-events: auto;
+  transition: transform 0.2s ease;
+  min-width: clamp(120px, 15vw, 200px);
+}
+
+.wig-brand-zone:hover {
+  transform: translateY(-1px) scale(1.02);
+}
+
+.wig-brand-logo-img {
+  height: clamp(62px, 9.5vh, 100px);
+  width: auto;
+  max-width: clamp(240px, 30vw, 380px);
+  object-fit: contain;
+  display: block;
+}
+
+/* Center Main Navigation: The Story, Services, Who We Are, Contact */
+.wig-header-center-nav {
+  display: inline-flex;
+  align-items: center;
+  gap: clamp(10px, 1.8vw, 28px);
+  background: rgba(255, 255, 255, 0.88);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1.5px solid #18181b;
+  border-radius: 16px;
+  corner-shape: squircle;
+  padding: 6px 14px;
+  box-shadow: 2px 2px 0px #18181b, 0 4px 12px rgba(0, 0, 0, 0.04);
+  pointer-events: auto;
+  user-select: none;
+}
+
+.wig-nav-link {
+  background: transparent;
+  border: none;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  font-size: clamp(0.82rem, 1.35vh, 0.92rem);
+  font-weight: 700;
+  color: #52525b;
+  cursor: pointer;
+  padding: 6px 10px;
+  border-radius: 10px;
+  corner-shape: squircle;
+  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+  white-space: nowrap;
+}
+
+.wig-nav-link:hover {
+  color: #18181b;
+  background: rgba(24, 24, 27, 0.06);
+}
+
+.wig-nav-link.active {
+  color: #111111;
+  font-weight: 900;
+}
+
+/* =========================================================================
+   LEFT SIDEBAR NAV: MINIMALIST DASH "-" AND LABEL
+   Clean, refined dash lengths, generous vertical spacing, and liquid smooth transitions
+   ========================================================================= */
+
+.story-left-dash-nav {
+  position: fixed;
+  left: clamp(24px, 3.5vw, 48px);
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 60;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: clamp(22px, 3.4vh, 32px);
+  /* Generous vertical breathing room */
+  pointer-events: auto;
+  user-select: none;
+  transition: opacity 0.35s cubic-bezier(0.16, 1, 0.3, 1),
+    transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Smoothly hide side nav when scrolling into or approaching the footer */
+.story-left-dash-nav.hidden-on-footer {
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(-50%) translateX(-24px);
+}
+
+.story-dash-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  background: transparent;
+  border: none;
+  padding: 6px 4px;
+  cursor: pointer;
+  text-align: left;
+  transition: transform 0.42s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 0.35s ease;
+  will-change: transform, opacity;
+}
+
+/* Dash indicator "-" (More delicate and refined) */
+.dash-indicator {
+  display: inline-block;
+  height: 2px;
+  border-radius: 999px;
+  transition: width 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 0.35s ease,
+    height 0.35s ease;
+  flex-shrink: 0;
+}
+
+/* Text Label */
+.dash-label {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  letter-spacing: -0.015em;
+  transition: color 0.35s ease,
+    font-weight 0.35s ease,
+    font-size 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.42s cubic-bezier(0.22, 1, 0.36, 1);
+  white-space: nowrap;
+}
+
+/* ----------------------------------------------------
+   RESPONSIVE SCROLL STATES (REFINED DELICATE SCALE)
+   ---------------------------------------------------- */
+
+/* 1. ACTIVE CHAPTER: Focused, smooth elegant dash & rich dark label */
+.story-dash-item.dash-active {
+  opacity: 1;
+  transform: translateX(4px);
+}
+
+.story-dash-item.dash-active .dash-indicator {
+  width: 20px;
+  /* Reduced from 32px for delicate, balanced look */
+  height: 2px;
+  background-color: #18181b;
+}
+
+.story-dash-item.dash-active .dash-label {
+  color: #111111;
+  font-size: clamp(0.92rem, 1.45vh, 1.02rem);
+  font-weight: 800;
+}
+
+/* 2. IMMEDIATE NEIGHBORS (Above and Below): Small subtle dash & soft gray */
+.story-dash-item.dash-neighbor {
+  opacity: 0.72;
+}
+
+.story-dash-item.dash-neighbor .dash-indicator {
+  width: 12px;
+  /* Reduced from 18px */
+  height: 1.5px;
+  background-color: #71717a;
+}
+
+.story-dash-item.dash-neighbor .dash-label {
+  color: #52525b;
+  font-size: clamp(0.82rem, 1.25vh, 0.88rem);
+  font-weight: 600;
+}
+
+/* 3. INACTIVE / DISTANT CHAPTERS: Compact minimalist dash & muted text */
+.story-dash-item.dash-inactive {
+  opacity: 0.38;
+}
+
+.story-dash-item.dash-inactive .dash-indicator {
+  width: 8px;
+  /* Reduced from 12px */
+  height: 1.5px;
+  background-color: #a1a1aa;
+}
+
+.story-dash-item.dash-inactive .dash-label {
+  color: #71717a;
+  font-size: clamp(0.78rem, 1.18vh, 0.84rem);
+  font-weight: 500;
+}
+
+/* Hover Physics */
+.story-dash-item:hover {
+  opacity: 1;
+  transform: translateX(6px);
+}
+
+.story-dash-item:hover .dash-indicator {
+  width: 18px;
+  background-color: #18181b;
+}
+
+.story-dash-item:hover .dash-label {
+  color: #18181b;
+  font-weight: 700;
+}
+
+/* =========================================================================
+   DARK BACKGROUND INVERSION FOR SIDEBAR NAV
+   Smoothly inverts side nav typography & dashes over solid black background
+   ========================================================================= */
+.story-left-dash-nav.nav-on-dark .story-dash-item.dash-active .dash-indicator {
+  background-color: #ffffff;
+  box-shadow: 0 0 10px rgba(255, 255, 255, 0.7);
+}
+
+.story-left-dash-nav.nav-on-dark .story-dash-item.dash-active .dash-label {
+  color: #ffffff;
+  text-shadow: 0 0 14px rgba(255, 255, 255, 0.4);
+}
+
+.story-left-dash-nav.nav-on-dark .story-dash-item.dash-neighbor {
+  opacity: 0.85;
+}
+
+.story-left-dash-nav.nav-on-dark .story-dash-item.dash-neighbor .dash-indicator {
+  background-color: #cbd5e1;
+}
+
+.story-left-dash-nav.nav-on-dark .story-dash-item.dash-neighbor .dash-label {
+  color: #e2e8f0;
+}
+
+.story-left-dash-nav.nav-on-dark .story-dash-item.dash-inactive {
+  opacity: 0.45;
+}
+
+.story-left-dash-nav.nav-on-dark .story-dash-item.dash-inactive .dash-indicator {
+  background-color: #64748b;
+}
+
+.story-left-dash-nav.nav-on-dark .story-dash-item.dash-inactive .dash-label {
+  color: #94a3b8;
+}
+
+.story-left-dash-nav.nav-on-dark .story-dash-item:hover {
+  opacity: 1;
+}
+
+.story-left-dash-nav.nav-on-dark .story-dash-item:hover .dash-indicator {
+  background-color: #ffffff;
+  box-shadow: 0 0 12px rgba(255, 255, 255, 0.9);
+}
+
+.story-left-dash-nav.nav-on-dark .story-dash-item:hover .dash-label {
+  color: #ffffff;
+}
+
+/* Mobile & Small Screen Adaptation */
+@media (max-width: 900px) {
+  .story-left-dash-nav {
+    left: 14px;
+    gap: 16px;
+  }
+
+  /* Show labels only for active and hover on mobile to stay minimal */
+  .story-dash-item:not(.dash-active):not(:hover) .dash-label {
+    display: none;
+  }
+}
+
+
+
+/* Right Zone: Independent Login Button */
+.wig-header-right-zone {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px;
+  min-width: clamp(120px, 15vw, 200px);
+  pointer-events: auto;
+}
+
+.wig-burger-btn {
+  display: none;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
+  corner-shape: squircle;
+  border: 1.5px solid #18181b;
+  background: #ffffff;
+  box-shadow: 2px 2px 0px #18181b;
+  cursor: pointer;
+  padding: 0;
+}
+
+.wig-burger-btn .burger-line {
+  width: 18px;
+  height: 2px;
+  background: #18181b;
+  border-radius: 2px;
+  transition: transform 0.2s ease, opacity 0.2s ease;
+}
+
+.wig-burger-btn.is-open .burger-line:nth-child(1) {
+  transform: translateY(7px) rotate(45deg);
+}
+
+.wig-burger-btn.is-open .burger-line:nth-child(2) {
+  opacity: 0;
+}
+
+.wig-burger-btn.is-open .burger-line:nth-child(3) {
+  transform: translateY(-7px) rotate(-45deg);
+}
+
+/* Full-Screen Mobile Menu Overlay */
+.mobile-fullscreen-menu {
+  position: fixed;
+  inset: 0;
+  z-index: 300;
+  background: #ffffff;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 1rem 1.25rem 2rem;
+  box-sizing: border-box;
+  animation: menuFadeIn 0.22s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes menuFadeIn {
+  from { opacity: 0; transform: translateY(-8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.mobile-menu-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.mobile-menu-close-btn {
+  width: 42px;
+  height: 42px;
+  border-radius: 12px;
+  corner-shape: squircle;
+  border: 1.5px solid #18181b;
+  background: #ffffff;
+  color: #18181b;
+  font-size: 1.1rem;
+  font-weight: 800;
+  box-shadow: 2px 2px 0px #18181b;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+.mobile-menu-links {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin: auto 0;
+}
+
+.mobile-menu-link {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  padding: 16px 20px;
+  background: #fafafa;
+  border: 1.5px solid #e4e4e7;
+  border-radius: 16px;
+  corner-shape: squircle;
+  font-family: 'Inter', sans-serif;
+  font-size: 1.25rem;
+  font-weight: 800;
+  color: #18181b;
+  text-decoration: none;
+  text-align: left;
+  cursor: pointer;
+  transition: all 0.18s ease;
+}
+
+.mobile-menu-link.active {
+  background: #18181b;
+  color: #ffffff;
+  border-color: #18181b;
+  box-shadow: 3px 3px 0px #18181b;
+}
+
+.menu-active-dot {
+  font-size: 0.7rem;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  padding: 3px 9px;
+  border-radius: 8px;
+  background: #ffffff;
+  color: #18181b;
+}
+
+.mobile-menu-footer {
+  padding-top: 12px;
+}
+
+.mobile-menu-login-btn {
+  width: 100%;
+  padding: 14px 20px;
+  border-radius: 14px;
+  corner-shape: squircle;
+  background: #18181b;
+  color: #ffffff;
+  border: 1.5px solid #18181b;
+  font-family: 'Inter', sans-serif;
+  font-size: 0.95rem;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+.wig-header-login-btn {
+  background: #18181b;
+  color: #ffffff;
+  border: 1.5px solid #18181b;
+  border-radius: 12px;
+  corner-shape: squircle;
+  padding: 8px 22px;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  font-size: clamp(0.74rem, 1.25vh, 0.84rem);
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  cursor: pointer;
+  pointer-events: auto;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);
+  transition: all 0.22s cubic-bezier(0.16, 1, 0.3, 1);
+  white-space: nowrap;
+}
+
+.wig-header-login-btn:hover {
+  background: #000000;
+  border-color: #000000;
+  transform: translateY(-1px) scale(1.02);
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.2);
+}
+
+/* =========================================================================
+   2. SMOOTH NATURAL VERTICAL SCROLLER (Free scrolling, stop anywhere)
+   ========================================================================= */
+.wig-vertical-scroller {
+  width: 100%;
+  height: 100vh;
+  height: 100dvh;
+  position: relative;
+  overflow-y: auto;
+  overflow-x: hidden;
+  scroll-behavior: smooth;
+  scroll-padding-top: 60px;
+  -webkit-overflow-scrolling: touch;
+  box-sizing: border-box;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(0, 0, 0, 0.15) transparent;
+}
+
+.wig-vertical-scroller::-webkit-scrollbar {
+  width: 6px;
+}
+
+.wig-vertical-scroller::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.wig-vertical-scroller::-webkit-scrollbar-thumb {
+  background: rgba(0, 0, 0, 0.15);
+  border-radius: 999px;
+}
+
+.wig-vertical-scroller::-webkit-scrollbar-thumb:hover {
+  background: rgba(0, 0, 0, 0.3);
+}
+
+/* =========================================================================
+   3. SEAMLESS SCROLLING JOURNEY CANVAS (Flows naturally without rigid slides)
+   ========================================================================= */
+.wig-scroll-section {
+  width: 100%;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+}
+
+/* Seamless Narrative Connector Trails */
+.seamless-connector-trail {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  margin: -14px 0;
+  z-index: 8;
+  pointer-events: none;
+  opacity: 0.65;
+  user-select: none;
+}
+
+/* -------------------------------------------------------------------------
+   SECTION 1: THE BEGINNING (Doodle Framed & Aligned Hero)
+   ------------------------------------------------------------------------- */
+.section-opening-text {
+  min-height: 92vh;
+  min-height: 92dvh;
+  padding: clamp(7rem, 14vh, 10rem) clamp(1.5rem, 4vw, 3rem) clamp(3rem, 6vh, 5rem);
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  position: relative;
+}
+
+/* =========================================================================
+   SCATTER LAYER: Authentic Hand-Inked Doodles (Open Doodles library)
+   ========================================================================= */
+.hero-scatter-layer {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 5;
+  overflow: hidden;
+}
+
+.scatter-slot {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  user-select: none;
+  cursor: pointer;
+  pointer-events: auto;
+  will-change: transform;
+}
+
+.scatter-slot svg,
+.scatter-slot .doodle-font-mark {
+  transition: transform 0.22s cubic-bezier(0.34, 1.56, 0.64, 1), filter 0.2s ease;
+}
+
+.scatter-slot:hover svg,
+.scatter-slot:hover .doodle-font-mark {
+  transform: scale(1.18);
+  filter: drop-shadow(0 6px 14px rgba(0, 0, 0, 0.14));
+}
+
+.scatter-slot:active svg,
+.scatter-slot:active .doodle-font-mark {
+  transform: scale(0.94);
+}
+
+/* Quadrant 1: Top-Left (Spreads naturally to edge & behind left side nav) */
+.slot-top-left-plane {
+  top: clamp(8%, 12vh, 16%);
+  left: clamp(2%, 4.5vw, 8%);
+  transform: rotate(-4deg);
+}
+
+.slot-top-left-coffee {
+  top: clamp(23%, 27vh, 33%);
+  left: clamp(8%, 11vw, 15%);
+  transform: rotate(5deg);
+}
+
+.slot-top-left-star {
+  top: clamp(7%, 9vh, 13%);
+  left: clamp(16%, 19vw, 23%);
+}
+
+/* Quadrant 2: Top-Right */
+.slot-top-right-moon {
+  top: clamp(8%, 11vh, 15%);
+  right: clamp(4%, 6vw, 10%);
+  transform: rotate(6deg);
+}
+
+.slot-top-right-grad {
+  top: clamp(20%, 23vh, 27%);
+  right: clamp(11%, 14vw, 18%);
+  transform: rotate(-7deg);
+}
+
+.slot-top-right-star {
+  top: clamp(7%, 9vh, 13%);
+  right: clamp(19%, 22vw, 26%);
+}
+
+/* Left & Right Outer Flank Accents (Spreading organically behind side nav) */
+.slot-flank-left-q {
+  top: 48%;
+  left: clamp(1.5%, 3.5vw, 6%);
+  transform: translateY(-50%) rotate(-10deg);
+}
+
+.slot-flank-right-compass {
+  top: 48%;
+  right: clamp(3%, 5vw, 8%);
+  transform: translateY(-50%) rotate(6deg);
+}
+
+/* Quadrant 3: Bottom-Left (Spreads naturally to edge & behind left side nav) */
+.slot-bottom-left-book {
+  bottom: clamp(8%, 11vh, 16%);
+  left: clamp(2%, 4.5vw, 8%);
+  transform: rotate(-3deg);
+}
+
+.slot-bottom-left-star {
+  bottom: clamp(22%, 25vh, 31%);
+  left: clamp(9%, 12vw, 16%);
+}
+
+.slot-bottom-left-q {
+  bottom: clamp(7%, 9vh, 13%);
+  left: clamp(15%, 18vw, 23%);
+}
+
+/* Quadrant 4: Bottom-Right */
+.slot-bottom-right-bulb {
+  bottom: clamp(9%, 12vh, 17%);
+  right: clamp(4%, 6.5vw, 10%);
+  transform: rotate(7deg);
+}
+
+.slot-bottom-right-globe {
+  bottom: clamp(20%, 23vh, 28%);
+  right: clamp(11%, 14vw, 18%);
+  transform: rotate(-4deg);
+}
+
+.slot-bottom-right-q {
+  bottom: clamp(7%, 9vh, 13%);
+  right: clamp(19%, 22vw, 26%);
+}
+
+.wig-opening-content-box {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  max-width: min(92vw, 1040px);
+  margin: auto 0;
+  z-index: 10;
+  position: relative;
+  gap: clamp(14px, 2.5vh, 26px);
+  animation: heroContentFadeIn 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes heroContentFadeIn {
+  0% {
+    opacity: 0;
+    transform: translateY(18px) scale(0.98);
+  }
+
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* Chapter Kicker Pill */
+.hero-kicker-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: rgba(244, 244, 245, 0.95);
+  backdrop-filter: blur(4px);
+  border: 1px solid rgba(0, 0, 0, 0.08);
+  border-radius: 999px;
+  padding: 5px 16px;
+  font-family: 'Inter', sans-serif;
+  font-size: clamp(0.68rem, 1.15vh, 0.78rem);
+  font-weight: 800;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: #52525b;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.03);
+}
+
+.hero-kicker-pill .dot {
+  opacity: 0.4;
+}
+
+/* 3-Tier Aligned Headline */
+.wig-opening-headline {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  color: #111111;
+  text-align: center;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: clamp(6px, 1.3vh, 14px);
+  width: 100%;
+}
+
+.hero-line {
+  display: block;
+  text-align: center;
+}
+
+.hero-line-dream {
+  font-size: clamp(2.3rem, 5.2vw, 4.4rem);
+  font-weight: 900;
+  letter-spacing: -0.04em;
+  line-height: 1.08;
+  color: #111111;
+}
+
+.hero-line-choices {
+  font-size: clamp(1.15rem, 2.3vw, 1.9rem);
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  line-height: 1.25;
+  color: #3f3f46;
+}
+
+.hero-line-question {
+  font-size: clamp(1.85rem, 4.1vw, 3.5rem);
+  font-weight: 900;
+  letter-spacing: -0.035em;
+  line-height: 1.12;
+  color: #111111;
+}
+
+/* Subtle Scroll Prompt below */
+.hero-subtle-scroll-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: 'Patrick Hand', cursive, sans-serif;
+  font-size: clamp(1.05rem, 2vh, 1.3rem);
+  color: #71717a;
+  margin-top: 4px;
+  background: rgba(255, 255, 255, 0.85);
+  padding: 2px 14px;
+  border-radius: 999px;
+}
+
+.hero-subtle-scroll-tag .doodle-arrow-down {
+  font-family: 'Inter', sans-serif;
+  font-size: 1.15rem;
+  font-weight: 900;
+}
+
+/* -------------------------------------------------------------------------
+   SECTION 2: THE QUESTION (CONFUSED STUDENT SCENE)
+   Flows seamlessly from Section 1 without slide jumps
+   ------------------------------------------------------------------------- */
+.section-confused-scene {
+  min-height: 85vh;
+  justify-content: center;
+  align-items: center;
+  padding: clamp(1rem, 2vh, 2.5rem) clamp(1rem, 3vw, 2rem) clamp(2rem, 4vh, 4rem);
+  position: relative;
+}
+
+.wig-confused-stage-arena {
+  width: 100%;
+  height: auto;
+  max-width: 1440px;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.confused-student-full-svg {
+  width: 100%;
+  height: auto;
+  max-height: clamp(380px, 75vh, 620px);
+  object-fit: contain;
+  display: block;
+  user-select: none;
+}
+
+/* Center Stage Question Overlay: Perfectly centered in dedicated clearing */
+.confused-center-question-overlay {
+  position: absolute;
+  top: 36%;
+  left: 52%;
+  transform: translate(-50%, -50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  width: min(88vw, 420px);
+  z-index: 25;
+  pointer-events: none;
+  padding: 0 12px;
+}
+
+/* Playful Hand-Drawn Doodles Framing the Central Question */
+.confused-doodles-frame {
+  position: absolute;
+  inset: -15px -15px;
+  pointer-events: none;
+  z-index: 10;
+}
+
+.cdoodle {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: auto;
+  cursor: pointer;
+  user-select: none;
+  will-change: transform;
+}
+
+.cdoodle svg,
+.cdoodle .ink-question-doodle,
+.cdoodle .ink-question-doodle-sm {
+  transition: transform 0.22s cubic-bezier(0.34, 1.56, 0.64, 1), filter 0.2s ease;
+}
+
+.cdoodle:hover svg,
+.cdoodle:hover .ink-question-doodle,
+.cdoodle:hover .ink-question-doodle-sm {
+  transform: scale(1.2);
+  filter: drop-shadow(0 6px 14px rgba(0, 0, 0, 0.16));
+}
+
+.cdoodle:active svg,
+.cdoodle:active .ink-question-doodle,
+.cdoodle:active .ink-question-doodle-sm {
+  transform: scale(0.92);
+}
+
+.cdoodle-tl-star {
+  top: -8px;
+  left: 50px;
+  opacity: 0.75;
+}
+
+.cdoodle-tr-q {
+  top: -24px;
+  right: 15px;
+  transform: rotate(15deg);
+  opacity: 0.92;
+}
+
+.ink-question-doodle {
+  font-family: 'Caveat', cursive, sans-serif;
+  font-size: 3rem;
+  font-weight: 700;
+  color: #18181b;
+  line-height: 1;
+}
+
+.cdoodle-tr-star {
+  top: 15px;
+  right: -8px;
+  opacity: 0.8;
+}
+
+.cdoodle-bl-star {
+  bottom: -6px;
+  left: 45px;
+  opacity: 0.7;
+}
+
+.cdoodle-br-star {
+  bottom: -6px;
+  right: 45px;
+  opacity: 0.7;
+}
+
+.cdoodle-bottom-q {
+  bottom: -22px;
+  right: 18px;
+  transform: rotate(-10deg);
+  opacity: 0.75;
+}
+
+.ink-question-doodle-sm {
+  font-family: 'Caveat', cursive, sans-serif;
+  font-size: 2.2rem;
+  font-weight: 700;
+  color: #18181b;
+  line-height: 1;
+}
+
+.confused-main-question {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  font-size: clamp(1.85rem, 3.1vw, 2.85rem);
+  font-weight: 900;
+  letter-spacing: -0.04em;
+  color: #111111;
+  line-height: 1.16;
+  margin: 0;
+  max-width: 400px;
+  text-shadow: 0 1px 2px rgba(255, 255, 255, 0.8);
+}
+
+
+.confused-sub-dilemma {
+  font-family: 'Patrick Hand', cursive, sans-serif;
+  font-size: clamp(1.05rem, 2.1vh, 1.35rem);
+  color: #52525b;
+  margin: 0;
+  background: rgba(255, 255, 255, 0.94);
+  backdrop-filter: blur(4px);
+  padding: 5px 20px;
+  border-radius: 999px;
+  border: 1px solid rgba(0, 0, 0, 0.06);
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.04);
+  white-space: nowrap;
+}
+
+/* -------------------------------------------------------------------------
+   SECTION 3: CLARITY COMPASS
+   Flows seamlessly from Section 2
+   ------------------------------------------------------------------------- */
+.section-compass-scene {
+  min-height: 90vh;
+  justify-content: center;
+  align-items: center;
+  padding: clamp(1.5rem, 3.5vh, 2.75rem) clamp(1rem, 3vw, 2rem) clamp(3.5rem, 6vh, 5.5rem);
+  position: relative;
+}
+
+.wig-compass-stage-arena {
+  width: 100%;
+  height: auto;
+  max-width: 1400px;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(0.6rem, 1.6vh, 1.25rem);
+}
+
+.compass-narrative-header {
+  width: 100%;
+  max-width: 860px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 7px;
+  z-index: 10;
+}
+
+.compass-badge-pill {
+  font-family: 'Inter', sans-serif;
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: #18181b;
+  background: rgba(255, 255, 255, 0.92);
+  border: 1.5px solid #18181b;
+  border-radius: 999px;
+  padding: 3px 14px;
+  margin-bottom: 2px;
+}
+
+.compass-main-title {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  font-size: clamp(2rem, 3.5vw, 3.2rem);
+  font-weight: 900;
+  letter-spacing: -0.04em;
+  color: #111111;
+  line-height: 1.1;
+  margin: 0;
+  text-shadow: 0 0 20px rgba(255, 255, 255, 0.95), 0 0 32px #ffffff;
+}
+
+.compass-main-subtitle {
+  font-family: 'Patrick Hand', cursive, sans-serif;
+  font-size: clamp(1.1rem, 2vh, 1.35rem);
+  color: #18181b;
+  font-weight: 700;
+  margin: 0;
+  background: rgba(255, 255, 255, 0.94);
+  backdrop-filter: blur(4px);
+  padding: 4px 22px;
+  border-radius: 999px;
+  border: 1px solid rgba(0, 0, 0, 0.08);
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.04);
+}
+
+.compass-pathway-caption {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  font-size: clamp(0.82rem, 1.4vh, 0.94rem);
+  color: #71717a;
+  max-width: 680px;
+  line-height: 1.45;
+  margin: 0;
+}
+
+.clarity-compass-full-svg {
+  width: 100%;
+  height: auto;
+  max-height: clamp(420px, 68vh, 620px);
+  object-fit: contain;
+  display: block;
+  user-select: none;
+}
+
+/* =========================================================================
+   CLARITY COMPASS SEQUENTIAL SCROLL REVEAL & STAGED BUILD
+   Phase 1 (Dial): Grand Compass in the middle fades & blooms into view first
+   Phase 2 (Built): Characters, pathway milestones, and summit build around it
+   ========================================================================= */
+
+/* 1. Grand Compass in Center: Initial Hidden State */
+.grand-compass-dial-group {
+  opacity: 0;
+  transform: scale(0.82);
+  transform-origin: 680px 210px;
+  transition: opacity 0.85s cubic-bezier(0.16, 1, 0.3, 1),
+    transform 0.85s cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: transform, opacity;
+}
+
+/* Phase 1 (Dial) & Phase 2 (Built): Compass in the middle illuminates */
+.compass-stage-dial .grand-compass-dial-group,
+.compass-stage-built .grand-compass-dial-group {
+  opacity: 1;
+  transform: scale(1);
+}
+
+/* 2. Surrounding Elements: Initial Hidden State */
+.compass-floor-build-wrap {
+  opacity: 0;
+  transition: opacity 0.7s ease;
+  will-change: opacity;
+}
+
+.compass-student-build-wrap {
+  opacity: 0;
+  transform: translateX(-35px);
+  transition: opacity 0.75s cubic-bezier(0.16, 1, 0.3, 1),
+    transform 0.75s cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: transform, opacity;
+}
+
+.compass-startpost-build-wrap {
+  opacity: 0;
+  transform: translateY(15px);
+  transition: opacity 0.65s cubic-bezier(0.16, 1, 0.3, 1),
+    transform 0.65s cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: transform, opacity;
+}
+
+.mapped-pathway-group {
+  opacity: 0;
+  transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: opacity;
+}
+
+.mapped-pathway-group .pathway-milestone {
+  opacity: 0;
+  transition: opacity 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: opacity;
+}
+
+.mapped-pathway-group .milestone-pop-body {
+  transform: scale(0.7);
+  transform-origin: 0 74px;
+  transition: transform 0.55s cubic-bezier(0.34, 1.56, 0.64, 1);
+  will-change: transform;
+}
+
+.dream-destination-summit {
+  opacity: 0;
+  transform: translateX(30px);
+  transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1),
+    transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: transform, opacity;
+}
+
+.flight-trajectory-group {
+  opacity: 0;
+  transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: opacity;
+}
+
+/* Phase 2 (Built): Surrounding world, student, pathway & summit build around compass */
+.compass-stage-built .compass-floor-build-wrap {
+  opacity: 1;
+  transition-delay: 0.05s;
+}
+
+.compass-stage-built .compass-student-build-wrap {
+  opacity: 1;
+  transform: translateX(0);
+  transition-delay: 0.15s;
+}
+
+.compass-stage-built .compass-startpost-build-wrap {
+  opacity: 1;
+  transform: translateY(0);
+  transition-delay: 0.22s;
+}
+
+.compass-stage-built .mapped-pathway-group {
+  opacity: 1;
+  transition-delay: 0.3s;
+}
+
+/* Staggered Milestone Pops Directly from Road Contact Anchor (0, 74px) */
+.compass-stage-built .pathway-milestone.milestone-1 {
+  opacity: 1;
+  transition-delay: 0.38s;
+}
+.compass-stage-built .pathway-milestone.milestone-1 .milestone-pop-body {
+  transform: scale(1);
+  transition-delay: 0.38s;
+}
+
+.compass-stage-built .pathway-milestone.milestone-2 {
+  opacity: 1;
+  transition-delay: 0.52s;
+}
+.compass-stage-built .pathway-milestone.milestone-2 .milestone-pop-body {
+  transform: scale(1);
+  transition-delay: 0.52s;
+}
+
+.compass-stage-built .pathway-milestone.milestone-3 {
+  opacity: 1;
+  transition-delay: 0.66s;
+}
+.compass-stage-built .pathway-milestone.milestone-3 .milestone-pop-body {
+  transform: scale(1);
+  transition-delay: 0.66s;
+}
+
+.compass-stage-built .pathway-milestone.milestone-4 {
+  opacity: 1;
+  transition-delay: 0.80s;
+}
+.compass-stage-built .pathway-milestone.milestone-4 .milestone-pop-body {
+  transform: scale(1);
+  transition-delay: 0.80s;
+}
+
+.compass-stage-built .dream-destination-summit {
+  opacity: 1;
+  transform: translateX(0);
+  transition-delay: 0.60s;
+}
+
+.compass-stage-built .flight-trajectory-group {
+  opacity: 1;
+  transition-delay: 0.75s;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .grand-compass-dial-group,
+  .compass-floor-build-wrap,
+  .compass-student-build-wrap,
+  .compass-startpost-build-wrap,
+  .mapped-pathway-group,
+  .mapped-pathway-group .pathway-milestone,
+  .mapped-pathway-group .milestone-pop-body,
+  .dream-destination-summit,
+  .flight-trajectory-group {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+}
+
+/* =========================================================================
+   CINEMATIC TRANSITION: CONFUSION VORTEX & 3-LINE KINETIC MARQUEE
+   Full-screen solid black canvas, 3-line kinetic marquee moving strictly on scroll
+   ========================================================================= */
+.confusion-vortex-section {
+  width: 100%;
+  min-height: 100vh;
+  min-height: 100dvh;
+  height: 100vh;
+  height: 100dvh;
+  position: relative;
+  background: #000000;
+  color: #ffffff;
+  padding: 0;
+  overflow: hidden;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  z-index: 15;
+}
+
+/* Ambient Inverted White Pencil Doodles */
+.vortex-ambient-doodles {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 5;
+  color: #ffffff;
+  opacity: 0.16;
+}
+
+.vortex-doodle {
+  position: absolute;
+  filter: drop-shadow(0 0 8px rgba(255, 255, 255, 0.2));
+}
+
+.vd-star-1 {
+  top: 15%;
+  left: 10%;
+  animation: vortexStarFloat1 4.5s infinite ease-in-out;
+}
+
+.vd-star-2 {
+  bottom: 18%;
+  right: 12%;
+  animation: vortexStarFloat2 5.5s infinite ease-in-out;
+}
+
+.vd-compass {
+  top: 35%;
+  right: 5%;
+  transform: rotate(20deg);
+  opacity: 0.12;
+}
+
+.vd-q {
+  bottom: 25%;
+  left: 4%;
+  transform: rotate(-15deg);
+  opacity: 0.12;
+}
+
+@keyframes vortexStarFloat1 {
+  0%, 100% { transform: translateY(0) scale(1); }
+  50% { transform: translateY(-8px) scale(1.1); }
+}
+
+@keyframes vortexStarFloat2 {
+  0%, 100% { transform: translateY(0) scale(1); }
+  50% { transform: translateY(8px) scale(1.08); }
+}
+
+/* Inner Layout: Vertically and horizontally centered on full screen */
+.vortex-inner-container {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  z-index: 10;
+}
+
+/* 3-Line Kinetic Marquee Arena: Spanning the full screen space */
+.vortex-marquee-arena {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: clamp(24px, 5vh, 52px);
+  padding: 0;
+  overflow: hidden;
+  user-select: none;
+}
+
+.vortex-marquee-row {
+  width: 100%;
+  overflow: hidden;
+  display: flex;
+  white-space: nowrap;
+}
+
+.vortex-marquee-track {
+  display: inline-flex;
+  align-items: center;
+  gap: clamp(24px, 3.2vw, 54px);
+  white-space: nowrap;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  font-size: clamp(3rem, 7.5vw, 6.2rem);
+  font-weight: 900;
+  letter-spacing: -0.04em;
+  text-transform: uppercase;
+  line-height: 1.05;
+  will-change: transform;
+  transition: transform 0.12s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Line 1: Moves Left with scroll */
+.vortex-marquee-row.row-1 .vortex-marquee-track {
+  transform: translate3d(var(--scroll-shift-left, 0px), 0, 0);
+  color: #ffffff;
+}
+
+/* Line 2: Moves Right with scroll (Hollow Outline Style) */
+.vortex-marquee-row.row-2 .vortex-marquee-track {
+  transform: translate3d(var(--scroll-shift-right, -400px), 0, 0);
+  color: #f4f4f5;
+}
+
+.vortex-marquee-row.row-2 .outline-txt {
+  color: transparent;
+  -webkit-text-stroke: 2px #ffffff;
+  letter-spacing: -0.02em;
+}
+
+/* Line 3: Moves Left with scroll */
+.vortex-marquee-row.row-3 .vortex-marquee-track {
+  transform: translate3d(var(--scroll-shift-left-alt, -180px), 0, 0);
+  color: #d4d4d8;
+}
+
+.vortex-marquee-track .dot {
+  color: #71717a;
+  font-size: 0.55em;
+  opacity: 0.75;
+}
+
+@media (max-width: 768px) {
+  .vortex-marquee-arena {
+    height: 80%;
+    height: 80dvh;
+    justify-content: space-between;
+    gap: clamp(16px, 3dvh, 36px);
+  }
+
+  .vortex-marquee-row {
+    flex: 1;
+    align-items: center;
+  }
+
+  .vortex-marquee-track {
+    font-size: clamp(4.2rem, 17dvh, 9.5rem);
+    line-height: 1;
+    gap: 28px;
+  }
+
+  .vortex-marquee-row.row-2 .outline-txt {
+    -webkit-text-stroke: 2.5px #ffffff;
+  }
+}
+
+/* =========================================================================
+   SECTION 4: THE GUIDE (Meet NPathways Counsellor & World of Possibilities)
+   Continuous narrative scroll - the answer to the compass
+   ========================================================================= */
+.section-mentor-scene {
+  min-height: 90vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: clamp(2rem, 4vh, 4rem) clamp(1rem, 3.5vw, 2.5rem) clamp(5rem, 10vh, 8rem);
+  position: relative;
+  background: #ffffff;
+}
+
+.mentor-stage-arena {
+  width: 100%;
+  height: auto;
+  max-width: 1400px;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(0.75rem, 2vh, 1.5rem);
+}
+
+.mentor-narrative-header {
+  width: 100%;
+  max-width: 840px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 8px;
+  z-index: 10;
+}
+
+.mentor-main-title {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  font-size: clamp(2.1rem, 3.8vw, 3.4rem);
+  font-weight: 900;
+  letter-spacing: -0.04em;
+  color: #111111;
+  line-height: 1.1;
+  margin: 0;
+  text-shadow: 0 0 20px rgba(255, 255, 255, 0.95), 0 0 32px #ffffff;
+}
+
+.mentor-main-subtitle {
+  font-family: 'Patrick Hand', cursive, sans-serif;
+  font-size: clamp(1.1rem, 2.1vh, 1.38rem);
+  color: #52525b;
+  max-width: 720px;
+  line-height: 1.4;
+  margin: 0;
+  background: rgba(255, 255, 255, 0.94);
+  backdrop-filter: blur(4px);
+  padding: 5px 24px;
+  border-radius: 999px;
+  border: 1px solid rgba(0, 0, 0, 0.06);
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.04);
+}
+
+.mentor-full-svg {
+  width: 100%;
+  height: auto;
+  max-height: clamp(380px, 70vh, 600px);
+  object-fit: contain;
+  display: block;
+  user-select: none;
+}
+
+/* =========================================================================
+   SECTION 5: THE JOURNEY TO NEW BEGINNINGS (READY TO FLY)
+   Student accepted, packed luggage, passport ready, airliner takeoff
+   ========================================================================= */
+.section-launch-scene {
+  min-height: 100vh;
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: clamp(2rem, 4vh, 3.5rem) clamp(1rem, 3.5vw, 2.5rem) clamp(5rem, 8vh, 7rem);
+  position: relative;
+  background: #ffffff;
+}
+
+.wig-launch-stage-arena {
+  width: 100%;
+  height: auto;
+  max-width: 1400px;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(0.75rem, 2vh, 1.5rem);
+}
+
+.launch-narrative-header {
+  width: 100%;
+  max-width: 860px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 7px;
+  z-index: 10;
+}
+
+.launch-badge-pill {
+  font-family: 'Inter', sans-serif;
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: #18181b;
+  background: rgba(255, 255, 255, 0.94);
+  border: 1.5px solid #18181b;
+  border-radius: 999px;
+  padding: 3px 14px;
+  margin-bottom: 2px;
+}
+
+.launch-main-title {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  font-size: clamp(2.1rem, 3.8vw, 3.4rem);
+  font-weight: 900;
+  letter-spacing: -0.04em;
+  color: #111111;
+  line-height: 1.1;
+  margin: 0;
+  text-shadow: 0 0 20px rgba(255, 255, 255, 0.95), 0 0 32px #ffffff;
+}
+
+.launch-main-subtitle {
+  font-family: 'Patrick Hand', cursive, sans-serif;
+  font-size: clamp(1.15rem, 2.2vh, 1.45rem);
+  color: #18181b;
+  font-weight: 700;
+  margin: 0;
+  background: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(4px);
+  padding: 4px 22px;
+  border-radius: 999px;
+  border: 1px solid rgba(0, 0, 0, 0.08);
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.04);
+}
+
+.launch-pathway-caption {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  font-size: clamp(0.85rem, 1.5vh, 0.98rem);
+  color: #71717a;
+  max-width: 680px;
+  line-height: 1.45;
+  margin: 0;
+}
+
+.launch-flight-full-svg {
+  width: 100%;
+  height: auto;
+  max-height: clamp(420px, 70vh, 660px);
+  object-fit: contain;
+  display: block;
+  user-select: none;
+}
+
+/* Interactive Doodles in Section 5 */
+.official-acceptance-letter {
+  transition: transform 0.22s cubic-bezier(0.34, 1.56, 0.64, 1), filter 0.2s ease;
+}
+
+.official-acceptance-letter:hover {
+  transform: translate(420px, 85px) rotate(-3deg) scale(1.05);
+  filter: drop-shadow(0 12px 28px rgba(0, 0, 0, 0.14));
+}
+
+.takeoff-airliner-group {
+  transition: transform 0.12s ease-out;
+}
+
+.takeoff-airliner-group:hover {
+  filter: drop-shadow(0 12px 32px rgba(0, 0, 0, 0.16));
+}
+
+/* =========================================================================
+   REALISTIC AIRLINER FLIGHT DYNAMICS & AERODYNAMIC ANIMATIONS
+   Float, wing lift flex, turbofan supersonic thrust pulse, aviation beacons
+   ========================================================================= */
+.airliner-animated-airframe {
+  animation: airliner-flight-float 4.8s ease-in-out infinite;
+  transform-origin: 0px 20px;
+}
+
+@keyframes airliner-flight-float {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) rotate(0deg);
+  }
+  25% {
+    transform: translate3d(4px, -6px, 0) rotate(1deg);
+  }
+  50% {
+    transform: translate3d(8px, -11px, 0) rotate(1.6deg);
+  }
+  75% {
+    transform: translate3d(4px, -5px, 0) rotate(0.8deg);
+  }
+}
+
+/* Wing Dynamic Aerodynamic Lift Flex */
+.airliner-wing-flex-port {
+  animation: airliner-wing-flex 3.8s ease-in-out infinite alternate;
+  transform-origin: -40px 30px;
+}
+
+@keyframes airliner-wing-flex {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(-1.6deg) translateY(-2px);
+  }
+}
+
+/* Jet Engine Supersonic Thrust Wave & Heat Shimmer */
+.jet-thrust-plume {
+  animation: jet-engine-thrust-pulse 0.75s ease-in-out infinite alternate;
+  transform-origin: -68px 62px;
+}
+
+.jet-thrust-plume-stbd {
+  animation: jet-engine-thrust-pulse 0.8s ease-in-out infinite alternate 0.2s;
+  transform-origin: 25px -48px;
+}
+
+@keyframes jet-engine-thrust-pulse {
+  0% {
+    opacity: 0.6;
+    transform: scaleX(0.88) scaleY(0.92);
+  }
+  100% {
+    opacity: 1;
+    transform: scaleX(1.24) scaleY(1.12);
+  }
+}
+
+/* Realistic Aviation Anti-Collision Beacons & Strobes */
+.aviation-beacon-red {
+  animation: aviation-beacon-blink 1.35s steps(1, end) infinite;
+}
+
+@keyframes aviation-beacon-blink {
+  0%, 100% {
+    opacity: 1;
+    filter: drop-shadow(0 0 6px rgba(239, 68, 68, 0.95));
+  }
+  15% {
+    opacity: 0.2;
+    filter: none;
+  }
+  85% {
+    opacity: 0.2;
+    filter: none;
+  }
+}
+
+.aviation-strobe-white {
+  animation: aviation-strobe-double-flash 1.6s steps(1, end) infinite;
+}
+
+@keyframes aviation-strobe-double-flash {
+  0%, 8% {
+    opacity: 1;
+    filter: drop-shadow(0 0 8px #ffffff);
+  }
+  4% {
+    opacity: 0.2;
+  }
+  12%, 100% {
+    opacity: 0.15;
+    filter: none;
+  }
+}
+
+/* Atmospheric Slipstream Speed Streaks Rushing Past Airliner */
+.airliner-slipstream-streak {
+  stroke-dasharray: 25 75;
+  animation: slipstream-rush 1.6s linear infinite;
+}
+
+.airliner-slipstream-streak.delay-1 {
+  animation-delay: -0.55s;
+}
+
+.airliner-slipstream-streak.delay-2 {
+  animation-delay: -1.1s;
+}
+
+@keyframes slipstream-rush {
+  0% {
+    stroke-dashoffset: 100;
+    opacity: 0;
+  }
+  25% {
+    opacity: 0.85;
+  }
+  75% {
+    opacity: 0.85;
+  }
+  100% {
+    stroke-dashoffset: -100;
+    opacity: 0;
+  }
+}
+
+/* =========================================================================
+   SECTION 6: IT'S YOUR TIME TO CHASE YOUR DREAM!
+   Dynamic leaping sprint, wings of ambition, celestial portal & dream star
+   ========================================================================= */
+.section-chase-scene {
+  min-height: 100vh;
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: clamp(2rem, 4vh, 3.5rem) clamp(1rem, 3.5vw, 2.5rem) clamp(8rem, 16vh, 12rem);
+  position: relative;
+  background: #ffffff;
+}
+
+.wig-chase-stage-arena {
+  width: 100%;
+  height: auto;
+  max-width: 1400px;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(0.75rem, 2vh, 1.5rem);
+}
+
+.chase-narrative-header {
+  width: 100%;
+  max-width: 860px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 7px;
+  z-index: 10;
+}
+
+.chase-badge-pill {
+  font-family: 'Inter', sans-serif;
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: #18181b;
+  background: rgba(255, 255, 255, 0.94);
+  border: 1.5px solid #18181b;
+  border-radius: 999px;
+  padding: 3px 14px;
+  margin-bottom: 2px;
+}
+
+.chase-main-title {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  font-size: clamp(2.1rem, 3.8vw, 3.4rem);
+  font-weight: 900;
+  letter-spacing: -0.04em;
+  color: #111111;
+  line-height: 1.1;
+  margin: 0;
+  text-shadow: 0 0 20px rgba(255, 255, 255, 0.95), 0 0 32px #ffffff;
+}
+
+.chase-main-subtitle {
+  font-family: 'Patrick Hand', cursive, sans-serif;
+  font-size: clamp(1.15rem, 2.2vh, 1.45rem);
+  color: #18181b;
+  font-weight: 700;
+  margin: 0;
+  background: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(4px);
+  padding: 4px 22px;
+  border-radius: 999px;
+  border: 1px solid rgba(0, 0, 0, 0.08);
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.04);
+}
+
+.chase-pathway-caption {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  font-size: clamp(0.85rem, 1.5vh, 0.98rem);
+  color: #71717a;
+  max-width: 680px;
+  line-height: 1.45;
+  margin: 0;
+}
+
+.chase-dream-full-svg {
+  width: 100%;
+  height: auto;
+  max-height: clamp(420px, 70vh, 660px);
+  object-fit: contain;
+  display: block;
+  user-select: none;
+}
+
+/* Star pulse and hover effects */
+.giant-radiant-dream-star {
+  transition: transform 0.15s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.giant-radiant-dream-star:hover {
+  transform: translate(131px, 70px) scale(1.1);
+  filter: drop-shadow(0 0 16px rgba(0, 0, 0, 0.18));
+}
+
+/* =========================================================================
+   CHAPTER 6 FINALE: DIRECT MENTORSHIP FORM (BEAUTIFULLY FRAMED & ANIMATED)
+   ========================================================================= */
+.chase-form-zone {
+  width: 100%;
+  max-width: 760px;
+  margin: clamp(2.5rem, 5vh, 4rem) auto 2.5rem;
+  padding: 0 clamp(1rem, 3vw, 1.5rem);
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  position: relative;
+  z-index: 20;
+}
+
+/* =========================================================================
+   CHAPTER 6 FINALE: CREATIVE AIRMAIL DISPATCH (NON-TRADITIONAL CTA)
+   Postcard to Your Future · Name, Mail, Phone & Optional Note
+   ========================================================================= */
+.dispatch-postcard-container {
+  position: relative;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+/* Floating Corner Accent Doodles with Hand-Drawn Living Animations */
+.chase-corner-doodle {
+  position: absolute;
+  pointer-events: none;
+  z-index: 25;
+  color: #18181b;
+  transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.chase-doodle-top-left {
+  top: -24px;
+  left: -20px;
+  animation: doodleFloatLeft 4.8s infinite ease-in-out;
+}
+
+.chase-doodle-top-right {
+  top: -22px;
+  right: -18px;
+  animation: doodleFloatRight 5.2s infinite ease-in-out;
+}
+
+.chase-doodle-bottom-left {
+  bottom: -22px;
+  left: -18px;
+  animation: doodleFloatLeft 5.6s infinite ease-in-out 0.8s;
+}
+
+.chase-doodle-bottom-right {
+  bottom: -22px;
+  right: -18px;
+  animation: doodleFloatRight 5s infinite ease-in-out 1.2s;
+}
+
+@keyframes doodleFloatLeft {
+  0%,
+  100% {
+    transform: translateY(0) rotate(-10deg);
+  }
+
+  50% {
+    transform: translateY(-6px) rotate(-16deg) scale(1.06);
+  }
+}
+
+@keyframes doodleFloatRight {
+  0%,
+  100% {
+    transform: translateY(0) rotate(12deg);
+  }
+
+  50% {
+    transform: translateY(-6px) rotate(18deg) scale(1.06);
+  }
+}
+
+.dispatch-postcard-body {
+  position: relative;
+  width: 100%;
+  box-sizing: border-box;
+  background: #ffffff;
+  border: 2.8px solid #18181b;
+  border-radius: 28px;
+  box-shadow: 8px 8px 0px #18181b;
+  padding: clamp(2rem, 4vw, 3.2rem) clamp(1.6rem, 3.8vw, 3rem);
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.25s ease;
+}
+
+.dispatch-postcard-body::before {
+  content: '';
+  position: absolute;
+  inset: 8px;
+  border: 1.5px dashed rgba(24, 24, 27, 0.2);
+  border-radius: 20px;
+  pointer-events: none;
+}
+
+.dispatch-postcard-body:hover {
+  transform: translateY(-2px);
+  box-shadow: 10px 10px 0px #18181b;
+}
+
+/* Header Bar: Airmail Pills & Hand-Drawn Postage Stamp */
+.dispatch-header-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 14px;
+  margin-bottom: 18px;
+  flex-wrap: wrap;
+}
+
+.dispatch-kicker-zone {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.dispatch-airmail-pill {
+  font-family: 'Inter', -apple-system, sans-serif;
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  background: #18181b;
+  color: #ffffff;
+  padding: 4px 14px;
+  border-radius: 999px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.dispatch-confidential-tag {
+  font-family: 'Inter', sans-serif;
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #71717a;
+  background: rgba(24, 24, 27, 0.06);
+  padding: 3px 10px;
+  border-radius: 999px;
+}
+
+/* Vintage Postage Stamp Badge */
+.dispatch-postage-stamp-badge {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  transform: rotate(2deg);
+  transition: transform 0.2s ease;
+}
+
+.dispatch-postage-stamp-badge:hover {
+  transform: rotate(0deg) scale(1.05);
+}
+
+.dispatch-stamp-frame {
+  border: 2px dashed #18181b;
+  background: #fafafa;
+  padding: 4px 10px;
+  border-radius: 4px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  color: #18181b;
+}
+
+.dispatch-stamp-text {
+  font-family: 'Inter', sans-serif;
+  font-size: 0.62rem;
+  font-weight: 900;
+  letter-spacing: 0.1em;
+}
+
+.dispatch-stamp-val {
+  font-family: 'Patrick Hand', cursive;
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: #52525b;
+}
+
+.dispatch-cancellation-postmark {
+  border: 1.5px solid rgba(24, 24, 27, 0.4);
+  border-radius: 50%;
+  width: 44px;
+  height: 44px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  font-family: 'Inter', sans-serif;
+  font-size: 0.52rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  color: rgba(24, 24, 27, 0.65);
+  line-height: 1.1;
+  text-align: center;
+}
+
+/* Editorial Postcard Headline Zone */
+.dispatch-card-headline-zone {
+  margin-bottom: 20px;
+  text-align: left;
+}
+
+.dispatch-headline {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  font-size: clamp(1.85rem, 3.4vw, 2.6rem);
+  font-weight: 900;
+  letter-spacing: -0.035em;
+  color: #111111;
+  line-height: 1.16;
+  margin: 0 0 8px;
+}
+
+.dispatch-subheadline {
+  font-family: 'Inter', -apple-system, sans-serif;
+  font-size: clamp(0.92rem, 1.4vw, 1.04rem);
+  color: #52525b;
+  line-height: 1.55;
+  margin: 0;
+}
+
+/* Creative Form Flow */
+.dispatch-creative-form {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  width: 100%;
+  text-align: left;
+}
+
+.dispatch-letter-salutation {
+  margin-bottom: 2px;
+}
+
+.salutation-text {
+  font-family: 'Patrick Hand', cursive, sans-serif;
+  font-size: 1.45rem;
+  font-weight: 700;
+  color: #18181b;
+}
+
+/* Conversational Prompt Rows (Underlined Hand-Written Aesthetic) */
+.dispatch-conversational-row {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  flex-wrap: wrap;
+  width: 100%;
+}
+
+.dispatch-field-prompt {
+  font-family: 'Patrick Hand', cursive, sans-serif;
+  font-size: clamp(1.15rem, 1.9vw, 1.35rem);
+  font-weight: 700;
+  color: #52525b;
+  white-space: nowrap;
+}
+
+.dispatch-field-prompt.optional-label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 6px;
+}
+
+.dispatch-optional-badge {
+  font-family: 'Inter', sans-serif;
+  font-size: 0.65rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  background: rgba(24, 24, 27, 0.08);
+  color: #71717a;
+  padding: 2px 8px;
+  border-radius: 999px;
+}
+
+.dispatch-input-chute {
+  flex: 1;
+  min-width: 220px;
+  position: relative;
+}
+
+.dispatch-handwritten-input {
+  width: 100%;
+  box-sizing: border-box;
+  border: none;
+  border-bottom: 2.4px solid #18181b;
+  background: transparent;
+  padding: 6px 4px;
+  font-family: 'Inter', -apple-system, sans-serif;
+  font-size: 1.05rem;
+  font-weight: 600;
+  color: #18181b;
+  outline: none;
+  border-radius: 0;
+  transition: all 0.22s ease;
+}
+
+.dispatch-handwritten-input::placeholder {
+  color: #a1a1aa;
+  font-weight: 400;
+  font-family: 'Inter', sans-serif;
+  font-size: 0.96rem;
+}
+
+.dispatch-handwritten-input:focus {
+  border-bottom: 3.2px solid #000000;
+  background: rgba(24, 24, 27, 0.03);
+}
+
+/* Conversational Block: Message Field */
+.dispatch-conversational-block {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  width: 100%;
+  margin-top: 4px;
+}
+
+.dispatch-textarea-chute {
+  position: relative;
+  width: 100%;
+}
+
+.dispatch-handwritten-textarea {
+  width: 100%;
+  box-sizing: border-box;
+  background: #fafafa;
+  border: 2px solid #18181b;
+  border-radius: 14px;
+  padding: 12px 14px;
+  font-family: 'Inter', -apple-system, sans-serif;
+  font-size: 0.94rem;
+  line-height: 1.55;
+  color: #18181b;
+  outline: none;
+  resize: vertical;
+  min-height: 80px;
+  transition: all 0.22s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.dispatch-handwritten-textarea::placeholder {
+  color: #a1a1aa;
+  font-weight: 400;
+  font-size: 0.9rem;
+  line-height: 1.5;
+}
+
+.dispatch-handwritten-textarea:hover {
+  background: #ffffff;
+}
+
+.dispatch-handwritten-textarea:focus {
+  background: #ffffff;
+  border-color: #000000;
+  box-shadow: 3px 3px 0px #18181b;
+}
+
+/* Dispatch Actions */
+.dispatch-form-actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 14px;
+  flex-wrap: wrap;
+  width: 100%;
+  margin-top: 6px;
+}
+
+.dispatch-submit-launch-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  background: #18181b;
+  color: #ffffff;
+  border: 2px solid #18181b;
+  border-radius: 999px;
+  padding: 13px 32px;
+  font-family: 'Inter', -apple-system, sans-serif;
+  font-size: clamp(0.92rem, 1.35vw, 1.02rem);
+  font-weight: 800;
+  cursor: pointer;
+  box-shadow: 4px 4px 0px #18181b;
+  transition: all 0.22s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.dispatch-submit-launch-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 6px 6px 0px #18181b;
+  background: #27272a;
+}
+
+.dispatch-submit-launch-btn:hover .dispatch-btn-plane-icon {
+  transform: translateX(4px) rotate(-6deg);
+}
+
+.dispatch-btn-plane-icon {
+  display: flex;
+  align-items: center;
+  transition: transform 0.22s ease;
+}
+
+.dispatch-submit-launch-btn:active {
+  transform: translateY(1px);
+  box-shadow: 2px 2px 0px #18181b;
+}
+
+.dispatch-replay-story-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: #ffffff;
+  color: #18181b;
+  border: 2px solid #18181b;
+  border-radius: 14px;
+  corner-shape: squircle;
+  padding: 13px 22px;
+  font-family: 'Inter', sans-serif;
+  font-size: 0.9rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.dispatch-replay-story-btn:hover {
+  background: #f4f4f5;
+  transform: translateY(-1px);
+}
+
+.dispatch-reassurance-seal {
+  font-family: 'Patrick Hand', cursive, sans-serif;
+  font-size: clamp(0.95rem, 1.4vw, 1.15rem);
+  color: #71717a;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  text-align: center;
+  margin-top: 4px;
+}
+
+.dispatch-wax-sparkle {
+  color: #18181b;
+}
+
+/* Dispatch Success Stamped Stationery */
+.dispatch-success-stationery {
+  width: 100%;
+  background: #fafafa;
+  border: 2px dashed #18181b;
+  border-radius: 20px;
+  padding: 2.8rem 1.8rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 12px;
+}
+
+.dispatch-success-wax-stamp {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 8px 18px;
+  border-radius: 999px;
+  background: #18181b;
+  color: #ffffff;
+  font-size: 0.78rem;
+  font-weight: 900;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.15);
+  animation: pulseSuccess 2s infinite;
+}
+
+.dispatch-success-wax-stamp .stamp-check {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: #ffffff;
+  color: #18181b;
+  font-size: 0.75rem;
+  font-weight: 900;
+}
+
+.dispatch-success-headline {
+  font-family: 'Inter', sans-serif;
+  font-size: clamp(1.4rem, 2.5vw, 1.85rem);
+  font-weight: 900;
+  color: #18181b;
+  margin: 4px 0 0;
+  letter-spacing: -0.02em;
+}
+
+.dispatch-success-subtext {
+  font-family: 'Inter', sans-serif;
+  font-size: clamp(0.92rem, 1.35vw, 1.04rem);
+  color: #52525b;
+  max-width: 580px;
+  line-height: 1.6;
+  margin: 0;
+}
+
+.dispatch-reset-again-btn {
+  margin-top: 10px;
+  background: #ffffff;
+  border: 2px solid #18181b;
+  border-radius: 12px;
+  corner-shape: squircle;
+  padding: 10px 22px;
+  font-family: 'Inter', sans-serif;
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: #18181b;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.dispatch-reset-again-btn:hover {
+  background: #18181b;
+  color: #ffffff;
+  transform: translateY(-1px);
+}
+
+.chase-success-panel h4 {
+  font-family: 'Inter', sans-serif;
+  font-size: 1.4rem;
+  font-weight: 800;
+  color: #18181b;
+  margin: 0;
+}
+
+.chase-success-panel p {
+  font-family: 'Inter', sans-serif;
+  font-size: 0.95rem;
+  color: #52525b;
+  max-width: 480px;
+  margin: 0;
+  line-height: 1.5;
+}
+
+.chase-reset-btn {
+  margin-top: 10px;
+  background: transparent;
+  border: 1.8px solid #18181b;
+  border-radius: 999px;
+  padding: 10px 24px;
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: #18181b;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.chase-reset-btn:hover {
+  background: #18181b;
+  color: #ffffff;
+}
+
+/* =========================================================================
+   4. ANIMATIONS (Floating Papers, Thought Clouds, Laptop Steam)
+   ========================================================================= */
+.floating-paper-sheet.paper-1 {
+  animation: paperFloat1 5.2s infinite ease-in-out;
+}
+
+.floating-paper-sheet.paper-2 {
+  animation: paperFloat2 6.5s infinite ease-in-out 0.6s;
+}
+
+.floating-paper-sheet.paper-3 {
+  animation: paperFloat3 5.8s infinite ease-in-out 1.2s;
+}
+
+@keyframes paperFloat1 {
+
+  0%,
+  100% {
+    transform: translate(60px, 200px) rotate(-18deg);
+  }
+
+  50% {
+    transform: translate(66px, 186px) rotate(-12deg);
+  }
+}
+
+@keyframes paperFloat2 {
+
+  0%,
+  100% {
+    transform: translate(100px, 360px) rotate(22deg);
+  }
+
+  50% {
+    transform: translate(92px, 376px) rotate(28deg);
+  }
+}
+
+@keyframes paperFloat3 {
+
+  0%,
+  100% {
+    transform: translate(390px, 255px) rotate(26deg);
+  }
+
+  50% {
+    transform: translate(400px, 243px) rotate(20deg);
+  }
+}
+
+.tangled-thoughts-cloud {
+  animation: thoughtCloudPulse 4.6s infinite ease-in-out;
+  transform-origin: 450px 150px;
+}
+
+@keyframes thoughtCloudPulse {
+
+  0%,
+  100% {
+    transform: translate(330px, 65px) scale(1);
+  }
+
+  50% {
+    transform: translate(330px, 60px) scale(1.03);
+  }
+}
+
+.laptop-smoke-billows {
+  animation: laptopSmokeDrift 3.6s infinite ease-in-out;
+}
+
+@keyframes laptopSmokeDrift {
+
+  0%,
+  100% {
+    transform: translateY(0);
+    opacity: 0.85;
+  }
+
+  50% {
+    transform: translateY(-7px);
+    opacity: 1;
+  }
+}
+
+/* =========================================================================
+   5. FLOATING SOUND BUTTON
+   ========================================================================= */
+.wig-floating-sound-btn {
+  position: fixed;
+  bottom: clamp(1rem, 2.5vh, 2rem);
+  right: clamp(1.2rem, 3.5vw, 3rem);
+  width: clamp(38px, 5.5vh, 46px);
+  height: clamp(38px, 5.5vh, 46px);
+  border-radius: 14px;
+  corner-shape: squircle;
+  border: 1.5px solid #18181b;
+  background: #ffffff;
+  box-shadow: 2px 2px 0px #18181b;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  z-index: 60;
+  transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.wig-floating-sound-btn:hover {
+  transform: scale(1.08);
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.12);
+  border-color: #18181b;
+}
+
+/* =========================================================================
+   6. RESPONSIVE ADAPTATIONS
+   ========================================================================= */
+@media (max-width: 860px) {
+  .wig-stage-header {
+    padding: 0.65rem 1rem;
+    flex-wrap: wrap;
+    gap: 8px;
+    background: rgba(255, 255, 255, 0.96);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border-bottom: 1.5px solid rgba(24, 24, 27, 0.12);
+    pointer-events: auto;
+  }
+
+  .wig-brand-logo-img {
+    height: clamp(42px, 6.5vh, 56px);
+    max-width: 180px;
+  }
+
+  .wig-header-center-nav {
+    display: none;
+  }
+
+  .wig-burger-btn {
+    display: inline-flex;
+  }
+
+  .wig-stage-pill-nav {
+    order: 3;
+    width: 100%;
+    justify-content: center;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+
+  .wig-stage-pill-nav::-webkit-scrollbar {
+    display: none;
+  }
+
+  .wig-pill-btn {
+    padding: 6px 12px;
+    font-size: 0.68rem;
+  }
+
+  .wig-header-right-zone {
+    min-width: auto;
+  }
+
+  .wig-header-services-btn {
+    background: #ffffff;
+    color: #18181b;
+    border: 1.5px solid #18181b;
+    border-radius: 999px;
+    padding: 8px 18px;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    font-size: clamp(0.74rem, 1.25vh, 0.84rem);
+    font-weight: 800;
+    cursor: pointer;
+    pointer-events: auto;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+    transition: all 0.22s cubic-bezier(0.16, 1, 0.3, 1);
+    white-space: nowrap;
+  }
+
+  .wig-header-services-btn:hover {
+    background: #18181b;
+    color: #ffffff;
+    transform: translateY(-1px) scale(1.02);
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.16);
+  }
+
+  .wig-header-login-btn {
+    padding: 6px 14px;
+    font-size: 0.72rem;
+  }
+
+  .wig-opening-headline {
+    gap: 14px;
+  }
+
+  .hero-scatter-layer {
+    display: none;
+  }
+
+  .hero-line-dream {
+    font-size: clamp(1.45rem, 5.8vw, 2.1rem);
+    line-height: 1.18;
+  }
+
+  .hero-line-choices {
+    font-size: clamp(1rem, 3.8vw, 1.35rem);
+    line-height: 1.35;
+    margin: 2px 0;
+  }
+
+  .hero-line-question {
+    font-size: clamp(1.22rem, 4.6vw, 1.7rem);
+    line-height: 1.28;
+  }
+
+  /* Responsive Seamless Canvas: Generous mobile breathing room */
+  .section-opening-text {
+    min-height: auto;
+    padding: 6.8rem 1.4rem 2.8rem;
+  }
+
+  .seamless-connector-trail {
+    margin: 10px auto;
+  }
+
+  .section-confused-scene {
+    min-height: auto;
+    padding: 2rem 1.25rem 3.5rem;
+  }
+
+  .section-compass-scene {
+    min-height: auto;
+    padding: 2.5rem 1.25rem 4.5rem;
+  }
+
+  .wig-confused-stage-arena {
+    flex-direction: column;
+    justify-content: center;
+    gap: 2rem;
+  }
+
+  .confused-doodles-frame {
+    display: none;
+  }
+
+  .plot-exchange {
+    margin: 20px auto 8px;
+    gap: 12px;
+  }
+
+  .confused-center-question-overlay {
+    position: relative;
+    top: auto;
+    left: auto;
+    transform: none;
+    width: 100%;
+    max-width: 440px;
+    order: 1;
+    margin: 0 auto;
+  }
+
+  .confused-doodles-frame {
+    inset: -20px -20px;
+  }
+
+  .cdoodle-left-arrow,
+  .cdoodle-right-plane {
+    display: none;
+  }
+
+  .confused-sub-dilemma {
+    white-space: normal;
+  }
+
+  .confused-student-full-svg {
+    order: 2;
+    height: auto;
+    max-height: none;
+    width: 100%;
+  }
+
+  .confused-main-question {
+    font-size: clamp(1.75rem, 6.2vw, 2.5rem);
+    line-height: 1.12;
+    margin-bottom: 8px;
+  }
+
+  .compass-main-title {
+    font-size: clamp(1.75rem, 6.2vw, 2.5rem);
+    line-height: 1.1;
+  }
+
+  .compass-main-subtitle {
+    font-size: 1rem;
+    padding: 6px 16px;
+  }
+
+  .compass-pathway-caption {
+    font-size: 0.82rem;
+    padding: 0 12px;
+  }
+
+  .clarity-compass-full-svg {
+    max-height: 60vh;
+  }
+
+  .section-mentor-scene {
+    min-height: auto;
+    padding: 1.5rem 1rem 4rem;
+  }
+
+  .mentor-main-title {
+    font-size: clamp(1.75rem, 6.2vw, 2.5rem);
+    line-height: 1.12;
+  }
+
+  .mentor-main-subtitle {
+    font-size: 1rem;
+    padding: 6px 16px;
+  }
+
+  .mentor-full-svg {
+    max-height: 60vh;
+  }
+
+  .section-launch-scene {
+    min-height: auto;
+    padding: 1.5rem 1rem 4rem;
+  }
+
+  .launch-main-title {
+    font-size: clamp(1.75rem, 6.2vw, 2.5rem);
+    line-height: 1.12;
+  }
+
+  .launch-main-subtitle {
+    font-size: 1rem;
+    padding: 6px 16px;
+  }
+
+  .launch-pathway-caption {
+    font-size: 0.82rem;
+    padding: 0 12px;
+  }
+
+  .launch-flight-full-svg {
+    max-height: 58vh;
+  }
+
+  .section-chase-scene {
+    min-height: auto;
+    padding: 1.5rem 1rem 4rem;
+  }
+
+  .chase-main-title {
+    font-size: clamp(1.75rem, 6.2vw, 2.5rem);
+    line-height: 1.12;
+  }
+
+  .chase-main-subtitle {
+    font-size: 1rem;
+    padding: 6px 16px;
+  }
+
+  .chase-pathway-caption {
+    font-size: 0.82rem;
+    padding: 0 12px;
+  }
+
+  .chase-dream-full-svg {
+    max-height: 58vh;
+  }
+
+  /* Chase Form Mobile Overrides */
+  .chase-form-zone {
+    margin: 2rem auto 1rem;
+    padding: 0 8px;
+  }
+
+  .chase-doodle-top-left {
+    top: -16px;
+    left: -8px;
+    transform: scale(0.8);
+  }
+
+  .chase-doodle-top-right {
+    top: -16px;
+    right: -8px;
+    transform: scale(0.8);
+  }
+
+  .chase-doodle-bottom-left {
+    bottom: -16px;
+    left: -8px;
+    transform: scale(0.8);
+  }
+
+  .chase-doodle-bottom-right {
+    bottom: -16px;
+    right: -8px;
+    transform: scale(0.8);
+  }
+
+  .dispatch-conversational-row {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 4px;
+  }
+
+  .dispatch-field-prompt {
+    font-size: 1rem;
+  }
+
+  .dispatch-submit-launch-btn {
+    width: 100%;
+    justify-content: center;
+    padding: 13px 20px;
+    font-size: 0.92rem;
+  }
+
+  .dispatch-replay-story-btn {
+    width: 100%;
+    justify-content: center;
+  }
+
+  .wig-floating-sound-btn {
+    bottom: 20px;
+    right: 18px;
+    width: 44px;
+    height: 44px;
+  }
+}
+
+@media (max-height: 640px) {
+  .wig-opening-headline {
+    font-size: 1.7rem;
+  }
+
+  .confused-main-question,
+  .compass-main-title,
+  .mentor-main-title,
+  .launch-main-title,
+  .chase-main-title {
+    font-size: 1.85rem;
+  }
+}
+
+/* =========================================================================
+   VISIBLE HAND-DRAWN DOODLE ACTION BUTTON TO SERVICES PAGE
+   Prominent, clean, and in harmony with the black & white minimalist aesthetic
+   ========================================================================= */
+
+.doodle-services-action-zone {
+  margin-top: 24px;
+  display: flex;
+  justify-content: center;
+  width: 100%;
+}
+
+.doodle-explore-services-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  background: #ffffff;
+  color: #18181b;
+  border: 2px solid #18181b;
+  border-radius: 14px;
+  corner-shape: squircle;
+  padding: 14px 28px;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  font-size: clamp(0.92rem, 1.45vh, 1.05rem);
+  font-weight: 800;
+  cursor: pointer;
+  box-shadow: 4px 4px 0px #18181b;
+  transition: transform 0.22s cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 0.22s cubic-bezier(0.16, 1, 0.3, 1),
+    background 0.2s ease,
+    color 0.2s ease;
+  position: relative;
+  text-decoration: none;
+}
+
+.doodle-explore-services-btn:hover {
+  transform: translateY(-3px);
+  box-shadow: 6px 7px 0px #18181b;
+  background: #18181b;
+  color: #ffffff;
+}
+
+.doodle-btn-icon-left {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.25s ease;
+}
+
+.doodle-explore-services-btn:hover .doodle-btn-icon-left {
+  transform: rotate(45deg);
+}
+
+.doodle-btn-text {
+  letter-spacing: -0.01em;
+}
+
+.doodle-btn-arrow-right {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.22s ease;
+}
+
+.doodle-explore-services-btn:hover .doodle-btn-arrow-right {
+  transform: translateX(4px);
+}
+
+@media (max-width: 640px) {
+  .doodle-explore-services-btn {
+    width: 100%;
+    padding: 12px 20px;
+    font-size: 0.88rem;
+  }
+}
+
+
+/* =========================================================================
+   SCROLL-TRIGGERED TWO-PERSON PLOT DISCUSSION (Box-Free, Organic Flow)
+   ========================================================================= */
+.plot-exchange {
+  margin: 18px auto 4px;
+  max-width: min(92vw, 680px);
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  position: relative;
+  z-index: 12;
+  pointer-events: none;
+}
+
+.plot-turn {
+  max-width: 78%;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  opacity: 0;
+  transition: opacity 0.65s cubic-bezier(0.16, 1, 0.3, 1),
+    transform 0.65s cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: transform, opacity;
+}
+
+.plot-turn.turn-student {
+  align-self: flex-start;
+  text-align: left;
+  padding-left: 14px;
+  border-left: 2px solid #18181b;
+  transform: translate3d(-18px, 8px, 0);
+}
+
+.plot-turn.turn-mentor {
+  align-self: flex-end;
+  text-align: right;
+  padding-right: 14px;
+  border-right: 2px solid #18181b;
+  transform: translate3d(18px, 8px, 0);
+  transition-delay: 0.22s;
+}
+
+.plot-exchange.is-visible .plot-turn {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+}
+
+.plot-voice-name {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  font-size: 0.66rem;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #71717a;
+}
+
+.turn-mentor .plot-voice-name {
+  color: #18181b;
+}
+
+.plot-voice-line {
+  margin: 0;
+  font-family: 'Patrick Hand', 'Caveat', 'Inter', cursive, sans-serif;
+  font-size: clamp(1.02rem, 1.85vh, 1.24rem);
+  font-weight: 600;
+  line-height: 1.32;
+  color: #18181b;
+}
+
+.turn-student .plot-voice-line {
+  color: #3f3f46;
+}
+
+/* Delicate dashed thread linking the Student's thought to NPathways' reply */
+.plot-thread {
+  align-self: center;
+  width: 36%;
+  height: 1px;
+  border-top: 1.5px dashed rgba(24, 24, 27, 0.25);
+  margin: 2px 0;
+  transform: scaleX(0);
+  transition: transform 0.55s cubic-bezier(0.16, 1, 0.3, 1) 0.14s;
+}
+
+.plot-exchange.is-visible .plot-thread {
+  transform: scaleX(1);
+}
+
+@media (max-width: 640px) {
+  .plot-turn {
+    max-width: 90%;
+  }
+}
+
+.story-closing-message-band {
+  margin: clamp(28px, 5vh, 48px) auto 8px;
+  max-width: min(92vw, 640px);
+  text-align: center;
+  padding: 20px 16px 8px;
+  border-top: 1.5px dashed rgba(24, 24, 27, 0.2);
+}
+
+.story-closing-heading {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  font-size: clamp(1.25rem, 2.4vw, 1.75rem);
+  font-weight: 800;
+  letter-spacing: -0.025em;
+  color: #111111;
+  margin: 0 0 8px;
+}
+
+.story-closing-copy {
+  font-size: clamp(0.92rem, 1.5vh, 1.05rem);
+  font-weight: 500;
+  color: #3f3f46;
+  line-height: 1.55;
+  margin: 0 0 12px;
+}
+
+.story-closing-signature {
+  font-size: 0.78rem;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #18181b;
+  margin: 0;
+}
+

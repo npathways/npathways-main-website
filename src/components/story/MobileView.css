@@ -1,0 +1,822 @@
+/* =========================================================================
+   NPATHWAYS MOBILE STORY VIEW (VERTICAL GRAPHIC NOVEL EXPERIENCE)
+   Responsive, touch-first, 60fps animations, editorial hand-drawn aesthetic
+   ========================================================================= */
+
+.mobile-story-view {
+  width: 100%;
+  min-height: 100vh;
+  background-color: #ffffff;
+  color: #18181b;
+  position: relative;
+  overflow-x: hidden;
+  box-sizing: border-box;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  user-select: none;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* =========================================================================
+   1. STICKY MOBILE TOP BAR
+   ========================================================================= */
+
+.mobile-top-bar {
+  position: sticky;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 58px;
+  background: rgba(255, 255, 255, 0.94);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1.5px solid #18181b;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 16px;
+  box-sizing: border-box;
+  z-index: 100;
+}
+
+.mobile-brand-box {
+  display: flex;
+  align-items: center;
+  cursor: pointer;
+}
+
+.mobile-brand-logo {
+  height: 42px;
+  width: auto;
+  object-fit: contain;
+}
+
+.mobile-chapter-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: #f4f4f5;
+  border: 1.5px solid #18181b;
+  border-radius: 999px;
+  padding: 4px 12px;
+  font-size: 0.72rem;
+  font-weight: 800;
+  box-shadow: 2px 2px 0px #18181b;
+}
+
+.m-pill-num {
+  color: #18181b;
+}
+
+.m-pill-divider {
+  color: #a1a1aa;
+}
+
+.m-pill-total {
+  color: #71717a;
+}
+
+.m-pill-title {
+  color: #18181b;
+  margin-left: 2px;
+  max-width: 110px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.mobile-talk-btn {
+  background: #18181b;
+  color: #ffffff;
+  border: 1.5px solid #18181b;
+  border-radius: 999px;
+  padding: 5px 14px;
+  font-size: 0.75rem;
+  font-weight: 800;
+  cursor: pointer;
+  letter-spacing: 0.04em;
+  transition: transform 0.2s ease;
+}
+
+.mobile-talk-btn:active {
+  transform: scale(0.96);
+}
+
+/* =========================================================================
+   CHAPTER SECTIONS & TYPOGRAPHY
+   ========================================================================= */
+
+.mobile-chapter-sec {
+  width: 100%;
+  min-height: calc(100vh - 58px);
+  box-sizing: border-box;
+  padding: 2.5rem 1.25rem 3.5rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  position: relative;
+  text-align: center;
+}
+
+.mobile-content-box {
+  width: 100%;
+  max-width: 480px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  position: relative;
+  z-index: 10;
+}
+
+.mobile-kicker-tag {
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #18181b;
+  background: #f4f4f5;
+  border: 1.5px solid #18181b;
+  border-radius: 999px;
+  padding: 4px 14px;
+  margin-bottom: 14px;
+  box-shadow: 2px 2px 0px #18181b;
+}
+
+.mobile-kicker-tag.kicker-dark {
+  background: #27272a;
+  color: #ffffff;
+  border-color: #52525b;
+  box-shadow: 2px 2px 0px #ffffff;
+}
+
+.mobile-huge-headline {
+  font-size: clamp(2rem, 7.8vw, 2.65rem);
+  font-weight: 900;
+  letter-spacing: -0.035em;
+  line-height: 1.15;
+  color: #111111;
+  margin: 0 0 14px;
+}
+
+.mobile-lead-text {
+  font-size: clamp(0.96rem, 3.8vw, 1.05rem);
+  line-height: 1.55;
+  color: #52525b;
+  margin: 0 0 20px;
+}
+
+/* Floating Doodle Accents */
+.m-doodle-scatter {
+  position: absolute;
+  pointer-events: auto;
+  cursor: pointer;
+  z-index: 5;
+  transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.m-doodle-scatter:active {
+  transform: scale(1.18) rotate(8deg);
+}
+
+.m-doodle-top-left {
+  top: 14px;
+  left: 10px;
+  animation: mFloat 4.5s infinite ease-in-out;
+}
+
+.m-doodle-top-right {
+  top: 18px;
+  right: 12px;
+  animation: mFloat 5s infinite ease-in-out 0.8s;
+}
+
+.m-doodle-bottom-right {
+  bottom: 24px;
+  right: 16px;
+  animation: mFloat 5.2s infinite ease-in-out 1.5s;
+}
+
+@keyframes mFloat {
+  0%, 100% {
+    transform: translateY(0) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-8px) rotate(6deg);
+  }
+}
+
+/* Scroll Cue */
+.m-scroll-cue-box {
+  margin-top: 24px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  cursor: pointer;
+  padding: 8px 16px;
+  border-radius: 999px;
+  transition: transform 0.2s ease;
+}
+
+.m-scroll-cue-box:active {
+  transform: scale(0.95);
+}
+
+.m-cue-text {
+  font-size: 0.75rem;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #71717a;
+}
+
+.m-cue-arrow {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  border: 1.5px solid #18181b;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.85rem;
+  font-weight: 900;
+  color: #18181b;
+  animation: mBounce 2s infinite ease-in-out;
+}
+
+@keyframes mBounce {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(5px); }
+}
+
+/* =========================================================================
+   CHAPTER 2: THE DILEMMA (DARK MODE)
+   ========================================================================= */
+
+.sec-question-dark {
+  background: #0b0b0e;
+  color: #f4f4f5;
+  border-top: 2px solid #18181b;
+  border-bottom: 2px solid #18181b;
+}
+
+.text-white {
+  color: #ffffff !important;
+}
+
+.text-zinc-300 {
+  color: #d4d4d8 !important;
+}
+
+.mobile-dilemma-cards-stack {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin: 12px 0 24px;
+}
+
+.m-dilemma-card {
+  background: #18181b;
+  border: 1.5px solid #3f3f46;
+  border-radius: 14px;
+  padding: 14px 16px;
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  text-align: left;
+  box-shadow: 3px 3px 0px #000000;
+  cursor: pointer;
+  transition: transform 0.2s ease, border-color 0.2s ease;
+}
+
+.m-dilemma-card:active {
+  transform: scale(0.98);
+  border-color: #ffffff;
+}
+
+.m-card-bullet {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: #ffffff;
+  color: #18181b;
+  font-size: 0.72rem;
+  font-weight: 900;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.m-dilemma-card p {
+  font-size: 0.88rem;
+  line-height: 1.45;
+  color: #e4e4e7;
+  margin: 0;
+}
+
+.mobile-transition-bridge {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  margin-top: 10px;
+}
+
+.m-bridge-text {
+  font-family: 'Patrick Hand', cursive, sans-serif;
+  font-size: 1.05rem;
+  color: #a1a1aa;
+}
+
+.m-bridge-arrow {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  border: 1.5px solid #ffffff;
+  color: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 900;
+  cursor: pointer;
+  animation: mBounce 2s infinite ease-in-out;
+}
+
+/* =========================================================================
+   CHAPTER 3: THE GUIDE (PORTRAIT SVG STAGE)
+   ========================================================================= */
+
+.mobile-guide-visual-stage,
+.mobile-launch-visual-stage,
+.mobile-ascent-visual-stage {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  margin-top: 10px;
+}
+
+.mobile-portrait-svg {
+  width: 100%;
+  max-width: 380px;
+  height: auto;
+  display: block;
+}
+
+/* =========================================================================
+   CHAPTER 4: CLARITY COMPASS (INTERACTIVE DIAL & MILESTONES)
+   ========================================================================= */
+
+.mobile-compass-dial-card {
+  width: 100%;
+  background: #fafafa;
+  border: 2px solid #18181b;
+  border-radius: 20px;
+  padding: 24px 16px 18px;
+  box-shadow: 5px 5px 0px #18181b;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  margin: 12px 0 24px;
+  cursor: pointer;
+  transition: transform 0.2s ease;
+}
+
+.mobile-compass-dial-card:active {
+  transform: scale(0.98);
+}
+
+.m-compass-outer-ring {
+  width: 180px;
+  height: 180px;
+  border: 3px solid #18181b;
+  border-radius: 50%;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #ffffff;
+}
+
+.m-compass-outer-ring::before {
+  content: '';
+  position: absolute;
+  inset: 6px;
+  border: 1.5px dashed rgba(24, 24, 27, 0.4);
+  border-radius: 50%;
+}
+
+.m-compass-needle {
+  position: absolute;
+  width: 16px;
+  height: 120px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  transition: transform 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
+  pointer-events: none;
+}
+
+.needle-north {
+  width: 0;
+  height: 0;
+  border-left: 8px solid transparent;
+  border-right: 8px solid transparent;
+  border-bottom: 50px solid #18181b;
+  color: #ffffff;
+  font-size: 9px;
+  font-weight: 900;
+  text-align: center;
+  line-height: 70px;
+}
+
+.needle-south {
+  width: 0;
+  height: 0;
+  border-left: 8px solid transparent;
+  border-right: 8px solid transparent;
+  border-top: 50px solid #71717a;
+  color: #ffffff;
+  font-size: 9px;
+  font-weight: 900;
+  text-align: center;
+  line-height: 20px;
+}
+
+.m-compass-axis-label {
+  position: absolute;
+  font-size: 0.6rem;
+  font-weight: 900;
+  letter-spacing: 0.08em;
+  color: #18181b;
+  white-space: nowrap;
+}
+
+.axis-n { top: -20px; }
+.axis-s { bottom: -20px; }
+.axis-e { right: -65px; }
+.axis-w { left: -65px; }
+
+.m-compass-hint {
+  font-family: 'Patrick Hand', cursive, sans-serif;
+  font-size: 0.88rem;
+  color: #71717a;
+}
+
+/* Vertical Milestone Pathway */
+.mobile-milestone-vertical-track {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.m-track-step {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  background: #ffffff;
+  border: 1.5px solid #18181b;
+  border-radius: 14px;
+  padding: 14px 16px;
+  box-shadow: 3px 3px 0px #18181b;
+  text-align: left;
+}
+
+.m-step-badge {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: #18181b;
+  color: #ffffff;
+  font-size: 0.78rem;
+  font-weight: 900;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.m-step-body h4 {
+  font-size: 0.95rem;
+  font-weight: 900;
+  color: #18181b;
+  margin: 0 0 4px;
+}
+
+.m-step-body p {
+  font-size: 0.82rem;
+  color: #52525b;
+  line-height: 1.45;
+  margin: 0;
+}
+
+/* =========================================================================
+   CHAPTER 6: MOBILE AIRMAIL DISPATCH POSTCARD
+   ========================================================================= */
+
+.mobile-dispatch-card-frame {
+  width: 100%;
+  background: #ffffff;
+  border: 2.5px solid #18181b;
+  border-radius: 22px;
+  padding: 22px 16px;
+  box-shadow: 6px 6px 0px #18181b;
+  margin-top: 24px;
+  box-sizing: border-box;
+  text-align: left;
+}
+
+.m-dispatch-header-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 14px;
+}
+
+.m-airmail-pill {
+  font-size: 0.65rem;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  background: #18181b;
+  color: #ffffff;
+  padding: 4px 12px;
+  border-radius: 999px;
+}
+
+.m-postage-stamp-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  border: 1.5px dashed #18181b;
+  background: #fafafa;
+  padding: 3px 8px;
+  border-radius: 4px;
+  font-size: 0.62rem;
+  font-weight: 900;
+}
+
+.m-dispatch-headline-zone {
+  margin-bottom: 18px;
+}
+
+.m-dispatch-title {
+  font-size: 1.4rem;
+  font-weight: 900;
+  letter-spacing: -0.02em;
+  color: #111111;
+  margin: 0 0 6px;
+}
+
+.m-dispatch-subtext {
+  font-size: 0.85rem;
+  color: #52525b;
+  line-height: 1.5;
+  margin: 0;
+}
+
+.m-letter-salutation {
+  font-family: 'Patrick Hand', cursive, sans-serif;
+  font-size: 1.3rem;
+  font-weight: 700;
+  color: #18181b;
+  margin-bottom: 12px;
+}
+
+.m-dispatch-form {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  width: 100%;
+}
+
+.m-field-group {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  width: 100%;
+}
+
+.m-prompt-label {
+  font-family: 'Patrick Hand', cursive, sans-serif;
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: #52525b;
+}
+
+.m-msg-label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.m-optional-tag {
+  font-family: 'Inter', sans-serif;
+  font-size: 0.6rem;
+  font-weight: 800;
+  background: rgba(24, 24, 27, 0.08);
+  color: #71717a;
+  padding: 2px 6px;
+  border-radius: 999px;
+}
+
+.m-line-input {
+  width: 100%;
+  box-sizing: border-box;
+  border: none;
+  border-bottom: 2px solid #18181b;
+  background: transparent;
+  padding: 6px 2px;
+  font-size: 0.98rem;
+  font-weight: 600;
+  color: #18181b;
+  outline: none;
+  border-radius: 0;
+}
+
+.m-line-input:focus {
+  border-bottom-color: #000000;
+  background: rgba(24, 24, 27, 0.03);
+}
+
+.m-notebook-textarea {
+  width: 100%;
+  box-sizing: border-box;
+  background: #fafafa;
+  border: 1.5px solid #18181b;
+  border-radius: 12px;
+  padding: 10px 12px;
+  font-family: inherit;
+  font-size: 0.88rem;
+  line-height: 1.5;
+  color: #18181b;
+  outline: none;
+  resize: vertical;
+  min-height: 70px;
+}
+
+.m-notebook-textarea:focus {
+  background: #ffffff;
+  border-color: #000000;
+  box-shadow: 2px 2px 0px #18181b;
+}
+
+.m-dispatch-submit-btn {
+  width: 100%;
+  background: #18181b;
+  color: #ffffff;
+  border: 2px solid #18181b;
+  border-radius: 999px;
+  padding: 13px 20px;
+  font-size: 0.92rem;
+  font-weight: 800;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 6px;
+  box-shadow: 3px 3px 0px #18181b;
+  transition: transform 0.2s ease;
+}
+
+.m-dispatch-submit-btn:active {
+  transform: translateY(1px);
+}
+
+.m-reassurance-text {
+  font-family: 'Patrick Hand', cursive, sans-serif;
+  font-size: 0.85rem;
+  color: #71717a;
+  text-align: center;
+  margin: 6px 0 0;
+}
+
+/* Success Panel */
+.m-dispatch-success-panel {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 12px;
+  padding: 24px 12px;
+}
+
+.m-wax-stamp {
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  background: #18181b;
+  color: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.4rem;
+  font-weight: 900;
+}
+
+.m-success-title {
+  font-size: 1.25rem;
+  font-weight: 900;
+  color: #18181b;
+  margin: 0;
+}
+
+.m-success-desc {
+  font-size: 0.88rem;
+  color: #52525b;
+  line-height: 1.55;
+  margin: 0;
+}
+
+.m-reset-note-btn {
+  background: #ffffff;
+  color: #18181b;
+  border: 1.5px solid #18181b;
+  border-radius: 999px;
+  padding: 8px 18px;
+  font-size: 0.82rem;
+  font-weight: 700;
+  cursor: pointer;
+  margin-top: 6px;
+}
+
+.m-services-shortcut-zone {
+  margin-top: 18px;
+  padding-top: 16px;
+  border-top: 1px dashed #d4d4d8;
+  display: flex;
+  justify-content: center;
+}
+
+.m-explore-services-btn {
+  width: 100%;
+  background: #ffffff;
+  color: #18181b;
+  border: 1.5px solid #18181b;
+  border-radius: 999px;
+  padding: 10px 18px;
+  font-size: 0.84rem;
+  font-weight: 800;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.m-explore-services-btn:active {
+  background: #f4f4f5;
+  transform: translateY(1px);
+}
+
+/* =========================================================================
+   FLOATING SOUND TOGGLE (MOBILE BOTTOM RIGHT)
+   ========================================================================= */
+
+.mobile-floating-sound-btn {
+  position: fixed;
+  bottom: 20px;
+  right: 18px;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: #ffffff;
+  border: 2px solid #18181b;
+  box-shadow: 3px 3px 0px #18181b;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.15rem;
+  cursor: pointer;
+  z-index: 99;
+  transition: transform 0.2s ease;
+}
+
+.mobile-floating-sound-btn:active {
+  transform: scale(0.92);
+}
+
+
+/* Hardware-accelerated Globe & Compass Star spin (zero React re-renders) */
+.mobile-globe-ring-spin {
+  transform-origin: 0 0;
+  animation: mobileSpinCW 10s linear infinite;
+  will-change: transform;
+}
+
+.mobile-globe-star-spin {
+  transform-origin: 0 0;
+  animation: mobileSpinCCW 6.67s linear infinite;
+  will-change: transform;
+}
+
+@keyframes mobileSpinCW {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+@keyframes mobileSpinCCW {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(-360deg); }
+}

@@ -1,0 +1,152 @@
+/* =========================================================================
+   FIGMA-STYLE PERSONALIZED CHARACTER CURSOR (Context-Aware & 60/120 FPS)
+   ========================================================================= */
+html.has-figma-cursor,
+html.has-figma-cursor *,
+html.has-figma-cursor *::before,
+html.has-figma-cursor *::after,
+body.has-figma-cursor,
+body.has-figma-cursor * {
+  cursor: none !important;
+}
+
+.figma-custom-cursor {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 99999;
+  pointer-events: none;
+  opacity: 0;
+  transform: translate3d(-100px, -100px, 0);
+  transition: opacity 0.15s ease;
+  will-change: transform, opacity;
+}
+
+.figma-custom-cursor.is-active {
+  opacity: 1;
+}
+
+.figma-cursor-svg {
+  display: none;
+  transform-origin: 4px 2.5px;
+  transition: transform 0.14s cubic-bezier(0.16, 1, 0.3, 1);
+  filter: drop-shadow(0 2px 5px rgba(0, 0, 0, 0.22));
+}
+
+.cursor-shape-fill {
+  fill: #18181b;
+  stroke: #ffffff;
+}
+
+.cursor-ibeam-stroke {
+  stroke: #18181b;
+}
+
+.figma-custom-cursor.is-on-dark .cursor-shape-fill {
+  fill: #ffffff;
+  stroke: #18181b;
+}
+
+.figma-custom-cursor.is-on-dark .cursor-ibeam-stroke {
+  stroke: #ffffff;
+}
+
+/* Mode Switching */
+.figma-custom-cursor[data-mode="default"] .mode-arrow,
+.figma-custom-cursor[data-mode="story"] .mode-arrow {
+  display: block;
+}
+
+.figma-custom-cursor[data-mode="button"] .mode-hand {
+  display: block;
+  transform-origin: 10px 3px;
+}
+
+.figma-custom-cursor[data-mode="text"] .mode-text {
+  display: block;
+  transform: translate(-10px, -12px);
+}
+
+.figma-custom-cursor[data-mode="story"] .mode-arrow {
+  transform: rotate(-6deg) scale(1.06);
+}
+
+.figma-custom-cursor.is-pressed .figma-cursor-svg {
+  transform: scale(0.86);
+}
+
+/* Character + Personalized Name Pill */
+.figma-cursor-badge {
+  position: absolute;
+  top: 17px;
+  left: 16px;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 2px 9px 2px 3px;
+  border-radius: 10px;
+  corner-shape: squircle;
+  background: #18181b;
+  color: #ffffff;
+  border: 1.5px solid #ffffff;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  font-size: 10.5px;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+  line-height: 1.3;
+  white-space: nowrap;
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.22);
+  transition: transform 0.16s cubic-bezier(0.16, 1, 0.3, 1),
+    background-color 0.16s ease,
+    color 0.16s ease,
+    top 0.14s ease,
+    bottom 0.14s ease,
+    left 0.14s ease,
+    right 0.14s ease;
+}
+
+/* Corner / Edge Auto-Flip */
+.figma-custom-cursor.flip-x .figma-cursor-badge {
+  left: auto;
+  right: 8px;
+}
+
+.figma-custom-cursor.flip-y .figma-cursor-badge {
+  top: auto;
+  bottom: 8px;
+}
+
+.figma-badge-char {
+  flex-shrink: 0;
+  display: block;
+  transition: transform 0.2s ease;
+}
+
+.figma-badge-action {
+  font-weight: 600;
+  opacity: 0.86;
+  font-size: 10px;
+  display: none;
+}
+
+.figma-custom-cursor.has-action .figma-badge-action {
+  display: inline;
+}
+
+.figma-custom-cursor[data-mode="button"] .figma-badge-char {
+  transform: rotate(-8deg) scale(1.1);
+}
+
+.figma-custom-cursor[data-mode="story"] .figma-badge-char {
+  transform: rotate(6deg) scale(1.08);
+}
+
+.figma-custom-cursor.is-on-dark .figma-cursor-badge {
+  background: #ffffff;
+  color: #18181b;
+  border-color: #18181b;
+}
+
+.figma-custom-cursor.is-pressed .figma-cursor-badge {
+  transform: scale(0.94);
+}

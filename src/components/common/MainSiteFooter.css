@@ -1,0 +1,267 @@
+/* =========================================================================
+   NPATHWAYS GLOBAL COMMON SITE FOOTER
+   Crisp paper-and-ink editorial design matching the storybook aesthetic
+   ========================================================================= */
+
+.site-global-footer {
+  position: relative;
+  width: 100%;
+  background: #fafafa;
+  color: #18181b;
+  border-top: 2px solid #18181b;
+  box-sizing: border-box;
+  overflow: hidden;
+  z-index: 70;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+}
+
+.footer-top-accent-line {
+  display: none;
+}
+
+.footer-inner-container {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: clamp(2.2rem, 4.5vw, 3.6rem) clamp(1.2rem, 3.5vw, 3rem) 1.75rem;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  gap: clamp(1.6rem, 3vw, 2.5rem);
+}
+
+/* =========================================================================
+   MAIN 3-COLUMN FOOTER GRID
+   ========================================================================= */
+
+.footer-columns-grid {
+  display: grid;
+  grid-template-columns: 1.1fr 1fr 1.3fr;
+  gap: clamp(2rem, 3.5vw, 3.5rem);
+  padding-bottom: 2rem;
+  border-bottom: 1.5px dashed rgba(24, 24, 27, 0.18);
+}
+
+.footer-col {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+/* Brand Column */
+.footer-brand-header {
+  display: inline-block;
+  cursor: pointer;
+  width: fit-content;
+  transition: transform 0.2s ease;
+}
+
+.footer-brand-header:hover {
+  transform: scale(1.03);
+}
+
+.footer-brand-logo {
+  height: clamp(50px, 7vh, 66px);
+  width: auto;
+  object-fit: contain;
+  display: block;
+}
+
+.footer-brand-tagline {
+  font-family: 'Patrick Hand', 'Inter', sans-serif;
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: #3f3f46;
+  letter-spacing: 0.01em;
+  margin: 0;
+}
+
+/* Column Titles */
+.footer-col-title {
+  font-size: 0.78rem;
+  font-weight: 900;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #18181b;
+  margin: 0 0 6px;
+  position: relative;
+  padding-bottom: 8px;
+}
+
+.footer-col-title::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 24px;
+  height: 2px;
+  background: #18181b;
+  border-radius: 999px;
+}
+
+/* Navigation List */
+.footer-nav-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.footer-nav-link {
+  color: #3f3f46;
+  text-decoration: none;
+  font-size: 0.9rem;
+  font-weight: 600;
+  transition: color 0.2s ease, transform 0.2s ease;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  width: fit-content;
+}
+
+.footer-nav-link:hover {
+  color: #111111;
+  transform: translateX(3px);
+}
+
+.footer-whatsapp-link {
+  color: #15803d;
+  font-weight: 700;
+}
+
+.footer-whatsapp-link:hover {
+  color: #166534;
+}
+
+/* HQ & Desk Contact Block */
+.footer-contact-block {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.footer-contact-item {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.footer-item-label {
+  font-size: 0.68rem;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #71717a;
+}
+
+.footer-item-val {
+  font-size: 0.88rem;
+  color: #27272a;
+  line-height: 1.5;
+  margin: 0;
+}
+
+.footer-plain-link {
+  color: #18181b;
+  font-weight: 600;
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+.footer-plain-link:hover {
+  color: #000000;
+  text-decoration: underline;
+}
+
+/* =========================================================================
+   FOOTER BOTTOM STRIP
+   ========================================================================= */
+
+.footer-bottom-strip {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+  flex-wrap: wrap;
+  font-size: 0.82rem;
+  color: #52525b;
+}
+
+.footer-bottom-legal {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.footer-bottom-legal strong {
+  color: #18181b;
+}
+
+.footer-scroll-top-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: #ffffff;
+  color: #18181b;
+  border: 1.5px solid #18181b;
+  border-radius: 12px;
+  corner-shape: squircle;
+  padding: 6px 14px;
+  font-family: inherit;
+  font-size: 0.78rem;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  cursor: pointer;
+  box-shadow: 2px 2px 0px #18181b;
+  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.footer-scroll-top-btn:hover {
+  background: #18181b;
+  color: #ffffff;
+  transform: translateY(-2px);
+  box-shadow: 3px 3px 0px #18181b;
+}
+
+.footer-scroll-top-btn:hover svg {
+  transform: translateY(-2px);
+}
+
+.footer-scroll-top-btn svg {
+  transition: transform 0.2s ease;
+}
+
+/* =========================================================================
+   RESPONSIVE OVERRIDES
+   ========================================================================= */
+
+@media (max-width: 1024px) {
+  .footer-columns-grid {
+    grid-template-columns: 1fr 1fr;
+    gap: 2.2rem;
+  }
+
+  .footer-col-brand {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 640px) {
+  .footer-columns-grid {
+    grid-template-columns: 1fr;
+    gap: 1.8rem;
+  }
+
+  .footer-bottom-strip {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+  }
+
+  .footer-scroll-top-btn {
+    align-self: flex-start;
+  }
+}

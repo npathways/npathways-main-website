@@ -1,0 +1,518 @@
+/* =========================================================================
+   InteractiveStage.css - Full-Screen Theatrical Stage (WhoIsGuilty style)
+   Takes over the full viewport: no nested cards, edge-to-edge living artwork.
+   ========================================================================= */
+
+.stage-fullscreen-arena {
+  width: 100vw;
+  height: calc(100vh - 65px);
+  height: calc(100dvh - 65px);
+  max-height: calc(100dvh - 65px);
+  display: flex;
+  flex-direction: column;
+  background: radial-gradient(circle at 50% 35%, #ffffff 0%, #f8f8f5 80%, #f1f1eb 100%);
+  position: relative;
+  overflow: hidden;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.stage-fullscreen-arena::-webkit-scrollbar {
+  display: none;
+  width: 0px;
+  height: 0px;
+}
+
+/* =========================================================================
+   1. TOP HUD BAR: Stage ID, Progress Scrubber, Keyboard Hints
+   ========================================================================= */
+.stage-fullscreen-hud-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.65rem 2.5rem;
+  background: rgba(255, 255, 255, 0.85);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid rgba(0, 0, 0, 0.06);
+  z-index: 30;
+  gap: 1.5rem;
+}
+
+.hud-stage-identity {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.hud-stage-pill {
+  font-family: 'Inter', sans-serif;
+  font-size: 0.72rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  background: #18181b;
+  color: #ffffff;
+  padding: 3px 9px;
+  border-radius: 20px;
+  white-space: nowrap;
+}
+
+.hud-stage-title {
+  font-size: 1.1rem;
+  font-weight: 800;
+  color: #18181b;
+  margin: 0;
+  white-space: nowrap;
+}
+
+.hud-stage-tag {
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: var(--color-brand-gold-dark, #b88219);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  white-space: nowrap;
+}
+
+/* Timeline Scrubber Dots */
+.hud-timeline-scrubber {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  background: #f1f1ee;
+  padding: 4px 8px;
+  border-radius: 30px;
+  border: 1px solid rgba(0, 0, 0, 0.06);
+}
+
+.hud-step-dot {
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  border: none;
+  background: transparent;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  font-size: 0.72rem;
+  font-weight: 800;
+  color: #71717a;
+  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.hud-step-dot:hover {
+  background: rgba(0, 0, 0, 0.08);
+  color: #18181b;
+  transform: scale(1.12);
+}
+
+.hud-step-dot.completed {
+  color: #18181b;
+  background: rgba(224, 165, 43, 0.22);
+}
+
+.hud-step-dot.active {
+  background: #e0a52b;
+  color: #18181b;
+  font-weight: 900;
+  transform: scale(1.18);
+  box-shadow: 0 2px 8px rgba(224, 165, 43, 0.45);
+}
+
+.hud-quick-actions {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.hud-key-hint {
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: #a1a1aa;
+  letter-spacing: 0.02em;
+}
+
+.hud-guide-link {
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: #18181b;
+  background: none;
+  border: none;
+  cursor: pointer;
+  transition: color 0.2s ease;
+}
+
+.hud-guide-link:hover {
+  color: #e0a52b;
+}
+
+/* =========================================================================
+   2. MAIN CENTER PROSCENIUM: EDGE-TO-EDGE ARTWORK ARENA
+   ========================================================================= */
+.stage-fullscreen-center {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+  padding: 0.5rem 1rem;
+}
+
+/* Edge Floating Navigation Arrows */
+.stage-edge-arrow {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  border: 1px solid rgba(0, 0, 0, 0.08);
+  background: rgba(255, 255, 255, 0.9);
+  color: #18181b;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+  box-shadow: 
+    0 4px 12px rgba(0, 0, 0, 0.06),
+    0 12px 24px -6px rgba(0, 0, 0, 0.08);
+  z-index: 25;
+  backdrop-filter: blur(8px);
+}
+
+.stage-edge-arrow.arrow-left {
+  left: 2rem;
+}
+
+.stage-edge-arrow.arrow-right {
+  right: 2rem;
+}
+
+.stage-edge-arrow:hover:not(:disabled) {
+  background: #e0a52b;
+  color: #000;
+  border-color: #e0a52b;
+  transform: translateY(-50%) scale(1.1);
+  box-shadow: 0 8px 24px rgba(224, 165, 43, 0.4);
+}
+
+.stage-edge-arrow.disabled {
+  opacity: 0.2;
+  cursor: not-allowed;
+  pointer-events: none;
+}
+
+/* Canvas Host & Living Art Viewport */
+.stage-full-canvas-host {
+  width: 100%;
+  height: 100%;
+  max-width: min(94vw, 1020px);
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.stage-art-viewport {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Strip out card borders & shadows so artwork lives freely on canvas */
+.stage-art-viewport .sketch-scene-card {
+  background: transparent !important;
+  box-shadow: none !important;
+  border: none !important;
+  border-radius: 0 !important;
+  padding: 0 !important;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.stage-art-viewport .sketch-scene-card:hover {
+  transform: none !important;
+  box-shadow: none !important;
+}
+
+.stage-art-viewport .sketch-scene-svg {
+  width: 100%;
+  height: auto;
+  max-height: calc(100vh - 280px);
+  filter: url(#pencil-rough);
+  transition: transform 0.35s ease;
+}
+
+/* =========================================================================
+   3. BOTTOM COMMAND DOCK: Dialogue, Dilemmas & Advance Controller
+   ========================================================================= */
+.stage-fullscreen-dock {
+  display: grid;
+  grid-template-columns: 1.1fr 1.6fr 0.55fr;
+  gap: 1.5rem;
+  align-items: center;
+  padding: 1rem 2.5rem;
+  background: rgba(255, 255, 255, 0.94);
+  backdrop-filter: blur(14px);
+  border-top: 1px solid rgba(0, 0, 0, 0.08);
+  box-shadow: 0 -8px 24px rgba(0, 0, 0, 0.03);
+  z-index: 30;
+}
+
+/* Left: Dialogue Quote & Subtitle */
+.dock-dialogue-zone {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.dock-speech-bubble {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  background: #fafaf9;
+  border: 1.5px solid #18181b;
+  border-radius: 12px;
+  padding: 8px 14px;
+}
+
+.bubble-quote-glyph {
+  font-size: 1.8rem;
+  line-height: 0.8;
+  font-family: Georgia, serif;
+  color: #e0a52b;
+  font-weight: 900;
+}
+
+.dock-dialogue-quote {
+  font-family: 'Patrick Hand', 'Caveat', cursive, sans-serif;
+  font-size: 1.15rem;
+  font-weight: 600;
+  color: #18181b;
+  line-height: 1.35;
+  margin: 0;
+}
+
+.dock-stage-subtitle {
+  font-size: 0.8rem;
+  color: #71717a;
+  margin: 0 0 0 4px;
+}
+
+/* Center: Interactive Dilemma Pills & Feedback */
+.dock-interactive-zone {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.dock-choice-wrapper {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.choice-kicker {
+  font-size: 0.75rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: #52525b;
+}
+
+.dock-pills-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.dock-pill-btn {
+  background: #ffffff;
+  border: 1px solid rgba(0, 0, 0, 0.12);
+  padding: 6px 14px;
+  border-radius: 20px;
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: #27272a;
+  cursor: pointer;
+  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+  white-space: nowrap;
+}
+
+.dock-pill-btn:hover {
+  border-color: #18181b;
+  background: #f4f4f5;
+  transform: translateY(-1px);
+}
+
+.dock-pill-btn.selected {
+  background: #18181b;
+  color: #ffffff;
+  border-color: #18181b;
+}
+
+.dock-action-trigger {
+  padding: 9px 18px;
+  background: #18181b;
+  color: #ffffff;
+  border: none;
+  border-radius: 20px;
+  font-size: 0.88rem;
+  font-weight: 800;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  width: fit-content;
+}
+
+.dock-action-trigger:hover {
+  background: #e0a52b;
+  color: #000;
+  transform: translateY(-1px);
+}
+
+.btn-gold-burst {
+  background: #e0a52b;
+  color: #18181b;
+}
+
+.dock-feedback-banner {
+  padding: 6px 12px;
+  background: #ffffff;
+  border-left: 3px solid #e0a52b;
+  border-radius: 6px;
+  font-size: 0.8rem;
+  color: #27272a;
+  line-height: 1.4;
+  margin-top: 4px;
+  animation: fadeIn 0.25s ease;
+}
+
+.dock-tags-inline {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: #18181b;
+  flex-wrap: wrap;
+}
+
+.dock-mini-caption {
+  font-size: 0.72rem;
+  color: #71717a;
+}
+
+/* Right: Advance Controller */
+.dock-nav-zone {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 4px;
+}
+
+.dock-btn-next {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: #18181b;
+  color: #ffffff;
+  border: none;
+  border-radius: 30px;
+  padding: 10px 22px;
+  font-size: 0.92rem;
+  font-weight: 800;
+  cursor: pointer;
+  transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+  white-space: nowrap;
+}
+
+.dock-btn-next:hover {
+  background: #e0a52b;
+  color: #000;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 14px rgba(224, 165, 43, 0.4);
+}
+
+.dock-arrow-icon {
+  font-size: 1.1rem;
+  transition: transform 0.2s ease;
+}
+
+.dock-btn-next:hover .dock-arrow-icon {
+  transform: translateX(3px);
+}
+
+.dock-step-counter {
+  font-size: 0.72rem;
+  color: #a1a1aa;
+  font-weight: 600;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(4px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* =========================================================================
+   RESPONSIVE LAYOUT FOR TABLETS & MOBILES
+   ========================================================================= */
+@media (max-width: 1024px) {
+  .stage-fullscreen-dock {
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+    padding: 1rem 1.5rem;
+  }
+  .dock-nav-zone {
+    grid-column: span 2;
+    align-items: center;
+  }
+  .stage-fullscreen-hud-top {
+    padding: 0.5rem 1rem;
+  }
+  .hud-key-hint {
+    display: none;
+  }
+}
+
+@media (max-width: 768px) {
+  .stage-fullscreen-arena {
+    height: auto;
+    min-height: 100vh;
+  }
+  .stage-fullscreen-hud-top {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+  }
+  .hud-timeline-scrubber {
+    overflow-x: auto;
+    width: 100%;
+  }
+  .stage-fullscreen-dock {
+    grid-template-columns: 1fr;
+    padding: 1rem;
+  }
+  .stage-edge-arrow {
+    width: 40px;
+    height: 40px;
+  }
+  .stage-edge-arrow.arrow-left {
+    left: 0.5rem;
+  }
+  .stage-edge-arrow.arrow-right {
+    right: 0.5rem;
+  }
+  .stage-art-viewport .sketch-scene-svg {
+    max-height: 45vh;
+  }
+}
