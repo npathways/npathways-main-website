@@ -399,7 +399,7 @@ const LandingCoverHero = ({ onExplore }) => {
         {/* HEADLINE & PREMISE */}
         <div className="landing-copy-block">
           <h1 className="landing-main-headline">
-            Beyond Boundaries. <br className="headline-break" />Into Purpose.
+            Beyond Borders. <br className="headline-break" />Into Purpose.
           </h1>
 
           <p className="landing-subtitle">

@@ -279,7 +279,7 @@ const NPathwaysStageStory = ({ onBackToCover, onLogin, onOpenDiscoveryModal }) =
         <div
           className="wig-brand-zone"
           onClick={onBackToCover || (() => scrollToSection('section-beginning', 'beginning'))}
-          title="NPathways Global — Beyond Boundaries. Into Purpose."
+          title="NPathways Global — Beyond Borders. Into Purpose."
         >
           <img src={npathwaysLogo} alt="NPathways Global" className="wig-brand-logo-img" />
         </div>
@@ -3776,7 +3776,7 @@ const NPathwaysStageStory = ({ onBackToCover, onLogin, onOpenDiscoveryModal }) =
                 Every ambition deserves clarity, and every journey deserves a steady guide.
               </p>
               <p className="story-closing-signature">
-                NPathways — Beyond Boundaries. Into Purpose.
+                NPathways — Beyond Borders. Into Purpose.
               </p>
             </div>
 

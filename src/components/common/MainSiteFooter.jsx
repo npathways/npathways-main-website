@@ -38,7 +38,7 @@ const MainSiteFooter = () => {
               <img src={npathwaysLogo} alt="NPathways Global" className="footer-brand-logo" />
             </div>
             <p className="footer-brand-tagline">
-              Beyond Boundaries. Into Purpose.
+              Beyond Borders. Into Purpose.
             </p>
           </div>
 

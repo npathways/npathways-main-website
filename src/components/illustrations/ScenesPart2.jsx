@@ -481,7 +481,7 @@ export const Scene9BeyondAdmission = () => {
    - Pinned/taped postcard card with tape strips on corners
    - NPathways leaf logo
    - "NPathways Global"
-   - "Beyond Boundaries. Into Purpose."
+   - "Beyond Borders. Into Purpose."
    - Hand-sketched CTA card: "Start Your Journey →" with radiating burst rays
    - Interactive click handler supported via onStartJourney prop
    ========================================================================= */
@@ -522,7 +522,7 @@ export const Scene10YourTurn = ({ onStartJourney }) => {
 
           {/* Subtitle / Tagline */}
           <text x="220" y="125" textAnchor="middle" className="tagline-primary font-serif">
-            Beyond Boundaries.
+            Beyond Borders.
           </text>
           <text x="220" y="150" textAnchor="middle" className="tagline-secondary font-serif">
             Into Purpose.

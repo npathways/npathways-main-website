@@ -121,7 +121,7 @@ const WhoWeArePage = () => {
             <span>NPATHWAYS GLOBAL · WHO WE ARE</span>
           </div>
           <h1 className="who-main-headline">
-            Beyond Boundaries. Into Purpose.
+            Beyond Borders. Into Purpose.
           </h1>
           <p className="who-hero-subtext">
             Education isn't about passing exams or collecting credentials. It's about discovering who you are becoming, aligning your authentic strengths, and stepping into the global arena with clarity and unwavering confidence.
@@ -224,7 +224,7 @@ const WhoWeArePage = () => {
               <div className="philo-how-box">
                 <div className="philo-how-label">HOW WE USE IT</div>
                 <p>
-                  This is why the journey is ten steps and not one decision. A roadmap isn't a document you hand over and walk away from; it's something we keep recalibrating as the student, the syllabus, the exam landscape, or the goal itself shifts. Step 10 exists because of this principle: mentorship ends when the plan stops needing adjustment, which is never.
+                  This is why the journey has four stages and is never a single decision: aptitude and passion, best-fit universities, profile and essays, admission and visa. A roadmap needs review as the student, the syllabus, the exam landscape or the goal changes. We review it with you and adjust the next step.
                 </p>
               </div>
             </div>
@@ -302,7 +302,7 @@ const WhoWeArePage = () => {
             {/* Signature Block */}
             <div className="letter-signature-block">
               <div className="motto-lines">
-                <span className="motto-1">Beyond boundaries.</span>
+                <span className="motto-1">Beyond borders.</span>
                 <span className="motto-2">Into purpose.</span>
               </div>
               <div className="signature-area">
@@ -331,7 +331,7 @@ const WhoWeArePage = () => {
             </div>
             <h4>Corporate Governance &amp; Entity</h4>
             <p>
-              <strong>nPathways Global</strong> is a registered brand of <strong>Skillinum Falcon LLP</strong>, Coimbatore, Tamil Nadu. Operating with 17 years of institutional learning and development heritage, we maintain full regulatory compliance, transparent fee milestones, and dedicated student advocacy.
+              <strong>nPathways Global</strong> is a brand of <strong>Skillinum Falcon LLP</strong>, Coimbatore, Tamil Nadu. Our founder, Deepak Rajaa, brings about 17 years of experience in learning and development. We work with transparent fee milestones and dedicated support for every student. The 17 years are my own experience; the LLP was formed in 2024. I have removed &ldquo;full regulatory compliance&rdquo; because it is a broad claim that we would need to prove.
             </p>
             <div className="entity-details">
               <span><strong>Headquarters:</strong> 13C, Railway Feeder Road, Periyanaickenpalayam, Coimbatore North, Tamil Nadu 641020</span>

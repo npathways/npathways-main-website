@@ -60,10 +60,12 @@
 }
 
 .footer-brand-logo {
-  height: clamp(50px, 7vh, 66px);
+  height: 84px;
   width: auto;
   object-fit: contain;
   display: block;
+  transform: scale(1.33);
+  transform-origin: left center;
 }
 
 .footer-brand-tagline {
