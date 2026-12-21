@@ -135,7 +135,7 @@ export const STORY_PANELS = [
     tag: "Your Turn",
     title: "10. Your Turn",
     subtitle: "Begin your own story today.",
-    dialogue: "NPathways Global — Beyond Boundaries. Into Purpose.",
+    dialogue: "NPathways Global — Beyond Borders. Into Purpose.",
     description: "Your story is waiting to be written. Whether you're in school choosing streams, in college eyeing global masters, or simply seeking clarity, take the first step with mentors who walk the road with you.",
     // Row 3, Col 4
     crop: { x: 76.6, y: 67.5, w: 22.8, h: 31.2 },

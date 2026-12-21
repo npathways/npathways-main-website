@@ -133,7 +133,7 @@ const ContactPage = () => {
                     <div className="dispatch-stamp-frame">
                       <DoodlePaperPlane size={18} />
                       <span className="dispatch-stamp-text">TRUE NORTH</span>
-                      <span className="dispatch-stamp-val">2026</span>
+                      <span className="dispatch-stamp-val">2027</span>
                     </div>
                     <div className="dispatch-cancellation-postmark">
                       <span className="postmark-ring">NPATHWAYS</span>

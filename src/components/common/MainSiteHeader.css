@@ -34,10 +34,12 @@
 }
 
 .site-brand-logo-img {
-  height: clamp(40px, 5.5vh, 52px);
+  height: 68px;
   width: auto;
   object-fit: contain;
   display: block;
+  transform: scale(1.42);
+  transform-origin: left center;
 }
 
 .site-header-nav-pill {
@@ -110,6 +112,12 @@
 }
 
 @media (max-width: 860px) {
+  .site-brand-logo-img {
+    height: 54px;
+    transform: scale(1.35);
+    transform-origin: left center;
+  }
+
   .site-header-nav-pill {
     display: none;
   }

@@ -118,10 +118,10 @@ const WhoWeArePage = () => {
 
           <div className="who-kicker-badge">
             <DoodleCompassRose size={18} />
-            <span>NPATHWAYS GLOBAL · WHO WE ARE</span>
+            <span>nPathways Global · A Brand of Skillinum Falcon LLP</span>
           </div>
           <h1 className="who-main-headline">
-            Beyond Boundaries. Into Purpose.
+            Beyond Borders. Into Purpose.
           </h1>
           <p className="who-hero-subtext">
             Education isn't about passing exams or collecting credentials. It's about discovering who you are becoming, aligning your authentic strengths, and stepping into the global arena with clarity and unwavering confidence.
@@ -224,7 +224,7 @@ const WhoWeArePage = () => {
               <div className="philo-how-box">
                 <div className="philo-how-label">HOW WE USE IT</div>
                 <p>
-                  This is why the journey is ten steps and not one decision. A roadmap isn't a document you hand over and walk away from; it's something we keep recalibrating as the student, the syllabus, the exam landscape, or the goal itself shifts. Step 10 exists because of this principle: mentorship ends when the plan stops needing adjustment, which is never.
+                  This is why the journey has four stages and is never a single decision: aptitude and passion, best-fit universities, profile and essays, admission and visa. A roadmap needs review as the student, the syllabus, the exam landscape or the goal changes. We review it with you and adjust the next step.
                 </p>
               </div>
             </div>
@@ -270,13 +270,13 @@ const WhoWeArePage = () => {
                 For years, education systems have taught people how to pass examinations, but very few have taught them how to understand themselves, build resilience, communicate with confidence, or navigate a rapidly changing world with clarity and purpose.
               </p>
               <p className="highlight-callout">
-                That realization became the foundation of NPathways Global.
+                That realization became the foundation of nPathways Global.
               </p>
               <p>
                 This journey did not begin with the ambition to build another study abroad company. It began with a simple but powerful belief that every individual deserves access to quality guidance, meaningful opportunities, and the confidence to pursue a life larger than their circumstances.
               </p>
               <p>
-                NPathways Global was built for students standing at crossroads. For parents searching for clarity. For young people with ambition but no roadmap. For dreamers who needed structure. And for capable individuals who simply needed someone to help them see what they were truly capable of becoming.
+                nPathways Global was built for students standing at crossroads. For parents searching for clarity. For young people with ambition but no roadmap. For dreamers who needed structure. And for capable individuals who simply needed someone to help them see what they were truly capable of becoming.
               </p>
               <p>
                 The mission has always been larger than admissions or visas. It is about building global citizens. It is about helping individuals discover their strengths, develop real-world skills, strengthen emotional resilience, and prepare themselves not just for universities, but for life itself.
@@ -291,7 +291,7 @@ const WhoWeArePage = () => {
                 The world is changing rapidly. Careers are evolving. Technology is reshaping industries. And young people today require more than information; they require direction, adaptability, confidence, and purpose.
               </p>
               <p>
-                That is the future NPathways Global hopes to contribute toward. Not by creating dependency, but by creating capable individuals who can stand on their own, think critically, adapt globally, and lead meaningfully.
+                That is the future nPathways Global hopes to contribute toward. Not by creating dependency, but by creating capable individuals who can stand on their own, think critically, adapt globally, and lead meaningfully.
               </p>
               <p className="closing-gratitude">
                 To every student, parent, educator, and supporter who believes in growth, possibility, and human potential, thank you for becoming part of this journey.
@@ -302,12 +302,12 @@ const WhoWeArePage = () => {
             {/* Signature Block */}
             <div className="letter-signature-block">
               <div className="motto-lines">
-                <span className="motto-1">Beyond boundaries.</span>
+                <span className="motto-1">Beyond borders.</span>
                 <span className="motto-2">Into purpose.</span>
               </div>
               <div className="signature-area">
                 <div className="handwritten-sign">Deepak Rajaa</div>
-                <div className="signer-role">Founder &amp; CEO, NPathways Global</div>
+                <div className="signer-role">Founder &amp; CEO, nPathways Global · Skillinum Falcon LLP</div>
               </div>
             </div>
           </div>
@@ -331,7 +331,7 @@ const WhoWeArePage = () => {
             </div>
             <h4>Corporate Governance &amp; Entity</h4>
             <p>
-              <strong>nPathways Global</strong> is a registered brand of <strong>Skillinum Falcon LLP</strong>, Coimbatore, Tamil Nadu. Operating with 17 years of institutional learning and development heritage, we maintain full regulatory compliance, transparent fee milestones, and dedicated student advocacy.
+              <strong>nPathways Global</strong> is a brand of <strong>Skillinum Falcon LLP</strong>, Coimbatore, Tamil Nadu. Our founder, Deepak Rajaa, brings about 17 years of experience in learning and development. We work with transparent fee milestones and dedicated support for every student. The 17 years are my own experience; the LLP was formed in 2024. I have removed &ldquo;full regulatory compliance&rdquo; because it is a broad claim that we would need to prove.
             </p>
             <div className="entity-details">
               <span><strong>Headquarters:</strong> 13C, Railway Feeder Road, Periyanaickenpalayam, Coimbatore North, Tamil Nadu 641020</span>

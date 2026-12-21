@@ -279,9 +279,9 @@ const NPathwaysStageStory = ({ onBackToCover, onLogin, onOpenDiscoveryModal }) =
         <div
           className="wig-brand-zone"
           onClick={onBackToCover || (() => scrollToSection('section-beginning', 'beginning'))}
-          title="NPathways Global — Beyond Boundaries. Into Purpose."
+          title="nPathways Global — Beyond Borders. Into Purpose."
         >
-          <img src={npathwaysLogo} alt="NPathways Global" className="wig-brand-logo-img" />
+          <img src={npathwaysLogo} alt="nPathways Global" className="wig-brand-logo-img" />
         </div>
 
         {/* Center Main Nav Links: The Story, Who We Are, Services, Contact */}
@@ -347,7 +347,7 @@ const NPathwaysStageStory = ({ onBackToCover, onLogin, onOpenDiscoveryModal }) =
       {isMobileMenuOpen && (
         <div className="mobile-fullscreen-menu" role="dialog" aria-label="Mobile Navigation Menu">
           <div className="mobile-menu-top">
-            <img src={npathwaysLogo} alt="NPathways Global" className="wig-brand-logo-img" />
+            <img src={npathwaysLogo} alt="nPathways Global" className="wig-brand-logo-img" />
             <button
               type="button"
               className="mobile-menu-close-btn"
@@ -998,41 +998,41 @@ const NPathwaysStageStory = ({ onBackToCover, onLogin, onOpenDiscoveryModal }) =
               {/* Line 1: Moves Left */}
               <div className="vortex-marquee-row row-1">
                 <div className="vortex-marquee-track">
-                  <span>CONFUSION</span>
+                  <span>CAREER DISCOVERY</span>
                   <span className="dot">✦</span>
-                  <span>STUDY ABROAD</span>
+                  <span>CLARITY COMPASS</span>
                   <span className="dot">✦</span>
-                  <span>VISA</span>
+                  <span>VISA SERVICES</span>
                   <span className="dot">✦</span>
-                  <span>BEST UNIVERSITY</span>
+                  <span>SOP &amp; LOR</span>
                   <span className="dot">✦</span>
-                  <span>SCHOLARSHIP</span>
+                  <span>SCHOLARSHIPS</span>
                   <span className="dot">✦</span>
-                  <span>FUNDING</span>
+                  <span>TEST PREP</span>
                   <span className="dot">✦</span>
-                  <span>CONFUSION</span>
+                  <span>CAREER DISCOVERY</span>
                   <span className="dot">✦</span>
-                  <span>STUDY ABROAD</span>
+                  <span>CLARITY COMPASS</span>
                   <span className="dot">✦</span>
-                  <span>VISA</span>
+                  <span>VISA SERVICES</span>
                   <span className="dot">✦</span>
-                  <span>BEST UNIVERSITY</span>
+                  <span>SOP &amp; LOR</span>
                   <span className="dot">✦</span>
-                  <span>SCHOLARSHIP</span>
+                  <span>SCHOLARSHIPS</span>
                   <span className="dot">✦</span>
-                  <span>FUNDING</span>
+                  <span>TEST PREP</span>
                   <span className="dot">✦</span>
-                  <span>CONFUSION</span>
+                  <span>CAREER DISCOVERY</span>
                   <span className="dot">✦</span>
-                  <span>STUDY ABROAD</span>
+                  <span>CLARITY COMPASS</span>
                   <span className="dot">✦</span>
-                  <span>VISA</span>
+                  <span>VISA SERVICES</span>
                   <span className="dot">✦</span>
-                  <span>BEST UNIVERSITY</span>
+                  <span>SOP &amp; LOR</span>
                   <span className="dot">✦</span>
-                  <span>SCHOLARSHIP</span>
+                  <span>SCHOLARSHIPS</span>
                   <span className="dot">✦</span>
-                  <span>FUNDING</span>
+                  <span>TEST PREP</span>
                   <span className="dot">✦</span>
                 </div>
               </div>
@@ -1040,41 +1040,41 @@ const NPathwaysStageStory = ({ onBackToCover, onLogin, onOpenDiscoveryModal }) =
               {/* Line 2: Moves Right (Outlined / High Contrast Accent) */}
               <div className="vortex-marquee-row row-2">
                 <div className="vortex-marquee-track">
-                  <span className="outline-txt">BEST UNIVERSITY</span>
+                  <span className="outline-txt">IVY LEAGUE</span>
                   <span className="dot">✦</span>
-                  <span>FUNDING</span>
+                  <span>GERMANY &amp; ITALY</span>
                   <span className="dot">✦</span>
-                  <span className="outline-txt">SCHOLARSHIP</span>
+                  <span className="outline-txt">IELTS · GRE · SAT</span>
                   <span className="dot">✦</span>
-                  <span>CONFUSION</span>
+                  <span>EDUCATION LOANS</span>
                   <span className="dot">✦</span>
-                  <span className="outline-txt">VISA</span>
+                  <span className="outline-txt">GERMAN &amp; FRENCH</span>
                   <span className="dot">✦</span>
-                  <span>STUDY ABROAD</span>
+                  <span>MBBS ABROAD</span>
                   <span className="dot">✦</span>
-                  <span className="outline-txt">BEST UNIVERSITY</span>
+                  <span className="outline-txt">IVY LEAGUE</span>
                   <span className="dot">✦</span>
-                  <span>FUNDING</span>
+                  <span>GERMANY &amp; ITALY</span>
                   <span className="dot">✦</span>
-                  <span className="outline-txt">SCHOLARSHIP</span>
+                  <span className="outline-txt">IELTS · GRE · SAT</span>
                   <span className="dot">✦</span>
-                  <span>CONFUSION</span>
+                  <span>EDUCATION LOANS</span>
                   <span className="dot">✦</span>
-                  <span className="outline-txt">VISA</span>
+                  <span className="outline-txt">GERMAN &amp; FRENCH</span>
                   <span className="dot">✦</span>
-                  <span>STUDY ABROAD</span>
+                  <span>MBBS ABROAD</span>
                   <span className="dot">✦</span>
-                  <span className="outline-txt">BEST UNIVERSITY</span>
+                  <span className="outline-txt">IVY LEAGUE</span>
                   <span className="dot">✦</span>
-                  <span>FUNDING</span>
+                  <span>GERMANY &amp; ITALY</span>
                   <span className="dot">✦</span>
-                  <span className="outline-txt">SCHOLARSHIP</span>
+                  <span className="outline-txt">IELTS · GRE · SAT</span>
                   <span className="dot">✦</span>
-                  <span>CONFUSION</span>
+                  <span>EDUCATION LOANS</span>
                   <span className="dot">✦</span>
-                  <span className="outline-txt">VISA</span>
+                  <span className="outline-txt">GERMAN &amp; FRENCH</span>
                   <span className="dot">✦</span>
-                  <span>STUDY ABROAD</span>
+                  <span>MBBS ABROAD</span>
                   <span className="dot">✦</span>
                 </div>
               </div>
@@ -1082,41 +1082,41 @@ const NPathwaysStageStory = ({ onBackToCover, onLogin, onOpenDiscoveryModal }) =
               {/* Line 3: Moves Left */}
               <div className="vortex-marquee-row row-3">
                 <div className="vortex-marquee-track">
-                  <span>SCHOLARSHIP</span>
+                  <span>CAREER MAPPING</span>
                   <span className="dot">✦</span>
-                  <span>VISA</span>
+                  <span>HOUSING &amp; TICKETING</span>
                   <span className="dot">✦</span>
-                  <span>STUDY ABROAD</span>
+                  <span>JAPAN PACKAGES</span>
                   <span className="dot">✦</span>
-                  <span>CONFUSION</span>
-                  <span className="dot">✦</span>
-                  <span>FUNDING</span>
-                  <span className="dot">✦</span>
-                  <span>BEST UNIVERSITY</span>
-                  <span className="dot">✦</span>
-                  <span>SCHOLARSHIP</span>
-                  <span className="dot">✦</span>
-                  <span>VISA</span>
+                  <span>REFUSAL SUPPORT</span>
                   <span className="dot">✦</span>
                   <span>STUDY ABROAD</span>
                   <span className="dot">✦</span>
-                  <span>CONFUSION</span>
+                  <span>CLARITY COMPASS</span>
                   <span className="dot">✦</span>
-                  <span>FUNDING</span>
+                  <span>CAREER MAPPING</span>
                   <span className="dot">✦</span>
-                  <span>BEST UNIVERSITY</span>
+                  <span>HOUSING &amp; TICKETING</span>
                   <span className="dot">✦</span>
-                  <span>SCHOLARSHIP</span>
+                  <span>JAPAN PACKAGES</span>
                   <span className="dot">✦</span>
-                  <span>VISA</span>
+                  <span>REFUSAL SUPPORT</span>
                   <span className="dot">✦</span>
                   <span>STUDY ABROAD</span>
                   <span className="dot">✦</span>
-                  <span>CONFUSION</span>
+                  <span>CLARITY COMPASS</span>
                   <span className="dot">✦</span>
-                  <span>FUNDING</span>
+                  <span>CAREER MAPPING</span>
                   <span className="dot">✦</span>
-                  <span>BEST UNIVERSITY</span>
+                  <span>HOUSING &amp; TICKETING</span>
+                  <span className="dot">✦</span>
+                  <span>JAPAN PACKAGES</span>
+                  <span className="dot">✦</span>
+                  <span>REFUSAL SUPPORT</span>
+                  <span className="dot">✦</span>
+                  <span>STUDY ABROAD</span>
+                  <span className="dot">✦</span>
+                  <span>CLARITY COMPASS</span>
                   <span className="dot">✦</span>
                 </div>
               </div>
@@ -3581,7 +3581,7 @@ const NPathwaysStageStory = ({ onBackToCover, onLogin, onOpenDiscoveryModal }) =
                       <div className="dispatch-stamp-frame">
                         <DoodlePaperPlane size={18} />
                         <span className="dispatch-stamp-text">TRUE NORTH</span>
-                        <span className="dispatch-stamp-val">2026</span>
+                        <span className="dispatch-stamp-val">2027</span>
                       </div>
                       <div className="dispatch-cancellation-postmark">
                         <span className="postmark-ring">NPATHWAYS</span>
@@ -3776,7 +3776,7 @@ const NPathwaysStageStory = ({ onBackToCover, onLogin, onOpenDiscoveryModal }) =
                 Every ambition deserves clarity, and every journey deserves a steady guide.
               </p>
               <p className="story-closing-signature">
-                NPathways — Beyond Boundaries. Into Purpose.
+                nPathways Global — A Brand of Skillinum Falcon LLP · Beyond Borders. Into Purpose.
               </p>
             </div>
 

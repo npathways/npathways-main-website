@@ -716,6 +716,16 @@
   color: #111111;
 }
 
+.landing-parent-brand {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  font-size: clamp(0.68rem, 1.15vh, 0.78rem);
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  color: #52525b;
+  text-align: center;
+  margin-top: -2px;
+}
+
 /* =========================================================================
    SPECIALIZED ADAPTATIONS FOR SHORT / MOBILE SCREENS
    ========================================================================= */

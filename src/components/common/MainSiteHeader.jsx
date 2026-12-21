@@ -19,7 +19,7 @@ const MainSiteHeader = ({ onOpenDiscoveryModal }) => {
             navigate('/');
           }}
         >
-          <img src={npathwaysLogo} alt="NPathways Global" className="site-brand-logo-img" />
+          <img src={npathwaysLogo} alt="nPathways Global" className="site-brand-logo-img" />
         </div>
 
         {/* Main Nav Links (Desktop) */}
@@ -80,7 +80,7 @@ const MainSiteHeader = ({ onOpenDiscoveryModal }) => {
       {isMobileMenuOpen && (
         <div className="mobile-fullscreen-menu" role="dialog" aria-label="Mobile Navigation Menu">
           <div className="mobile-menu-top">
-            <img src={npathwaysLogo} alt="NPathways Global" className="site-brand-logo-img" />
+            <img src={npathwaysLogo} alt="nPathways Global" className="site-brand-logo-img" />
             <button
               type="button"
               className="mobile-menu-close-btn"

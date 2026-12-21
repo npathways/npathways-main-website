@@ -51,11 +51,13 @@
 }
 
 .wig-brand-logo-img {
-  height: clamp(62px, 9.5vh, 100px);
+  height: 84px;
   width: auto;
-  max-width: clamp(240px, 30vw, 380px);
+  max-width: clamp(280px, 36vw, 440px);
   object-fit: contain;
   display: block;
+  transform: scale(1.33);
+  transform-origin: left center;
 }
 
 /* Center Main Navigation: The Story, Services, Who We Are, Contact */
