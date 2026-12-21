@@ -35,10 +35,13 @@ const MainSiteFooter = () => {
               tabIndex={0}
               aria-label="Return to NPathways Home"
             >
-              <img src={npathwaysLogo} alt="NPathways Global" className="footer-brand-logo" />
+              <img src={npathwaysLogo} alt="nPathways Global" className="footer-brand-logo" />
             </div>
             <p className="footer-brand-tagline">
               Beyond Borders. Into Purpose.
+            </p>
+            <p className="footer-parent-brand">
+              <strong>Skillinum Falcon LLP</strong>
             </p>
           </div>
 
@@ -84,6 +87,12 @@ const MainSiteFooter = () => {
             <h4 className="footer-col-title">Headquarters &amp; Desk</h4>
             <div className="footer-contact-block">
               <div className="footer-contact-item">
+                <span className="footer-item-label">Parent Entity</span>
+                <p className="footer-item-val">
+                  <strong>Skillinum Falcon LLP</strong>
+                </p>
+              </div>
+              <div className="footer-contact-item">
                 <span className="footer-item-label">Location</span>
                 <p className="footer-item-val">
                   13C, Railway Feeder Road, Periyanaickenpalayam,<br />
@@ -109,7 +118,7 @@ const MainSiteFooter = () => {
         {/* Footer Bottom Strip: All Rights Reserved */}
         <div className="footer-bottom-strip">
           <div className="footer-bottom-legal">
-            <span>© {new Date().getFullYear()} <strong>NPathways Global</strong>. All rights reserved.</span>
+            <span>© 2027 <strong>Skillinum Falcon LLP</strong>. All rights reserved.</span>
           </div>
 
           <button

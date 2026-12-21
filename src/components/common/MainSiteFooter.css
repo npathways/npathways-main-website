@@ -77,6 +77,17 @@
   margin: 0;
 }
 
+.footer-parent-brand {
+  font-size: 0.82rem;
+  color: #52525b;
+  line-height: 1.45;
+  margin: 2px 0 0;
+}
+
+.footer-parent-brand strong {
+  color: #18181b;
+}
+
 /* Column Titles */
 .footer-col-title {
   font-size: 0.78rem;

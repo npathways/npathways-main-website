@@ -143,7 +143,7 @@ const MobileView = ({ onBackToCover, onLogin, onOpenDiscoveryModal }) => {
           }}
           title="Return to Cover"
         >
-          <img src={npathwaysLogo} alt="NPathways Global" className="mobile-brand-logo" />
+          <img src={npathwaysLogo} alt="nPathways Global" className="mobile-brand-logo" />
         </div>
 
         {/* Compact Chapter Progress Pill */}
