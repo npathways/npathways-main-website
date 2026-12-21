@@ -1,0 +1,17 @@
+/* ============================================
+   NPathways Global - Main Stylesheet
+   Imports all theme configuration and styles
+   ============================================ */
+
+/* Import Theme Configuration (Must be first) */
+@import './styles/theme.css';
+
+/* Import Base Styles */
+@import './styles/reset.css';
+
+/* Import Utilities */
+@import './styles/utilities.css';
+
+/* Additional global styles can be added below if needed */
+
+

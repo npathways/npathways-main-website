@@ -1,0 +1,583 @@
+/* =========================================================================
+   WHO WE ARE PAGE STYLES (BLACK & WHITE EDITORIAL MASTERPIECE)
+   ========================================================================= */
+
+.who-we-are-page {
+  width: 100%;
+  min-height: 100vh;
+  background: #ffffff;
+  color: #18181b;
+  display: flex;
+  flex-direction: column;
+}
+
+.who-main-content {
+  width: 100%;
+  max-width: 1160px;
+  margin: 0 auto;
+  padding: clamp(3rem, 6vh, 5.5rem) clamp(1.2rem, 3.5vw, 2.5rem);
+  display: flex;
+  flex-direction: column;
+  gap: clamp(3.5rem, 7vh, 6rem);
+}
+
+/* =========================================================================
+   HERO INTRO
+   ========================================================================= */
+.who-hero-section {
+  text-align: center;
+  max-width: 880px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+}
+
+.who-kicker-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: #f4f4f5;
+  border: 1.5px solid #18181b;
+  border-radius: 999px;
+  padding: 4px 16px;
+  font-family: 'Inter', sans-serif;
+  font-size: 0.75rem;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  color: #18181b;
+}
+
+.who-main-headline {
+  font-family: 'Inter', sans-serif;
+  font-size: clamp(2.3rem, 4.6vw, 3.8rem);
+  font-weight: 900;
+  letter-spacing: -0.04em;
+  color: #111111;
+  line-height: 1.12;
+  margin: 0;
+}
+
+.who-hero-subtext {
+  font-family: 'Inter', sans-serif;
+  font-size: clamp(1rem, 1.8vh, 1.2rem);
+  color: #52525b;
+  line-height: 1.6;
+  margin: 0;
+}
+
+/* =========================================================================
+   SECTION 1: OUR PHILOSOPHY (3 IDEAS OLDER THAN US)
+   ========================================================================= */
+.who-philosophy-section {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: clamp(2rem, 4vh, 3.2rem);
+}
+
+.philosophy-header-zone {
+  text-align: center;
+  max-width: 780px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+
+.sub-badge {
+  font-family: 'Inter', sans-serif;
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  color: #71717a;
+  text-transform: uppercase;
+}
+
+.philosophy-title {
+  font-family: 'Inter', sans-serif;
+  font-size: clamp(2rem, 3.8vw, 3rem);
+  font-weight: 900;
+  letter-spacing: -0.03em;
+  color: #111111;
+  margin: 0;
+}
+
+.philosophy-tagline {
+  font-family: 'Patrick Hand', cursive, sans-serif;
+  font-size: clamp(1.25rem, 2.3vh, 1.55rem);
+  color: #18181b;
+  font-weight: 700;
+  margin: 0;
+}
+
+.philosophy-desc {
+  font-family: 'Inter', sans-serif;
+  font-size: 0.94rem;
+  color: #71717a;
+  line-height: 1.5;
+  margin: 4px 0 0 0;
+}
+
+/* 3 Philosophy Horizontal Split Cards (Compact & Readable) */
+.philosophy-cards-container {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  max-width: 960px;
+  margin: 0 auto;
+  width: 100%;
+}
+
+.philo-card {
+  background: #ffffff;
+  border: 2px solid #18181b;
+  border-radius: 20px;
+  padding: clamp(20px, 3vw, 28px);
+  box-shadow: 4px 4px 0px #18181b;
+  display: grid;
+  grid-template-columns: 1fr 1.35fr;
+  gap: clamp(18px, 3vw, 28px);
+  align-items: center;
+  position: relative;
+  transition: transform 0.22s ease, box-shadow 0.22s ease;
+}
+
+.philo-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 6px 6px 0px #18181b;
+}
+
+.philo-card-left {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.philo-card-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 2px;
+}
+
+.philo-card-num {
+  position: static;
+  font-family: 'Inter', sans-serif;
+  font-size: 0.82rem;
+  font-weight: 900;
+  color: #a1a1aa;
+  letter-spacing: 0.08em;
+}
+
+.philo-card-header {
+  margin-bottom: 4px;
+  padding-top: 0;
+}
+
+.philo-japanese-word {
+  font-family: 'Noto Serif JP', 'Cinzel', serif;
+  font-size: 1.45rem;
+  font-weight: 700;
+  color: #18181b;
+  letter-spacing: 0.08em;
+  line-height: 1.1;
+}
+
+.philo-name {
+  font-family: 'Inter', sans-serif;
+  font-size: 1.55rem;
+  font-weight: 900;
+  color: #111111;
+  letter-spacing: -0.02em;
+  margin: 2px 0 0 0;
+}
+
+.philo-translation {
+  font-family: 'Patrick Hand', cursive, sans-serif;
+  font-size: 1.05rem;
+  color: #71717a;
+  font-weight: 600;
+  margin-top: 2px;
+}
+
+.philo-concept {
+  font-family: 'Inter', sans-serif;
+  font-size: 0.92rem;
+  line-height: 1.5;
+  color: #3f3f46;
+  font-weight: 500;
+  margin: 4px 0 0 0;
+  padding-bottom: 0;
+  border-bottom: none;
+}
+
+.philo-how-box {
+  background: #fafafa;
+  border: 1.5px solid #e4e4e7;
+  border-radius: 14px;
+  padding: 18px 20px;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.philo-how-label {
+  font-family: 'Inter', sans-serif;
+  font-size: 0.68rem;
+  font-weight: 900;
+  letter-spacing: 0.12em;
+  color: #18181b;
+  margin-bottom: 8px;
+}
+
+.philo-how-box p {
+  font-family: 'Inter', sans-serif;
+  font-size: 0.85rem;
+  line-height: 1.55;
+  color: #52525b;
+  margin: 0;
+}
+
+/* =========================================================================
+   SECTION 2: FOUNDER & CEO LETTER
+   ========================================================================= */
+.who-founder-letter-section {
+  width: 100%;
+}
+
+.founder-letter-frame {
+  background: #ffffff;
+  border: 2px solid #18181b;
+  border-radius: 24px;
+  padding: clamp(32px, 6vw, 64px);
+  box-shadow: 6px 6px 0px #18181b;
+  max-width: 960px;
+  margin: 0 auto;
+  position: relative;
+}
+
+.letter-header {
+  border-bottom: 2px solid #18181b;
+  padding-bottom: 24px;
+  margin-bottom: 32px;
+}
+
+.founder-tag {
+  font-family: 'Inter', sans-serif;
+  font-size: 0.74rem;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  color: #71717a;
+  text-transform: uppercase;
+  margin-bottom: 8px;
+}
+
+.letter-headline {
+  font-family: 'Inter', sans-serif;
+  font-size: clamp(2rem, 3.8vw, 2.8rem);
+  font-weight: 900;
+  letter-spacing: -0.03em;
+  color: #111111;
+  margin: 0 0 16px 0;
+}
+
+.letter-salutation {
+  font-family: 'Patrick Hand', cursive, sans-serif;
+  font-size: clamp(1.25rem, 2.2vh, 1.5rem);
+  color: #18181b;
+  font-weight: 700;
+  line-height: 1.35;
+}
+
+.letter-body-prose {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  font-size: clamp(0.96rem, 1.65vh, 1.05rem);
+  line-height: 1.75;
+  color: #27272a;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.letter-body-prose p {
+  margin: 0;
+}
+
+.letter-body-prose .lead-para {
+  font-size: 1.15rem;
+  font-weight: 600;
+  color: #111111;
+  line-height: 1.6;
+}
+
+.highlight-callout {
+  font-family: 'Patrick Hand', cursive, sans-serif;
+  font-size: 1.45rem;
+  font-weight: 700;
+  color: #18181b;
+  background: #fafafa;
+  border-left: 3px solid #18181b;
+  padding: 12px 20px;
+  margin: 8px 0;
+}
+
+.closing-gratitude {
+  font-weight: 600;
+  color: #111111;
+  padding-top: 10px;
+}
+
+/* Signature Block */
+.letter-signature-block {
+  margin-top: 36px;
+  padding-top: 28px;
+  border-top: 1.5px dashed #e4e4e7;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  flex-wrap: wrap;
+  gap: 24px;
+}
+
+.motto-lines {
+  display: flex;
+  flex-direction: column;
+}
+
+.motto-1,
+.motto-2 {
+  font-family: 'Patrick Hand', cursive, sans-serif;
+  font-size: 1.6rem;
+  font-weight: 700;
+  color: #18181b;
+  line-height: 1.15;
+}
+
+.signature-area {
+  text-align: right;
+}
+
+.handwritten-sign {
+  font-family: 'Caveat', cursive, sans-serif;
+  font-size: 2.8rem;
+  font-weight: 700;
+  color: #111111;
+  line-height: 1;
+  margin-bottom: 4px;
+}
+
+.signer-role {
+  font-family: 'Inter', sans-serif;
+  font-size: 0.86rem;
+  font-weight: 800;
+  color: #71717a;
+  letter-spacing: 0.02em;
+}
+
+/* =========================================================================
+   SECTION 3: LEGAL ENTITY
+   ========================================================================= */
+.who-entity-section {
+  width: 100%;
+}
+
+.entity-box {
+  background: #fafafa;
+  border: 1.5px solid #18181b;
+  border-radius: 16px;
+  padding: 24px 28px;
+}
+
+.entity-box h4 {
+  font-family: 'Inter', sans-serif;
+  font-size: 1.1rem;
+  font-weight: 900;
+  color: #18181b;
+  margin: 0 0 8px 0;
+}
+
+.entity-box p {
+  font-family: 'Inter', sans-serif;
+  font-size: 0.88rem;
+  color: #52525b;
+  line-height: 1.55;
+  margin: 0 0 14px 0;
+}
+
+.entity-details {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-family: 'Inter', sans-serif;
+  font-size: 0.82rem;
+  color: #71717a;
+  border-top: 1px dashed #e4e4e7;
+  padding-top: 12px;
+}
+
+/* =========================================================================
+   RESPONSIVE DESIGN
+   ========================================================================= */
+@media (max-width: 960px) {
+  .philosophy-cards-container {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+
+  .letter-signature-block {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .signature-area {
+    text-align: left;
+  }
+}
+
+
+/* =========================================================================
+   STORYBOOK CREATIVITY: SCATTERED DOODLES, CONNECTORS & SCROLL REVEAL
+   ========================================================================= */
+.who-hero-section {
+  position: relative;
+  padding: clamp(1rem, 2.5vh, 2rem) 0;
+}
+
+.who-hero-scatter {
+  position: absolute;
+  inset: -24px -48px;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.who-scatter-item {
+  position: absolute;
+  pointer-events: auto;
+  cursor: pointer;
+  opacity: 0.72;
+  transition: opacity 0.2s ease;
+  will-change: transform;
+}
+
+.who-scatter-item:hover {
+  opacity: 1;
+}
+
+.ws-plane {
+  top: 4px;
+  left: 0;
+}
+
+.ws-bulb {
+  top: 6px;
+  right: 10px;
+}
+
+.ws-cap {
+  bottom: -12px;
+  right: 42px;
+}
+
+.ws-star-l {
+  bottom: 10px;
+  left: 44px;
+}
+
+.ws-star-r {
+  top: 46%;
+  right: -12px;
+}
+
+.who-kicker-badge,
+.who-main-headline,
+.who-hero-subtext {
+  position: relative;
+  z-index: 1;
+}
+
+.who-connector-trail {
+  display: flex;
+  justify-content: center;
+  margin: -1.5rem 0;
+  opacity: 0.55;
+}
+
+/* Scroll Reveal */
+.who-reveal {
+  opacity: 0;
+  transform: translate3d(0, 22px, 0);
+  transition: opacity 0.65s cubic-bezier(0.16, 1, 0.3, 1),
+    transform 0.65s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.who-reveal.is-revealed {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+}
+
+/* Philosophy Card Doodles */
+.philo-card {
+  cursor: pointer;
+}
+
+.philo-card-doodle {
+  display: inline-flex;
+  opacity: 0.85;
+  transition: transform 0.25s ease;
+}
+
+.philo-card:hover .philo-card-doodle {
+  transform: rotate(10deg) scale(1.1);
+}
+
+@media (max-width: 768px) {
+  .philo-card {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Founder Letter Storybook Accents */
+.founder-letter-frame {
+  background-image: radial-gradient(rgba(24, 24, 27, 0.03) 1px, transparent 0);
+  background-size: 20px 20px;
+}
+
+.letter-corner-doodle {
+  position: absolute;
+  pointer-events: none;
+  opacity: 0.78;
+}
+
+.lc-top-right {
+  top: 22px;
+  right: 26px;
+  transform: rotate(12deg);
+}
+
+.lc-bottom-left {
+  bottom: 20px;
+  left: 24px;
+}
+
+/* Governance Box Stamp */
+.entity-box {
+  position: relative;
+}
+
+.entity-stamp-doodle {
+  position: absolute;
+  top: 18px;
+  right: 22px;
+  opacity: 0.22;
+  pointer-events: none;
+}
+
+@media (max-width: 900px) {
+  .who-hero-scatter {
+    display: none;
+  }
+}
