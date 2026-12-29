@@ -1,6 +1,7 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { useNavigate } from 'react-router-dom';
 import npathwaysLogo from '../../assets/logo.png';
+import npathwaysLogoLite from '../../assets/logo-lite.png';
 import { sfx } from '../../utils/soundEffects';
 import { submitToGoogleSheet } from '../../utils/googleSheetSubmit';
 import toast from 'react-hot-toast';
@@ -24,6 +25,7 @@ const NPathwaysStageStory = ({ onBackToCover, onLogin, onOpenDiscoveryModal }) =
   const [compassStage, setCompassStage] = useState('idle');
   const [soundActive, setSoundActive] = useState(() => !sfx.isMuted());
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+  const [isLogoOnDarkBg, setIsLogoOnDarkBg] = useState(false);
 
   // Chase Your Dream Creative Dispatch State (Name, Mail, Phone, Optional Msg)
   const [chaseForm, setChaseForm] = useState({
@@ -66,6 +68,7 @@ const NPathwaysStageStory = ({ onBackToCover, onLogin, onOpenDiscoveryModal }) =
   };
 
   const stageRef = useRef(null);
+  const brandLogoRef = useRef(null);
   const deskCompassRef = useRef(null);
   const deskNeedleRef = useRef(null);
   const clarityCompassRef = useRef(null);
@@ -206,6 +209,35 @@ const NPathwaysStageStory = ({ onBackToCover, onLogin, onOpenDiscoveryModal }) =
           setCompassStage(prev => (prev === 'idle' ? prev : 'idle'));
         }
       }
+
+      // 3. SWITCH TO LITE LOGO WHEN FLOATING OVER A BLACK / DARK BACKGROUND
+      if (brandLogoRef.current) {
+        const lRect = brandLogoRef.current.getBoundingClientRect();
+        if (lRect.width > 0 && lRect.height > 0) {
+          const sampleX = lRect.left + lRect.width * 0.4;
+          const sampleY = lRect.top + lRect.height * 0.5;
+          const stack = document.elementsFromPoint(sampleX, sampleY);
+          let darkDetected = false;
+          for (const el of stack) {
+            if (el.closest('.wig-stage-header')) continue;
+            const style = window.getComputedStyle(el);
+            const bg = style.backgroundColor;
+            const match = bg && bg.match(/rgba?\(\s*(\d+)\s*,\s*(\d+)\s*,\s*(\d+)(?:\s*,\s*([\d.]+))?\s*\)/);
+            if (match) {
+              const alpha = match[4] !== undefined ? parseFloat(match[4]) : 1;
+              if (alpha > 0.15) {
+                const r = parseInt(match[1], 10);
+                const g = parseInt(match[2], 10);
+                const b = parseInt(match[3], 10);
+                const luminance = (0.299 * r + 0.587 * g + 0.114 * b) / 255;
+                darkDetected = luminance < 0.45;
+                break;
+              }
+            }
+          }
+          setIsLogoOnDarkBg(prev => (prev === darkDetected ? prev : darkDetected));
+        }
+      }
     };
 
     const handleScroll = () => {
@@ -215,6 +247,7 @@ const NPathwaysStageStory = ({ onBackToCover, onLogin, onOpenDiscoveryModal }) =
 
     checkScrollPosition();
     scroller.addEventListener('scroll', handleScroll, { passive: true });
+    window.addEventListener('resize', handleScroll, { passive: true });
 
     // Lightweight IntersectionObserver for scroll-triggered two-person plot dialogue
     const plotEls = scroller.querySelectorAll('.plot-exchange');
@@ -237,6 +270,7 @@ const NPathwaysStageStory = ({ onBackToCover, onLogin, onOpenDiscoveryModal }) =
 
     return () => {
       scroller.removeEventListener('scroll', handleScroll);
+      window.removeEventListener('resize', handleScroll);
       if (rAFId) cancelAnimationFrame(rAFId);
       if (observer) observer.disconnect();
     };
@@ -281,7 +315,12 @@ const NPathwaysStageStory = ({ onBackToCover, onLogin, onOpenDiscoveryModal }) =
           onClick={onBackToCover || (() => scrollToSection('section-beginning', 'beginning'))}
           title="nPathways Global — Beyond Borders. Into Purpose."
         >
-          <img src={npathwaysLogo} alt="nPathways Global" className="wig-brand-logo-img" />
+          <img
+            ref={brandLogoRef}
+            src={isLogoOnDarkBg ? npathwaysLogoLite : npathwaysLogo}
+            alt="nPathways Global"
+            className="wig-brand-logo-img"
+          />
         </div>
 
         {/* Center Main Nav Links: The Story, Who We Are, Services, Contact */}
