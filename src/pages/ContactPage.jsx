@@ -81,8 +81,7 @@ const ContactPage = () => {
               <p>
                 <strong>nPathways Global</strong><br />
                 A Brand of Skillinum Falcon LLP<br />
-                13C, Railway Feeder Road, Periyanaickenpalayam,<br />
-                Coimbatore North, Tamil Nadu 641020
+                Coimbatore, Tamil Nadu, India
               </p>
             </div>
 

@@ -331,10 +331,10 @@ const WhoWeArePage = () => {
             </div>
             <h4>Corporate Governance &amp; Entity</h4>
             <p>
-              <strong>nPathways Global</strong> is a brand of <strong>Skillinum Falcon LLP</strong>, Coimbatore, Tamil Nadu. Our founder, Deepak Rajaa, brings about 17 years of experience in learning and development. We work with transparent fee milestones and dedicated support for every student. The 17 years are my own experience; the LLP was formed in 2024. I have removed &ldquo;full regulatory compliance&rdquo; because it is a broad claim that we would need to prove.
+              <strong>nPathways Global</strong> is a brand of <strong>Skillinum Falcon LLP</strong>, Coimbatore, Tamil Nadu. Our founder, Deepak Rajaa, brings about 17 years of experience in learning and development. We work with transparent fee milestones and dedicated support for every student.
             </p>
             <div className="entity-details">
-              <span><strong>Headquarters:</strong> 13C, Railway Feeder Road, Periyanaickenpalayam, Coimbatore North, Tamil Nadu 641020</span>
+              <span><strong>Headquarters:</strong> Coimbatore, Tamil Nadu, India</span>
               <span><strong>Contact Desk:</strong> talktous@npathways.world · +91 70106 68119</span>
             </div>
           </div>
