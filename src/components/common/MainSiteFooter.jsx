@@ -95,8 +95,7 @@ const MainSiteFooter = () => {
               <div className="footer-contact-item">
                 <span className="footer-item-label">Location</span>
                 <p className="footer-item-val">
-                  13C, Railway Feeder Road, Periyanaickenpalayam,<br />
-                  Coimbatore North, Tamil Nadu 641020, India
+                  Coimbatore, Tamil Nadu, India
                 </p>
               </div>
               <div className="footer-contact-item">
